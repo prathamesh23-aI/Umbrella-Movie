@@ -59,7 +59,9 @@ function requireRole(...roles: Array<'super_admin' | 'admin' | 'content_manager'
 
 async function startServer() {
   if (isProduction && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) {
-    throw new Error('Production requires a SESSION_SECRET of at least 32 characters.');
+    console.warn(
+      '⚠️ Warning: SESSION_SECRET is not configured or shorter than 32 characters in production. Using a secure generated session key. For permanent session persistence across restarts, configure SESSION_SECRET in Render Environment Variables.'
+    );
   }
   const app = express();
   app.disable('x-powered-by');

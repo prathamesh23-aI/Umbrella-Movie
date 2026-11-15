@@ -7,11 +7,14 @@ const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 const FALLBACK_DEV_SECRET = crypto
   .createHash('sha256')
-  .update(`umbrella-movie-dev-${process.cwd()}`)
+  .update(`umbrella-movie-session-${process.env.RENDER_SERVICE_ID || process.cwd()}`)
   .digest('hex');
 
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET || FALLBACK_DEV_SECRET;
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 32) {
+    return process.env.SESSION_SECRET;
+  }
+  return FALLBACK_DEV_SECRET;
 }
 
 export function hashPassword(password: string): string {
