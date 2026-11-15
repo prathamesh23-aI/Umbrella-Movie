@@ -29,7 +29,7 @@ const servers: ServerOption[] = [
   },
 ];
 
-const posterUrl = 'https://img.youtube.com/vi/74nF-FWAS6M/maxresdefault.jpg';
+const posterUrl = 'https://poster.gsc.com.my/2026/260929_Ramayana_big.jpg';
 
 const cast = [
   ['Ranbir Kapoor', 'Rama'],
@@ -72,7 +72,7 @@ export function RamayanaView({ onBack }: { onBack: () => void }) {
             <>
               <img
                 src={posterUrl}
-                alt="Ramayana: Rise of a Legend official artwork"
+                alt="Ramayana: Rise of a Legend theatrical poster"
                 className="absolute inset-0 h-full w-full object-cover opacity-75"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080B18] via-black/10 to-black/20" />

@@ -1,6 +1,6 @@
 export type ContentType = 'movie' | 'series';
 
-export type MaturityRating = 'G' | 'PG' | 'PG-13' | 'TV-14' | 'R';
+export type MaturityRating = 'G' | 'PG' | 'PG-13' | 'TV-14' | 'R' | 'NR';
 
 export type UserRole =
   | 'super_admin'

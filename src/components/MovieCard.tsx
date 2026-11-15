@@ -1,4 +1,4 @@
-import { Check, Play, Plus } from 'lucide-react';
+import { Check, Info, Play, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import type { MovieItem } from '../types/umbrella';
@@ -24,6 +24,13 @@ export function MovieCard({
   const isSaved = watchlistIds.includes(movie.id);
   const isUpcoming = movie.releaseStatus === 'upcoming';
   const hasNewReleaseAlert = !isUpcoming && releasedWatchlistMovieIds.has(movie.id);
+  const canPlay = !isUpcoming && (
+    movie.slug === 'jailer-2' ||
+    movie.slug === 'ramayana-rise-of-a-legend' ||
+    movie.mediaAssets.length > 0 ||
+    Boolean(movie.embedServers?.length) ||
+    Boolean(movie.episodes?.some((episode) => episode.mediaAssets.length > 0 || episode.embedServers?.length))
+  );
 
   return (
     <article className="group flex flex-col gap-2.5 w-full">
@@ -60,12 +67,13 @@ export function MovieCard({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              onPlay(movie);
+              if (canPlay) onPlay(movie);
+              else onSelect(movie);
             }}
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            <span>Play</span>
+            {canPlay ? <Play className="w-3.5 h-3.5 fill-current" /> : <Info className="w-3.5 h-3.5" />}
+            <span>{canPlay ? 'Play' : 'Details'}</span>
           </button>
 
           <button
@@ -113,11 +121,11 @@ export function MovieCard({
             <>
               <span className="font-mono tabular-nums">{movie.releaseYear}</span>
               {' · '}
-              <span>{movie.genres[0]}</span>
-              {' · '}
-              <span className="font-mono tabular-nums text-slate-300">
-                {movie.imdbRating.toFixed(1)}
-              </span>
+              <span>{movie.genres[0] || (movie.type === 'series' ? 'Series' : 'Movie')}</span>
+              {movie.imdbRating > 0 && <>
+                {' · '}
+                <span className="font-mono tabular-nums text-slate-300">{movie.imdbRating.toFixed(1)}</span>
+              </>}
             </>
           )}
         </p>

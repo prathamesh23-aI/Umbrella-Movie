@@ -54,6 +54,18 @@ export interface UmbrellaDatabase {
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE_PATH = path.join(DATA_DIR, 'umbrella-db.json');
+const GLOBAL_CATALOG_PATH = path.join(DATA_DIR, 'global-catalog-2025-2027.json');
+
+function readGlobalCatalog(): MovieItem[] {
+  try {
+    if (!fs.existsSync(GLOBAL_CATALOG_PATH)) return [];
+    const parsed: unknown = JSON.parse(fs.readFileSync(GLOBAL_CATALOG_PATH, 'utf8'));
+    return Array.isArray(parsed) ? parsed as MovieItem[] : [];
+  } catch (error) {
+    console.error('Failed to read global catalog seed:', error);
+    return [];
+  }
+}
 
 // Official Umbrella Movie 3D Mascot Logo
 export const MASCOT_IMAGE = '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png';
@@ -275,7 +287,7 @@ function createInitialDatabase(): UmbrellaDatabase {
                 "department": "Cast"
             }
         ],
-        "posterUrl": "https://img.youtube.com/vi/74nF-FWAS6M/maxresdefault.jpg",
+        "posterUrl": "https://poster.gsc.com.my/2026/260929_Ramayana_big.jpg",
         "backdropUrl": "https://img.youtube.com/vi/74nF-FWAS6M/maxresdefault.jpg",
         "trailerUrl": "https://www.youtube-nocookie.com/embed/74nF-FWAS6M?rel=0",
         "isHeroFeatured": true,
@@ -1101,8 +1113,8 @@ function createInitialDatabase(): UmbrellaDatabase {
                 "department": "Director"
             }
         ],
-        "posterUrl": "https://image.tmdb.org/t/p/w500/xee1hhqJF1d0XWApqdzUtN0mlq3.jpg",
-        "backdropUrl": "https://img.youtube.com/vi/-UE6aHOgAq0/maxresdefault.jpg",
+        "posterUrl": "https://m.media-amazon.com/images/S/pv-target-images/54df49c14aeeb9360b21b38b160d2e86408c5349840f5e25b70e2455d49917c3._SX1080_FMjpg_.jpg",
+        "backdropUrl": "https://img.youtube.com/vi/AHMEtNAZTP4/sddefault.jpg",
         "trailerUrl": "https://www.youtube-nocookie.com/embed/gWzPz8_qR4Q?autoplay=1&rel=0",
         "isHeroFeatured": false,
         "isTrending": true,
@@ -1401,6 +1413,13 @@ function createInitialDatabase(): UmbrellaDatabase {
         ]
     }
 ];
+
+  for (const item of readGlobalCatalog()) {
+    const alreadySeeded = movies.some((movie) =>
+      movie.type === item.type && movie.title.trim().toLowerCase() === item.title.trim().toLowerCase()
+    );
+    if (!alreadySeeded) movies.push(item);
+  }
 
   const collections: FeaturedCollection[] = [
     {
@@ -1719,6 +1738,7 @@ const MATURITY_ORDER: Record<MaturityRating, number> = {
   'PG-13': 3,
   'TV-14': 4,
   R: 5,
+  NR: 5,
 };
 
 export function isAllowedForProfile(movie: MovieItem, profile: UserProfile | null): boolean {

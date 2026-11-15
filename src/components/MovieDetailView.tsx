@@ -144,6 +144,9 @@ export function MovieDetailView({
 
   const inWatchlist = watchlistIds.includes(movie.id);
   const isUpcoming = movie.releaseStatus === 'upcoming';
+  const hasPlayableSource = movie.mediaAssets.length > 0 || Boolean(movie.embedServers?.length) || Boolean(
+    movie.episodes?.some((episode) => episode.mediaAssets.length > 0 || episode.embedServers?.length)
+  );
   const hasNewReleaseAlert = !isUpcoming && releasedWatchlistMovieIds.has(movie.id);
 
   const handleNotifyOnRelease = async () => {
@@ -187,22 +190,28 @@ export function MovieDetailView({
           <div className="absolute inset-0 bg-gradient-to-t from-[#050711]/95 via-[#050711]/20 to-black/35" />
           <div className="absolute left-4 top-4 sm:left-6 sm:top-6 flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-              <span className={`h-2 w-2 rounded-full ${isUpcoming ? 'bg-amber-400' : 'bg-emerald-400'}`} />
-              {isUpcoming ? 'Coming soon' : 'Ready to watch'}
+              <span className={`h-2 w-2 rounded-full ${isUpcoming ? 'bg-amber-400' : hasPlayableSource ? 'bg-emerald-400' : 'bg-slate-400'}`} />
+              {isUpcoming ? 'Coming soon' : hasPlayableSource ? 'Ready to watch' : 'Catalog listing'}
             </span>
             {movie.mediaAssets.slice(0, 2).map((asset) => <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span>)}
           </div>
-          {!isUpcoming && (
+          {!isUpcoming && hasPlayableSource ? (
             <button type="button" onClick={() => onPlay(movie, movie.episodes?.[0])} aria-label={`Play ${movie.title}`} className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 text-white cursor-pointer">
               <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#FFC400] text-[#080B18] shadow-[0_0_55px_rgba(255,196,0,.35)] transition-transform group-hover:scale-105"><Play className="ml-1 h-7 w-7 fill-current" /></span>
               <span className="rounded-full bg-black/45 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur">Play {movie.type === 'series' ? 'episode' : 'movie'}</span>
             </button>
-          )}
+          ) : !isUpcoming && !hasPlayableSource ? (
+            <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/55 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur">Catalog listing · playback not configured</p>
+          ) : null}
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-4 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#FFC400]">{movie.type === 'series' ? 'Series' : 'Movie'} · {movie.releaseYear}</p>
             <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl" style={{ textWrap: 'balance' }}>{movie.title}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-200 sm:text-sm">
-              <span>{movie.runtimeMinutes} min</span><span aria-hidden="true">•</span><span>{movie.genres.join(' / ')}</span><span aria-hidden="true">•</span><span>{movie.language}</span><span aria-hidden="true">•</span><span className="text-[#FFC400]">★ {movie.imdbRating.toFixed(1)}</span><span aria-hidden="true">•</span><span>{movie.maturityRating}</span>
+              {movie.runtimeMinutes > 0 && <><span>{movie.runtimeMinutes} min</span><span aria-hidden="true">•</span></>}
+              {movie.genres.length > 0 && <><span>{movie.genres.join(' / ')}</span><span aria-hidden="true">•</span></>}
+              <span>{movie.language}</span><span aria-hidden="true">•</span>
+              {movie.imdbRating > 0 && <><span className="text-[#FFC400]">★ {movie.imdbRating.toFixed(1)}</span><span aria-hidden="true">•</span></>}
+              <span>{movie.maturityRating}</span>
             </div>
           </div>
         </section>
@@ -210,7 +219,7 @@ export function MovieDetailView({
         <div className="grid grid-cols-1 gap-8 pt-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10">
           <div className="min-w-0 space-y-5">
               <div className="pt-2 flex flex-wrap items-center gap-3">
-                {!isUpcoming ? (
+                {!isUpcoming && hasPlayableSource ? (
                   <button
                     type="button"
                     onClick={() => onPlay(movie, movie.episodes?.[0])}
@@ -219,7 +228,7 @@ export function MovieDetailView({
                     <Play className="w-4 h-4 fill-current" />
                     <span>{movie.episodes?.length ? 'Play Episode 1' : 'Play Movie'}</span>
                   </button>
-                ) : (
+                ) : isUpcoming ? (
                   <>
                     <button
                       type="button"
@@ -242,16 +251,18 @@ export function MovieDetailView({
                       <span>{releasing ? 'Publishing...' : 'Mark Released Now'}</span>
                     </button>
                   </>
+                ) : (
+                  <p className="inline-flex h-12 items-center rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-slate-300">Catalog listing · playback not configured</p>
                 )}
 
-                <button
+                {movie.trailerUrl && <button
                   type="button"
                   onClick={() => setTrailerOpen(true)}
                   className="inline-flex items-center gap-2 h-12 px-5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 text-white font-medium text-sm cursor-pointer whitespace-nowrap"
                 >
                   <Film className="w-4 h-4 text-[#FFC400]" />
                   <span>Watch Trailer</span>
-                </button>
+                </button>}
 
                 <button
                   type="button"
@@ -317,21 +328,21 @@ export function MovieDetailView({
               </div>
             )}
 
-            <div className="flex flex-wrap gap-2">{movie.genres.map((genre) => <span key={genre} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-300">{genre}</span>)}</div>
+            {movie.genres.length > 0 && <div className="flex flex-wrap gap-2">{movie.genres.map((genre) => <span key={genre} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-300">{genre}</span>)}</div>}
             <div className="space-y-2">
               <h2 className="font-display text-lg font-semibold text-white">About this {movie.type === 'series' ? 'series' : 'movie'}</h2>
               <p className="text-sm leading-7 text-slate-300 sm:text-base">{movie.synopsis}</p>
               {movie.tagline && <p className="text-sm italic text-slate-400">“{movie.tagline}”</p>}
             </div>
             <div className="pt-1 text-xs text-slate-400 flex flex-wrap gap-x-6 gap-y-2">
-              <span>Director: <strong className="text-slate-200 font-medium">{movie.director}</strong></span>
+              {movie.director && movie.director !== 'Not listed' && <span>Director: <strong className="text-slate-200 font-medium">{movie.director}</strong></span>}
               <span>Origin: <strong className="text-slate-200 font-medium">{movie.country}</strong></span>
             </div>
           </div>
           <aside className="flex gap-4 rounded-2xl border border-white/[0.08] bg-[#111827]/75 p-4 lg:block lg:space-y-4 lg:p-5">
             <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:w-32 lg:w-full"><div className="aspect-[3/4]"><SmartImage src={movie.posterUrl} alt={`${movie.title} poster`} fallbackTitle={movie.title} className="h-full w-full object-cover" /></div></div>
             <div className="space-y-3 py-1">
-              <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Viewing details</p><p className="mt-1 text-sm font-semibold text-white">{movie.releaseYear} · {movie.runtimeMinutes} min</p></div>
+              <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Viewing details</p><p className="mt-1 text-sm font-semibold text-white">{movie.releaseYear}{movie.runtimeMinutes > 0 ? ` · ${movie.runtimeMinutes} min` : ''}</p></div>
               <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Audio</p><p className="mt-1 text-sm text-slate-200">{movie.language}</p></div>
               <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Availability</p><p className="mt-1 text-sm text-slate-200">{movie.licenseLabel}</p></div>
             </div>
@@ -391,7 +402,7 @@ export function MovieDetailView({
         )}
 
         {/* Cast & Crew */}
-        <section className="space-y-4">
+        {movie.cast.length > 0 && <section className="space-y-4">
           <h2 className="font-display text-2xl font-bold text-white">Cast & Crew</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {movie.cast.map((member) => (
@@ -406,7 +417,7 @@ export function MovieDetailView({
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Similar Movies */}
         <SwimlaneRow
