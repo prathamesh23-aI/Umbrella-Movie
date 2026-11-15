@@ -1,0 +1,291 @@
+import { useState } from 'react';
+import {
+  ChevronDown,
+  LogOut,
+  Menu,
+  Search,
+  User as UserIcon,
+  X,
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
+import { NotificationBell } from './NotificationBell';
+import type { FeaturedCollection, GenreSummary } from '../types/umbrella';
+import type { FooterTopic } from './Footer';
+
+export type NavSection =
+  | 'home'
+  | 'movies'
+  | 'series'
+  | 'genres'
+  | 'watchlist'
+  | 'dashboard';
+
+interface NavbarProps {
+  activeSection: NavSection;
+  onNavigate: (section: NavSection) => void;
+  onOpenSearch: () => void;
+  onSelectMovieSlug: (slug: string) => void;
+  genres: GenreSummary[];
+  collections: FeaturedCollection[];
+  onSelectGenre: (genre: string) => void;
+  onSelectCollection: (collectionId: string) => void;
+  onSelectCategory: (category: 'top_rated' | 'recent') => void;
+  onOpenSOS: (topic: Exclude<FooterTopic, null | 'brand'>) => void;
+}
+
+const NAV_LINKS: { id: NavSection; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'movies', label: 'Movies' },
+  { id: 'series', label: 'TV Shows' },
+  { id: 'watchlist', label: 'Watchlist' },
+];
+
+export function Navbar({
+  activeSection,
+  onNavigate,
+  onOpenSearch,
+  onSelectMovieSlug,
+  genres,
+  collections,
+  onSelectGenre,
+  onSelectCollection,
+  onSelectCategory,
+  onOpenSOS,
+}: NavbarProps) {
+  const { user, activeProfile, profiles, switchProfile, logout } =
+    useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [openBrowseMenu, setOpenBrowseMenu] = useState<string | null>(null);
+
+  const renderBrowseMenu = (
+    id: string,
+    label: string,
+    items: { label: string; onSelect: () => void }[]
+  ) => (
+    <div className="relative">
+      <button type="button" onClick={() => setOpenBrowseMenu((open) => open === id ? null : id)} aria-expanded={openBrowseMenu === id} className={`inline-flex items-center gap-1 py-1 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${openBrowseMenu === id ? 'text-white' : 'text-slate-300 hover:text-white'}`}>
+        {label}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${openBrowseMenu === id ? 'rotate-180' : ''}`} />
+      </button>
+      {openBrowseMenu === id && <div className="absolute left-0 top-full z-50 mt-4 max-h-[70vh] w-60 overflow-y-auto rounded-xl border border-white/10 bg-[#111827] p-2 shadow-2xl">
+        <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#FFC400]">{label} · Explore the catalog</p>
+        {items.map((item) => <button key={item.label} type="button" onClick={() => { item.onSelect(); setOpenBrowseMenu(null); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white">{item.label}</button>)}
+      </div>}
+    </div>
+  );
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#080B18]/85 backdrop-blur-xl">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <BrandLogo onClick={() => onNavigate('home')} />
+
+        {/* Main catalog and support navigation */}
+        <nav
+          className="hidden xl:flex items-center gap-5"
+          aria-label="Primary Navigation"
+        >
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => onNavigate(link.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-white'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute inset-x-0 -bottom-[21px] h-0.5 bg-[#FFC400]" />
+                )}
+              </button>
+            );
+          })}
+          {renderBrowseMenu('genres', 'Genres', genres.map((genre) => ({ label: genre.name, onSelect: () => onSelectGenre(genre.name) })))}
+          {renderBrowseMenu('categories', 'Category', [
+            { label: 'Top Rated', onSelect: () => onSelectCategory('top_rated') },
+            { label: 'Recently Updated', onSelect: () => onSelectCategory('recent') },
+            { label: 'Movies', onSelect: () => onNavigate('movies') },
+            { label: 'Series', onSelect: () => onNavigate('series') },
+            { label: 'My Watchlist', onSelect: () => onNavigate('watchlist') },
+          ])}
+          {renderBrowseMenu('collections', 'Collections', collections.map((collection) => ({ label: collection.title, onSelect: () => onSelectCollection(collection.id) })))}
+          {renderBrowseMenu('sos', 'SOS', [
+            { label: 'Help Center', onSelect: () => onOpenSOS('help') },
+            { label: 'Contact Support', onSelect: () => onOpenSOS('contact') },
+            { label: 'Disclaimer', onSelect: () => onOpenSOS('disclaimer') },
+            { label: 'DMCA & Rights Notices', onSelect: () => onOpenSOS('dmca') },
+            { label: 'Privacy Policy', onSelect: () => onOpenSOS('privacy') },
+          ])}
+        </nav>
+
+        {/* Zone 3: Search + Notification Bell + Profile / Auth Action */}
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-white/10 bg-[#111827] text-slate-300 hover:text-white hover:border-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label="Search catalog"
+          >
+            <Search className="w-4 h-4 text-[#FFC400]" />
+            <span className="hidden sm:inline text-sm font-medium">Search</span>
+          </button>
+
+          <NotificationBell onSelectMovieSlug={onSelectMovieSlug} />
+
+          {user && activeProfile && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                className="inline-flex items-center gap-2 h-10 pl-2 pr-3 rounded-lg border border-white/10 bg-[#111827] hover:border-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                aria-expanded={menuOpen}
+              >
+                <span
+                  className="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold text-[#080B18]"
+                  style={{ backgroundColor: activeProfile.avatarColor }}
+                >
+                  {activeProfile.name.slice(0, 1).toUpperCase()}
+                </span>
+                <span className="hidden sm:inline text-sm font-medium text-white max-w-[100px] truncate">
+                  {activeProfile.name}
+                </span>
+                <ChevronDown className="w-4 h-4 text-slate-400" />
+              </button>
+
+              {menuOpen && (
+                <div
+                  className="absolute right-0 mt-2 w-60 rounded-xl border border-white/10 bg-[#111827] shadow-2xl py-2 z-50"
+                  onMouseLeave={() => setMenuOpen(false)}
+                >
+                  <div className="px-4 py-2 border-b border-white/[0.08]">
+                    <p className="text-sm font-semibold text-white truncate">
+                      {user.displayName}
+                    </p>
+                    <p className="text-xs text-slate-400 truncate">{user.email}</p>
+                  </div>
+
+                  {profiles.length > 1 && (
+                    <div className="py-1.5 border-b border-white/[0.08]">
+                      <p className="px-4 py-1 text-[11px] font-medium text-slate-400">
+                        Switch Profile
+                      </p>
+                      {profiles.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => {
+                            void switchProfile(p.id);
+                            setMenuOpen(false);
+                          }}
+                          className={`w-full px-4 py-2 flex items-center justify-between text-sm hover:bg-white/5 cursor-pointer ${
+                            p.id === activeProfile.id
+                              ? 'text-[#FFC400] font-medium'
+                              : 'text-slate-200'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5 truncate">
+                            <span
+                              className="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold text-[#080B18]"
+                              style={{ backgroundColor: p.avatarColor }}
+                            >
+                              {p.name.slice(0, 1).toUpperCase()}
+                            </span>
+                            <span className="truncate">{p.name}</span>
+                          </span>
+                          {p.isKids && (
+                            <span className="text-[11px] text-slate-400">Kids</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate('dashboard');
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-4 py-2.5 flex items-center gap-2.5 text-sm text-slate-200 hover:bg-white/5 hover:text-white cursor-pointer"
+                  >
+                    <UserIcon className="w-4 h-4 text-[#FFC400]" />
+                    <span>Account & Dashboard</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void logout();
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-4 py-2.5 flex items-center gap-2.5 text-sm text-rose-400 hover:bg-white/5 cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-[#111827] text-slate-200 cursor-pointer"
+            aria-label="Toggle menu"
+            aria-expanded={mobileNavOpen}
+            aria-controls="mobile-primary-navigation"
+          >
+            {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileNavOpen && (
+        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="xl:hidden border-t border-white/[0.08] bg-[#080B18] px-4 py-3 flex flex-col gap-1">
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              aria-current={activeSection === link.id ? 'page' : undefined}
+              onClick={() => {
+                onNavigate(link.id);
+                setMobileNavOpen(false);
+              }}
+              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                activeSection === link.id
+                  ? 'bg-[#111827] text-[#FFC400]'
+                  : 'text-slate-300 hover:bg-[#111827]'
+              }`}
+            >
+              {link.label}
+            </button>
+          ))}
+          <button type="button" onClick={() => { onNavigate('genres'); setMobileNavOpen(false); }} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-[#111827]">Genres & Collections</button>
+          <button type="button" onClick={() => { onSelectCategory('top_rated'); setMobileNavOpen(false); }} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-[#111827]">Top Rated & Recently Updated</button>
+          <button type="button" onClick={() => { onOpenSOS('help'); setMobileNavOpen(false); }} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-[#111827]">SOS · Help & Support</button>
+          {user && (
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('dashboard');
+                setMobileNavOpen(false);
+              }}
+              className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#111827]"
+            >
+              Account & Dashboard
+            </button>
+          )}
+        </nav>
+      )}
+    </header>
+  );
+}

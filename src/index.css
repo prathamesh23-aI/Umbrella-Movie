@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-cinema-bg: #080B18;
+  --color-cinema-surface: #111827;
+  --color-cinema-yellow: #FFC400;
+  --color-cinema-red: #E53935;
+  --color-popcorn-white: #FFF8E7;
+  --color-accent-gold: #FFDA63;
+}
+
+@layer base {
+  html {
+    background-color: #080B18;
+    color: #ffffff;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffda63;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #ffc400;
+    color: #080b18;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal cinema swimlanes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,673 @@
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { X } from 'lucide-react';
+import { Footer, type FooterTopic } from './components/Footer';
+import { GenreAndCollectionsSection } from './components/GenreAndCollectionsSection';
+import { HeroSection } from './components/HeroSection';
+import { MovieCard } from './components/MovieCard';
+import { Navbar, type NavSection } from './components/Navbar';
+import { PopcornMascot } from './components/PopcornMascot';
+import { RecentUpdatesSection } from './components/RecentUpdatesSection';
+import { SwimlaneRow } from './components/SwimlaneRow';
+import type { DashboardTab } from './components/UserDashboardView';
+import { AdvertisingProvider } from './context/AdvertisingContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import {
+  NotificationProvider,
+  useNotifications,
+} from './context/NotificationContext';
+import { api } from './lib/api';
+import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
+
+const MovieDetailView = lazy(() =>
+  import('./components/MovieDetailView').then((module) => ({ default: module.MovieDetailView }))
+);
+const Jailer2View = lazy(() =>
+  import('./components/Jailer2View').then((module) => ({ default: module.Jailer2View }))
+);
+const RamayanaView = lazy(() =>
+  import('./components/RamayanaView').then((module) => ({ default: module.RamayanaView }))
+);
+const UserDashboardView = lazy(() =>
+  import('./components/UserDashboardView').then((module) => ({ default: module.UserDashboardView }))
+);
+const SearchOverlay = lazy(() =>
+  import('./components/SearchOverlay').then((module) => ({ default: module.SearchOverlay }))
+);
+const VideoPlayerModal = lazy(() =>
+  import('./components/VideoPlayerModal').then((module) => ({ default: module.VideoPlayerModal }))
+);
+
+function ToastStack() {
+  const { toasts, dismissToast } = useAuth();
+  if (toasts.length === 0) return null;
+
+  return (
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm">
+      {toasts.map((toast) => (
+        <div
+          key={toast.id}
+          className={`rounded-xl border px-4 py-3 text-sm shadow-2xl flex items-center justify-between gap-3 backdrop-blur-md ${
+            toast.tone === 'error'
+              ? 'border-[#E53935]/50 bg-[#111827]/95 text-rose-200'
+              : toast.tone === 'success'
+                ? 'border-[#FFC400]/50 bg-[#111827]/95 text-white'
+                : 'border-white/15 bg-[#111827]/95 text-slate-200'
+          }`}
+        >
+          <span>{toast.text}</span>
+          <button
+            type="button"
+            onClick={() => dismissToast(toast.id)}
+            className="text-slate-400 hover:text-white cursor-pointer shrink-0"
+            aria-label="Dismiss notification"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function UmbrellaAppShell() {
+  const {
+    activeProfile,
+    watchlistIds,
+    continueWatching,
+  } = useAuth();
+  const { syncCatalogWatchlistReleases } = useNotifications();
+
+  const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+  const [activeSection, setActiveSection] = useState<NavSection>('home');
+  const [dashboardTab, setDashboardTab] = useState<DashboardTab>('library');
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(() => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#movie/')) {
+      return decodeURIComponent(hash.slice('#movie/'.length));
+    }
+    return null;
+  });
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchInitialGenre, setSearchInitialGenre] = useState('All');
+  const [selectedGenreTab, setSelectedGenreTab] = useState('All');
+  const [selectedLanguage, setSelectedLanguage] = useState('All');
+  const [selectedRegion, setSelectedRegion] = useState('All');
+  const [selectedCollectionId, setSelectedCollectionId] = useState<string | null>(null);
+  const [catalogSort, setCatalogSort] = useState<'default' | 'rating' | 'recent'>('default');
+  const [requestedFooterTopic, setRequestedFooterTopic] = useState<FooterTopic>(null);
+  const [facetBrowse, setFacetBrowse] = useState(false);
+  const [playerState, setPlayerState] = useState<{
+    movie: MovieItem;
+    episode?: Episode;
+    initialPositionSec?: number;
+  } | null>(null);
+
+  const loadCatalog = useCallback(async () => {
+    setLoading(true);
+    setLoadError('');
+    try {
+      const data = await api.getCatalog();
+      setCatalog(data);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : 'Could not load movie catalog.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadCatalog();
+  }, [loadCatalog, activeProfile?.id]);
+
+  useEffect(() => {
+    if (catalog) {
+      syncCatalogWatchlistReleases(catalog.allItems);
+    }
+  }, [catalog, syncCatalogWatchlistReleases]);
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  // Sync browser hash navigation for shareable detail pages
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#movie/')) {
+        setSelectedSlug(decodeURIComponent(hash.slice('#movie/'.length)));
+      } else {
+        setSelectedSlug(null);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openMovieDetail = useCallback((movie: MovieItem) => {
+    setSelectedSlug(movie.slug);
+    window.location.hash = `#movie/${encodeURIComponent(movie.slug)}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const closeMovieDetail = useCallback(() => {
+    setSelectedSlug(null);
+    if (window.location.hash.startsWith('#movie/')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  const handleNavigate = useCallback(
+    (section: NavSection) => {
+      closeMovieDetail();
+      setActiveSection(section);
+      if (section === 'dashboard') {
+        setDashboardTab('library');
+      }
+      setSelectedGenreTab('All');
+      setSelectedLanguage('All');
+      setSelectedRegion('All');
+      setSelectedCollectionId(null);
+      setCatalogSort('default');
+      setFacetBrowse(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [closeMovieDetail]
+  );
+
+  const openAdRevenueDashboard = useCallback(() => {
+    closeMovieDetail();
+    setDashboardTab('advertising');
+    setActiveSection('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [closeMovieDetail]);
+
+  const selectCatalogGenre = useCallback((genre: string) => {
+    closeMovieDetail();
+    setActiveSection('movies');
+    setSelectedGenreTab(genre);
+    setSelectedLanguage('All');
+    setSelectedRegion('All');
+    setSelectedCollectionId(null);
+    setCatalogSort('default');
+    setFacetBrowse(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [closeMovieDetail]);
+
+  const selectCatalogCollection = useCallback((collectionId: string) => {
+    closeMovieDetail();
+    setActiveSection('movies');
+    setSelectedGenreTab('All');
+    setSelectedLanguage('All');
+    setSelectedRegion('All');
+    setSelectedCollectionId(collectionId);
+    setCatalogSort('default');
+    setFacetBrowse(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [closeMovieDetail]);
+
+  const selectCatalogCategory = useCallback((category: 'top_rated' | 'recent') => {
+    closeMovieDetail();
+    setActiveSection('movies');
+    setSelectedGenreTab('All');
+    setSelectedLanguage('All');
+    setSelectedRegion('All');
+    setSelectedCollectionId(null);
+    setCatalogSort(category === 'top_rated' ? 'rating' : 'recent');
+    setFacetBrowse(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [closeMovieDetail]);
+
+  const selectMovieBySlug = useCallback(
+    (slug: string) => {
+      const match = catalog?.allItems.find((m) => m.slug === slug);
+      if (match) {
+        openMovieDetail(match);
+      } else {
+        setSelectedSlug(slug);
+        window.location.hash = `#movie/${encodeURIComponent(slug)}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [catalog?.allItems, openMovieDetail]
+  );
+
+  const handlePlayMovie = useCallback(
+    (movie: MovieItem, episode?: Episode, initialPos?: number) => {
+      if (movie.slug === 'jailer-2' || movie.slug === 'ramayana-rise-of-a-legend') {
+        openMovieDetail(movie);
+        return;
+      }
+      const savedProgress = continueWatching.find(
+        (cw) =>
+          cw.movie.id === movie.id &&
+          (!episode || cw.episode?.id === episode.id)
+      );
+      setPlayerState({
+        movie,
+        episode: episode ?? movie.episodes?.[0],
+        initialPositionSec:
+          typeof initialPos === 'number'
+            ? initialPos
+            : savedProgress?.progress.positionSeconds ?? 0,
+      });
+    },
+    [continueWatching, openMovieDetail]
+  );
+
+  const filteredMoviesSection = useMemo(() => {
+    if (!catalog) return [];
+    let list = catalog.allItems;
+    if (activeSection === 'movies' && !facetBrowse) {
+      list = list.filter((m) => m.type === 'movie');
+    } else if (activeSection === 'series' && !facetBrowse) {
+      list = list.filter((m) => m.type === 'series');
+    } else if (activeSection === 'watchlist') {
+      list = list.filter((m) => watchlistIds.includes(m.id));
+    }
+
+    if (selectedGenreTab !== 'All') {
+      list = list.filter((m) => m.genres.includes(selectedGenreTab));
+    }
+    if (selectedLanguage !== 'All') {
+      list = list.filter((m) => m.language === selectedLanguage);
+    }
+    if (selectedRegion !== 'All') {
+      list = list.filter((m) => m.country === selectedRegion);
+    }
+    if (selectedCollectionId) {
+      const collection = catalog.collections.find((item) => item.id === selectedCollectionId);
+      list = collection ? list.filter((movie) => collection.movieIds.includes(movie.id)) : [];
+    }
+    if (catalogSort === 'rating') list = [...list].sort((a, b) => b.imdbRating - a.imdbRating);
+    if (catalogSort === 'recent') list = [...list].sort((a, b) => Number(b.isRecentlyAdded) - Number(a.isRecentlyAdded) || b.releaseYear - a.releaseYear);
+    return list;
+  }, [catalog, activeSection, selectedGenreTab, selectedLanguage, selectedRegion, selectedCollectionId, catalogSort, facetBrowse, watchlistIds]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#080B18] text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#FFC400] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#080B18]"
+      >
+        Skip to content
+      </a>
+      <Navbar
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        genres={catalog?.genres ?? []}
+        collections={catalog?.collections ?? []}
+        onSelectGenre={selectCatalogGenre}
+        onSelectCollection={selectCatalogCollection}
+        onSelectCategory={selectCatalogCategory}
+        onOpenSOS={(topic) => setRequestedFooterTopic(topic)}
+        onOpenSearch={() => {
+          setSearchInitialGenre('All');
+          setSearchOpen(true);
+        }}
+        onSelectMovieSlug={(slug) => {
+          setSelectedSlug(slug);
+          window.location.hash = `#movie/${encodeURIComponent(slug)}`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        {!isOnline && (
+          <div className="border-b border-[#FFC400]/30 bg-[#111827] px-4 sm:px-8 py-4">
+            <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <PopcornMascot size="sm" variant="offline" badgeText="Offline" />
+                <div>
+                  <p className="text-sm font-semibold text-[#FFF8E7]">
+                    You are currently offline
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Popcorn is resting in the cinema chair until your connection returns.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => void loadCatalog()}
+                className="h-9 px-4 rounded-lg bg-[#FFC400] text-[#080B18] text-xs font-semibold cursor-pointer shrink-0"
+              >
+                Reconnect
+              </button>
+            </div>
+          </div>
+        )}
+
+        {loading && !catalog ? (
+          <div className="min-h-[70vh] flex flex-col items-center justify-center px-4">
+            <PopcornMascot
+              size="lg"
+              variant="bounce"
+              caption="Popcorn is grabbing fresh reels... Loading Umbrella Movie."
+            />
+          </div>
+        ) : loadError && !catalog ? (
+          <div className="max-w-lg mx-auto py-24 px-4 text-center space-y-5">
+            <PopcornMascot size="lg" variant="confused" badgeText="Error" caption={loadError} />
+            <button
+              type="button"
+              onClick={() => void loadCatalog()}
+              className="h-11 px-6 rounded-xl bg-[#FFC400] text-[#080B18] font-semibold text-sm cursor-pointer"
+            >
+              Retry Connection
+            </button>
+          </div>
+        ) : selectedSlug ? (
+          <Suspense fallback={<div className="min-h-[50vh] grid place-items-center text-sm text-slate-400">Loading title details…</div>}>
+          {selectedSlug === 'jailer-2' ? (
+            <Jailer2View
+              onBack={closeMovieDetail}
+              relatedMovies={catalog?.popular.filter((movie) => movie.slug !== 'jailer-2').slice(0, 10) || []}
+              onSelectMovie={openMovieDetail}
+              onPlayMovie={(movie) => handlePlayMovie(movie)}
+            />
+          ) : selectedSlug === 'ramayana-rise-of-a-legend' ? (
+            <RamayanaView onBack={closeMovieDetail} />
+          ) : (
+            <MovieDetailView
+              slug={selectedSlug}
+              onBack={closeMovieDetail}
+              onSelectMovie={openMovieDetail}
+              onPlay={(m, ep) => handlePlayMovie(m, ep)}
+              onCatalogRefresh={() => void loadCatalog()}
+              onOpenAdDashboard={openAdRevenueDashboard}
+            />
+          )}
+          </Suspense>
+        ) : activeSection === 'dashboard' && catalog ? (
+          <Suspense fallback={<div className="min-h-[50vh] grid place-items-center text-sm text-slate-400">Loading your dashboard…</div>}>
+          <UserDashboardView
+            allMovies={catalog.allItems}
+            initialTab={dashboardTab}
+            onSelectMovie={openMovieDetail}
+            onPlayMovie={(m, pos) => handlePlayMovie(m, m.episodes?.[0], pos)}
+          />
+          </Suspense>
+        ) : activeSection === 'home' && catalog ? (
+          <>
+            <HeroSection
+              items={catalog.heroItems}
+              onPlay={(m) => handlePlayMovie(m)}
+              onSelectMovie={openMovieDetail}
+            />
+
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-16 space-y-12">
+              <RecentUpdatesSection
+                movies={catalog.allItems
+                  .filter((item) => item.isRecentlyAdded && item.type === 'movie')
+                  .sort((a, b) => b.releaseYear - a.releaseYear || b.popularityScore - a.popularityScore)}
+                series={catalog.allItems
+                  .filter((item) => item.isRecentlyAdded && item.type === 'series')
+                  .sort((a, b) => b.releaseYear - a.releaseYear || b.popularityScore - a.popularityScore)}
+                onSelectMovie={openMovieDetail}
+                onPlayMovie={(movie) => handlePlayMovie(movie)}
+                onBrowseMovies={() => handleNavigate('movies')}
+                onBrowseSeries={() => handleNavigate('series')}
+              />
+
+              {continueWatching.length > 0 && (
+                <SwimlaneRow
+                  title="Continue Watching"
+                  subtitle="Pick up where you left off"
+                  items={continueWatching.map((cw) => {
+                    const pct =
+                      cw.progress.durationSeconds > 0
+                        ? Math.round(
+                            (cw.progress.positionSeconds /
+                              cw.progress.durationSeconds) *
+                              100
+                          )
+                        : 0;
+                    return { movie: cw.movie, progressPercent: pct };
+                  })}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                />
+              )}
+
+              <SwimlaneRow
+                title="Featured Titles"
+                subtitle="Stream blockbusters and high-definition releases"
+                items={catalog.allItems.map((movie) => ({ movie }))}
+                onSelectMovie={openMovieDetail}
+                onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+              />
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">
+                      Stream online
+                    </p>
+                    <h2 className="mt-1 font-display text-xl font-bold text-white">
+                      All Titles
+                    </h2>
+                  </div>
+                  <span className="text-xs text-slate-500">
+                    {catalog.allItems.length} available
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
+                  {catalog.allItems.map((movie) => (
+                    <MovieCard
+                      key={movie.id}
+                      movie={movie}
+                      onSelect={openMovieDetail}
+                      onPlay={(m) => handlePlayMovie(m)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        ) : catalog ? (
+          /* Filtered Catalog Views: Movies / TV Shows / Genres / Watchlist */
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+              <div>
+                <p className="text-xs font-semibold text-[#FFC400]">
+                  Umbrella Movie Catalog
+                </p>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+                  {selectedCollectionId
+                    ? catalog.collections.find((collection) => collection.id === selectedCollectionId)?.title || 'Collection'
+                    : catalogSort === 'rating'
+                    ? 'Top Rated Titles'
+                    : catalogSort === 'recent'
+                      ? 'Recently Updated'
+                      : facetBrowse
+                    ? 'Explore Titles'
+                    : activeSection === 'movies'
+                    ? 'Movies'
+                    : activeSection === 'series'
+                      ? 'TV Shows & Anthologies'
+                      : activeSection === 'genres'
+                        ? 'Browse By Genre'
+                        : 'My Watchlist'}
+                </h1>
+              </div>
+
+              {/* Interactive Genre Filter Buttons */}
+              {activeSection !== 'watchlist' && (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">Genre</span>
+                    {['All', ...catalog.genres.map((g) => g.name)].map((genreName) => (
+                      <button
+                        key={genreName}
+                        type="button"
+                        onClick={() => setSelectedGenreTab(genreName)}
+                        aria-pressed={selectedGenreTab === genreName}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          selectedGenreTab === genreName
+                            ? 'bg-[#FFC400] text-[#080B18]'
+                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                        }`}
+                      >
+                        {genreName}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">Language</span>
+                    {['All', ...Array.from(new Set(catalog.allItems.map((m) => m.language))).sort()].map((language) => (
+                      <button
+                        key={language}
+                        type="button"
+                        onClick={() => setSelectedLanguage(language)}
+                        aria-pressed={selectedLanguage === language}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          selectedLanguage === language
+                            ? 'bg-[#FFC400] text-[#080B18]'
+                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                        }`}
+                      >
+                        {language === 'All' ? 'All languages' : language}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">Region</span>
+                    {['All', ...Array.from(new Set(catalog.allItems.map((m) => m.country))).sort()].map((region) => (
+                      <button
+                        key={region}
+                        type="button"
+                        onClick={() => setSelectedRegion(region)}
+                        aria-pressed={selectedRegion === region}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          selectedRegion === region
+                            ? 'bg-[#FFC400] text-[#080B18]'
+                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                        }`}
+                      >
+                        {region === 'All' ? 'All regions' : region}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {activeSection === 'genres' && selectedGenreTab === 'All' && (
+              <GenreAndCollectionsSection
+                genres={catalog.genres}
+                collections={catalog.collections}
+                allMovies={catalog.allItems}
+                onSelectGenre={(g) => setSelectedGenreTab(g)}
+                onSelectMovie={openMovieDetail}
+              />
+            )}
+
+            {filteredMoviesSection.length === 0 ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 py-16 px-6 flex flex-col items-center justify-center text-center space-y-5">
+                <PopcornMascot
+                  size="lg"
+                  variant="ticket"
+                  caption={
+                    activeSection === 'watchlist'
+                      ? 'Your Watchlist ticket is blank—tap + on any film to add it here.'
+                      : selectedLanguage !== 'All'
+                        ? `No titles in ${selectedLanguage} are available right now.`
+                        : selectedRegion !== 'All'
+                          ? `No titles from ${selectedRegion} are available right now.`
+                          : selectedGenreTab !== 'All'
+                            ? `No ${selectedGenreTab} titles match this filter right now.`
+                            : 'No titles match these filters right now.'
+                  }
+                />
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('home')}
+                  className="h-11 px-6 rounded-xl bg-[#FFC400] text-[#080B18] font-semibold text-sm cursor-pointer"
+                >
+                  Explore Homepage
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
+                  {filteredMoviesSection.map((movie) => (
+                    <MovieCard
+                      key={movie.id}
+                      movie={movie}
+                      onSelect={openMovieDetail}
+                      onPlay={(m) => handlePlayMovie(m)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
+      </main>
+
+      <Footer
+        onNavigateHome={() => handleNavigate('home')}
+        onOpenAdDashboard={openAdRevenueDashboard}
+        requestedTopic={requestedFooterTopic}
+        onTopicHandled={() => setRequestedFooterTopic(null)}
+      />
+
+      {catalog && (
+        <Suspense fallback={null}>
+        {searchOpen && <SearchOverlay
+          open={searchOpen}
+          initialGenre={searchInitialGenre}
+          trendingSearches={catalog.trendingSearches}
+          onClose={() => setSearchOpen(false)}
+          onSelectMovie={openMovieDetail}
+          onPlayMovie={(m) => handlePlayMovie(m)}
+        />}
+        </Suspense>
+      )}
+
+      {playerState && (
+        <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-black/90 text-sm text-white">Loading player…</div>}>
+        <VideoPlayerModal
+          movie={playerState.movie}
+          episode={playerState.episode}
+          initialPositionSec={playerState.initialPositionSec}
+          onClose={() => setPlayerState(null)}
+          onSelectEpisode={(ep) =>
+            setPlayerState((prev) =>
+              prev ? { ...prev, episode: ep, initialPositionSec: 0 } : null
+            )
+          }
+        />
+        </Suspense>
+      )}
+
+      <ToastStack />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <NotificationProvider>
+        <AdvertisingProvider>
+          <UmbrellaAppShell />
+        </AdvertisingProvider>
+      </NotificationProvider>
+    </AuthProvider>
+  );
+}

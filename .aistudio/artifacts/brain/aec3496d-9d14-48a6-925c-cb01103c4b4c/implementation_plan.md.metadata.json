@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for the Umbrella Movie Advertising Revenue Management module, covering privacy-respecting ad-block detection with Popcorn mascot fallback, multi-format ad placements (display banners, native cards, sponsored placements, and 5-second skippable video pre-roll/mid-roll ads), consent management, and a dedicated Ad Revenue Analytics & Campaign Management tab in the Dashboard with interactive geo-targeting and ad-blocker preview controls.",
+  "updatedAt":  "2026-11-14T08:24:44.674872688Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

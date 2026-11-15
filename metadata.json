@@ -1,0 +1,6 @@
+{
+  "name": "Umbrella Movie",
+  "description": "Every Story. One Destination. Global movie streaming and entertainment discovery platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

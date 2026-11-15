@@ -1,0 +1,38 @@
+{
+  "movies": [
+    {
+      "id": "licensed-title-001",
+      "slug": "licensed-title-001",
+      "title": "Licensed Title",
+      "type": "movie",
+      "tagline": "A short promotional tagline.",
+      "synopsis": "A concise synopsis for the title.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 120,
+      "imdbRating": 0,
+      "popularityScore": 0,
+      "language": "English",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "Your license attribution / agreement reference",
+      "genres": ["Drama"],
+      "director": "Director Name",
+      "cast": [
+        { "id": "cast-001", "name": "Performer Name", "role": "Lead", "department": "Cast" }
+      ],
+      "posterUrl": "https://media.example.com/artwork/poster.jpg",
+      "backdropUrl": "https://media.example.com/artwork/backdrop.jpg",
+      "trailerUrl": "https://media.example.com/trailers/title-trailer.mp4",
+      "isHeroFeatured": false,
+      "isTrending": false,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [
+        { "id": "asset-001", "quality": "1080p", "format": "hls", "url": "https://media.example.com/streams/title/master.m3u8" }
+      ],
+      "subtitles": []
+    }
+  ]
+}
