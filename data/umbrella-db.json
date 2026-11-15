@@ -11960,7 +11960,7 @@
       "language": "Telugu",
       "country": "India",
       "maturityRating": "PG-13",
-      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "licenseLabel": "7 Verified HD Servers Online",
       "genres": [
         "Action",
         "Drama",
@@ -11993,11 +11993,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1057265"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt23865918?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1057265?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1057265"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt23865918"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1057265"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1057265"
+        }
+      ],
       "subtitles": []
     },
     {
