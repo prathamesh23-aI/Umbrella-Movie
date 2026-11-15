@@ -24,17 +24,28 @@ export function ComingSoonSection({
   const [selectedYear, setSelectedYear] = useState<'all' | 2025 | 2026 | 2027>('all');
   const [selectedFormat, setSelectedFormat] = useState<'all' | 'movie' | 'series'>('all');
 
-  const counts = useMemo(() => {
-    return {
-      all: upcomingTitles.length,
-      y2025: upcomingTitles.filter((m) => m.releaseYear === 2025).length,
-      y2026: upcomingTitles.filter((m) => m.releaseYear === 2026).length,
-      y2027: upcomingTitles.filter((m) => m.releaseYear >= 2027).length,
-    };
+  // Strictly filter for non-released titles without playable streams
+  const nonReleasedTitles = useMemo(() => {
+    return upcomingTitles.filter(
+      (m) =>
+        m.releaseStatus === 'upcoming' &&
+        !m.mediaAssets?.length &&
+        !m.embedServers?.length &&
+        !m.episodes?.some((ep) => ep.mediaAssets?.length || ep.embedServers?.length)
+    );
   }, [upcomingTitles]);
 
+  const counts = useMemo(() => {
+    return {
+      all: nonReleasedTitles.length,
+      y2025: nonReleasedTitles.filter((m) => m.releaseYear === 2025).length,
+      y2026: nonReleasedTitles.filter((m) => m.releaseYear === 2026).length,
+      y2027: nonReleasedTitles.filter((m) => m.releaseYear >= 2027).length,
+    };
+  }, [nonReleasedTitles]);
+
   const displayedTitles = useMemo(() => {
-    let list = upcomingTitles;
+    let list = nonReleasedTitles;
     if (selectedYear !== 'all') {
       if (selectedYear === 2027) {
         list = list.filter((m) => m.releaseYear >= 2027);
@@ -47,9 +58,9 @@ export function ComingSoonSection({
     }
     // Show top 12 anticipated
     return list.slice(0, 12);
-  }, [upcomingTitles, selectedYear, selectedFormat]);
+  }, [nonReleasedTitles, selectedYear, selectedFormat]);
 
-  if (upcomingTitles.length === 0) return null;
+  if (nonReleasedTitles.length === 0) return null;
 
   return (
     <section

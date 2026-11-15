@@ -290,20 +290,21 @@ function UmbrellaAppShell() {
   );
 
   const isPlayable = useCallback((movie: MovieItem) => {
-    if (movie.releaseStatus === 'upcoming') return false;
-    return (
+    return Boolean(
+      movie.releaseStatus === 'released' ||
       movie.slug === 'jailer-2' ||
       movie.slug === 'ramayana-rise-of-a-legend' ||
+      movie.slug === 'peddi' ||
       movie.mediaAssets.length > 0 ||
-      Boolean(movie.embedServers?.length) ||
-      Boolean(movie.episodes?.some((ep) => ep.mediaAssets.length > 0 || ep.embedServers?.length))
+      movie.embedServers?.length ||
+      movie.episodes?.some((ep) => ep.mediaAssets.length > 0 || ep.embedServers?.length)
     );
   }, []);
 
   const upcomingMovies = useMemo(() => {
     if (!catalog) return [];
     return catalog.allItems.filter(
-      (m) => m.releaseStatus === 'upcoming' || (!isPlayable(m) && m.releaseYear >= 2025)
+      (m) => m.releaseStatus === 'upcoming' && !isPlayable(m)
     );
   }, [catalog, isPlayable]);
 

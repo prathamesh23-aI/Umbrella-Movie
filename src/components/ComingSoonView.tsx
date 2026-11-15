@@ -42,6 +42,17 @@ export function ComingSoonView({
   const [sortBy, setSortBy] = useState<'anticipated' | 'year' | 'alpha'>('anticipated');
   const [spotlightIndex, setSpotlightIndex] = useState(0);
 
+  // Strictly filter for non-released titles without playable streams
+  const nonReleasedTitles = useMemo(() => {
+    return upcomingTitles.filter(
+      (m) =>
+        m.releaseStatus === 'upcoming' &&
+        !m.mediaAssets?.length &&
+        !m.embedServers?.length &&
+        !m.episodes?.some((ep) => ep.mediaAssets?.length || ep.embedServers?.length)
+    );
+  }, [upcomingTitles]);
+
   // Curate 6 top upcoming tentpole blockbusters for the spotlight carousel
   const spotlightTitles = useMemo(() => {
     const tentpoleSlugs = [
@@ -56,14 +67,14 @@ export function ComingSoonView({
     ];
     const picked: MovieItem[] = [];
     for (const slug of tentpoleSlugs) {
-      const found = upcomingTitles.find((m) => m.slug.includes(slug) || slug.includes(m.slug));
+      const found = nonReleasedTitles.find((m) => m.slug.includes(slug) || slug.includes(m.slug));
       if (found && !picked.some((p) => p.id === found.id)) {
         picked.push(found);
       }
     }
     // If not found by slug, take highest popularity score
     if (picked.length < 5) {
-      const sorted = [...upcomingTitles].sort((a, b) => b.popularityScore - a.popularityScore);
+      const sorted = [...nonReleasedTitles].sort((a, b) => b.popularityScore - a.popularityScore);
       for (const m of sorted) {
         if (!picked.some((p) => p.id === m.id)) {
           picked.push(m);
@@ -72,36 +83,36 @@ export function ComingSoonView({
       }
     }
     return picked.slice(0, 6);
-  }, [upcomingTitles]);
+  }, [nonReleasedTitles]);
 
   const activeSpotlight = spotlightTitles[spotlightIndex] || spotlightTitles[0];
 
   // Slate counts
   const counts = useMemo(() => {
     return {
-      all: upcomingTitles.length,
-      y2025: upcomingTitles.filter((m) => m.releaseYear === 2025).length,
-      y2026: upcomingTitles.filter((m) => m.releaseYear === 2026).length,
-      y2027: upcomingTitles.filter((m) => m.releaseYear >= 2027).length,
-      movies: upcomingTitles.filter((m) => m.type === 'movie').length,
-      series: upcomingTitles.filter((m) => m.type === 'series').length,
+      all: nonReleasedTitles.length,
+      y2025: nonReleasedTitles.filter((m) => m.releaseYear === 2025).length,
+      y2026: nonReleasedTitles.filter((m) => m.releaseYear === 2026).length,
+      y2027: nonReleasedTitles.filter((m) => m.releaseYear >= 2027).length,
+      movies: nonReleasedTitles.filter((m) => m.type === 'movie').length,
+      series: nonReleasedTitles.filter((m) => m.type === 'series').length,
     };
-  }, [upcomingTitles]);
+  }, [nonReleasedTitles]);
 
   // Available unique genres
   const genres = useMemo(() => {
     const set = new Set<string>();
-    for (const m of upcomingTitles) {
+    for (const m of nonReleasedTitles) {
       for (const g of m.genres) {
         if (g) set.add(g);
       }
     }
     return ['All', ...Array.from(set).sort()];
-  }, [upcomingTitles]);
+  }, [nonReleasedTitles]);
 
   // Filtered titles
   const filteredTitles = useMemo(() => {
-    let list = upcomingTitles;
+    let list = nonReleasedTitles;
 
     // Filter year
     if (selectedYear !== 'all') {
@@ -495,7 +506,7 @@ export function ComingSoonView({
           </h3>
         </div>
         <span className="text-xs text-slate-400 font-medium">
-          Showing {filteredTitles.length} of {upcomingTitles.length} scheduled titles
+          Showing {filteredTitles.length} of {nonReleasedTitles.length} scheduled titles
         </span>
       </div>
 
