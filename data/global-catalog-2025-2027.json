@@ -478,8 +478,32 @@
     "mediaAssets": [],
     "embedServers": [
       {
-        "name": "Official Trailer HD",
-        "url": "https://www.youtube-nocookie.com/embed/73_1biulkYk?autoplay=1&rel=0"
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=533535"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt6263850?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/533535?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/533535"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt6263850"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/533535"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/533535"
       }
     ],
     "subtitles": []
@@ -20703,7 +20727,7 @@
   {
     "id": "mov-deadpool-wolverine",
     "slug": "deadpool-wolverine",
-    "title": "Deadpool and Wolverine",
+    "title": "Deadpool & Wolverine",
     "type": "movie",
     "tagline": "Experience Deadpool and Wolverine in HD on Umbrella Movie.",
     "synopsis": "Deadpool and Wolverine\\r\\nA listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine.\\r\\n&nbsp;",
@@ -88891,6 +88915,184 @@
       {
         "name": "Vidbolt HD",
         "url": "https://vidbolt.xyz/movie/372058"
+      }
+    ],
+    "subtitles": []
+  },
+  {
+    "id": "mov-deadpool-1",
+    "slug": "deadpool",
+    "title": "Deadpool",
+    "type": "movie",
+    "tagline": "Witness the beginning of the Merc with a Mouth.",
+    "synopsis": "A wisecracking mercenary gets experimented on and becomes immortal but ugly, and sets out to track down the man who ruined his looks.",
+    "releaseYear": 2016,
+    "runtimeMinutes": 108,
+    "imdbRating": 8.0,
+    "popularityScore": 96,
+    "language": "English",
+    "country": "United States",
+    "maturityRating": "R",
+    "licenseLabel": "Marvel Studios / 20th Century Fox",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Sci-Fi"
+    ],
+    "director": "Tim Miller",
+    "cast": [
+      {
+        "id": "c-dp1-1",
+        "name": "Ryan Reynolds",
+        "role": "Wade Wilson / Deadpool",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp1-2",
+        "name": "Morena Baccarin",
+        "role": "Vanessa",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp1-3",
+        "name": "Ed Skrein",
+        "role": "Ajax",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp1-4",
+        "name": "T.J. Miller",
+        "role": "Weasel",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/w780/3E53WEZJqP6aM84D8C5Bz5aKk5u.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/original/en971MEXui9vgirXlogucQv8fl1.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=293660"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt1431045?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/293660?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/293660"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt1431045"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/293660"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/293660"
+      }
+    ],
+    "subtitles": []
+  },
+  {
+    "id": "mov-deadpool-2",
+    "slug": "deadpool-2",
+    "title": "Deadpool 2",
+    "type": "movie",
+    "tagline": "The second coming.",
+    "synopsis": "Foul-mouthed mutant mercenary Wade Wilson assembles a team of fellow mutant rogues to protect a young boy with supernatural abilities from the brutal, time-traveling cyborg Cable.",
+    "releaseYear": 2018,
+    "runtimeMinutes": 119,
+    "imdbRating": 7.7,
+    "popularityScore": 95,
+    "language": "English",
+    "country": "United States",
+    "maturityRating": "R",
+    "licenseLabel": "Marvel Studios / 20th Century Fox",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Adventure"
+    ],
+    "director": "David Leitch",
+    "cast": [
+      {
+        "id": "c-dp2-1",
+        "name": "Ryan Reynolds",
+        "role": "Wade Wilson / Deadpool",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp2-2",
+        "name": "Josh Brolin",
+        "role": "Cable",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp2-3",
+        "name": "Morena Baccarin",
+        "role": "Vanessa",
+        "department": "Cast"
+      },
+      {
+        "id": "c-dp2-4",
+        "name": "Julian Dennison",
+        "role": "Russell Collins / Firefist",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/w780/to0spRl1CMDvyUbvdfr49avYwF5.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/original/3P52oz9HPQWxcwHOwxtyrVV0LKi.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=383498"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt5463162?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/383498?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/383498"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt5463162"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/383498"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/383498"
       }
     ],
     "subtitles": []

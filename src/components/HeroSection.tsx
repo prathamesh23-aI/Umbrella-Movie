@@ -56,37 +56,21 @@ export function HeroSection({
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-20 pb-16 lg:pt-28 lg:pb-24 flex flex-col justify-end min-h-[540px] lg:min-h-[640px]">
-        <div className="max-w-2xl space-y-5">
-          {/* Unboxed Kicker & Metadata (Zero-Pill Rule) */}
-          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-slate-200 font-medium">
-            <span className="text-[#FFC400] font-semibold">Featured Premiere</span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-14 lg:pt-32 lg:pb-20 flex flex-col justify-end min-h-[580px] lg:min-h-[700px]">
+        <div className="hero-glass-panel max-w-2xl space-y-5 rounded-[28px] p-5 sm:p-7 lg:p-8">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <span className="hero-kicker inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[#FFE28A]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFC400] shadow-[0_0_10px_#FFC400]" />
+              Featured Premiere
             </span>
-            <span>{current.genres.slice(0, 2).join(' / ')}</span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
-            </span>
-            <span className="font-mono tabular-nums">{current.releaseYear}</span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
-            </span>
-            <span className="font-mono tabular-nums">{current.runtimeMinutes}m</span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
-            </span>
-            <span className="font-mono tabular-nums text-[#FFC400]">
-              IMDb {current.imdbRating.toFixed(1)}
-            </span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
-            </span>
-            <span className="text-slate-300">{current.maturityRating}</span>
-            <span aria-hidden="true" className="text-slate-500">
-              ·
-            </span>
-            <span className="font-mono text-slate-300">{maxQuality}</span>
+            <span className="text-slate-300">{current.type === 'series' ? 'Series' : 'Movie'}</span>
+            {current.genres.slice(0, 2).map((genre) => (
+              <span key={genre} className="hero-meta-chip rounded-full px-3 py-1.5 text-slate-200">{genre}</span>
+            ))}
+            <span className="font-mono tabular-nums text-slate-200">{current.releaseYear}</span>
+            {current.runtimeMinutes > 0 && <span className="text-slate-400">{current.runtimeMinutes} min</span>}
+            {current.imdbRating > 0 && <span className="hero-rating rounded-full px-3 py-1.5 font-mono tabular-nums text-[#FFE28A]">★ {current.imdbRating.toFixed(1)}</span>}
+            <span className="hero-meta-chip rounded-full px-3 py-1.5 font-mono text-slate-200">{maxQuality}</span>
           </div>
 
           <h1
@@ -96,7 +80,7 @@ export function HeroSection({
             {current.title}
           </h1>
 
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl line-clamp-3">
+          <p className="text-slate-200 text-base sm:text-lg leading-7 max-w-xl line-clamp-3">
             {current.synopsis}
           </p>
 
@@ -145,6 +129,11 @@ export function HeroSection({
             {' · '}
             {current.licenseLabel}
           </p>
+        </div>
+
+        <div className="hero-poster-wrap absolute right-8 bottom-24 hidden w-[clamp(190px,20vw,280px)] overflow-hidden rounded-[26px] p-2.5 lg:block xl:right-12">
+          <SmartImage src={current.posterUrl} alt={`${current.title} poster artwork`} fallbackTitle={current.title} className="aspect-[2/3] w-full rounded-[19px] object-cover" />
+          <div className="pointer-events-none absolute inset-2.5 rounded-[19px] border border-white/15" />
         </div>
 
         {/* Hero Slide Controls */}
