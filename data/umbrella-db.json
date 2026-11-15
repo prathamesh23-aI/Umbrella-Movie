@@ -19136,6 +19136,4004 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": []
+    },
+    {
+      "id": "mov-india-tour-of-new-zealand",
+      "slug": "india-tour-of-new-zealand",
+      "title": "India vs New Zealand",
+      "type": "movie",
+      "tagline": "Experience India vs New Zealand in HD on Umbrella Movie.",
+      "synopsis": "Official Multimovies Website: Your Premier Hub for Streaming Movies, TV Shows, and Cartoons.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Featured Creator",
+      "cast": [],
+      "posterUrl": "https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000028131/1793689445603200_NZvsIND_1st_odi_landscape_thumb.jpg",
+      "backdropUrl": "https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000028131/1793689445603200_NZvsIND_1st_odi_landscape_thumb.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-doraemon-the-movie-new-nobita-and-the-castle-of-the-undersea-devil",
+      "slug": "doraemon-the-movie-new-nobita-and-the-castle-of-the-undersea-devil",
+      "title": "Doraemon the Movie: New Nobita and the Castle of the Undersea Devil",
+      "type": "movie",
+      "tagline": "Experience Doraemon the Movie: New Nobita and the Castle of the Undersea Devil in HD on Umbrella Movie.",
+      "synopsis": "Nobita and friends finds a secret underwater castle packed with mysteries and riches. With Doraemon's high-tech gadgets, they dive into an ocean adventure mixing humor, teamwork, and imagination in a breathtaking aquatic world.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 102,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Adventure",
+        "Animation"
+      ],
+      "director": "Wasabi Mizuta",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Wasabi Mizuta",
+          "role": "Doraemon (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Megumi Oohara",
+          "role": "Nobita (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Yumi Kakazu",
+          "role": "Shizuka (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Subaru Kimura",
+          "role": "Gian (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Tomokazu Seki",
+          "role": "Suneo (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Shoya Chiba",
+          "role": "Eru (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/pxd9rc03EMMln3tVFdfd427Fpsi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/pxd9rc03EMMln3tVFdfd427Fpsi.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1542261"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt38201958?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1542261?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1542261"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt38201958"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1542261"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1542261"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-a-knight-of-the-seven-kingdoms",
+      "slug": "a-knight-of-the-seven-kingdoms",
+      "title": "A Knight of the Seven Kingdoms",
+      "type": "series",
+      "tagline": "Experience A Knight of the Seven Kingdoms in HD on Umbrella Movie.",
+      "synopsis": "A century before the events of Game of Thrones, two unlikely heroes wandered Westeros: a young, naive but courageous knight, Ser Duncan the Tall, and his diminutive squire, Egg. Set in an age when the Targaryen line still holds the Iron Throne and the last dragon has not yet passed from living memor",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Drama"
+      ],
+      "director": "Peter Claffey",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Peter Claffey",
+          "role": "Ser Duncan 'Dunk' the Tall",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Dexter Sol Ansell",
+          "role": "Egg",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/7mkUu1F2hVUNgz24xO8HPx0D6mK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7mkUu1F2hVUNgz24xO8HPx0D6mK.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=224372&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/224372/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/224372/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/224372/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/224372/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/224372/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/224372/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-dhurandhar-the-revenge",
+      "slug": "dhurandhar-the-revenge",
+      "title": "Dhurandhar: The Revenge",
+      "type": "movie",
+      "tagline": "Experience Dhurandhar: The Revenge in HD on Umbrella Movie.",
+      "synopsis": "As rival gangs, corrupt officials and a ruthless Major Iqbal close in, Hamza\u2019s mission for his country spirals into a bloody personal war where the line between patriot and monster disappears in the streets of Lyari.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 229,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "director": "Ranveer Singh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ranveer Singh",
+          "role": "Hamza Ali Mazari / Jaskirat Singh Rangi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Arjun Rampal",
+          "role": "Major Iqbal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Rakesh Bedi",
+          "role": "Jameel Jamali",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "R. Madhavan",
+          "role": "Ajay Sanyal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Manav Gohil",
+          "role": "Sushant Bansal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Sara Arjun",
+          "role": "Yalina Jamali",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/6MQXwFxmP3wczqb9ixBfIJZEmrG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6MQXwFxmP3wczqb9ixBfIJZEmrG.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1582770"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt39139925?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1582770?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1582770"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt39139925"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1582770"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1582770"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-our-fault",
+      "slug": "our-fault",
+      "title": "Our Fault",
+      "type": "movie",
+      "tagline": "Experience Our Fault in HD on Umbrella Movie.",
+      "synopsis": "Jenna and Lion\u2019s wedding brings about the long-awaited reunion between Noah and Nick after their breakup. Nick\u2019s inability to forgive Noah stands as an insurmountable barrier. He, heir to his grandfather\u2019s businesses, and she, starting her professional life, resist fueling a flame that\u2019s still alive",
+      "releaseYear": 2025,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": "Nicole Wallace",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nicole Wallace",
+          "role": "Noah Mor\u00e1n",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Gabriel Guevara",
+          "role": "Nick Leister",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Gabriela Andrada",
+          "role": "Sof\u00eda Zabala",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Marta Hazas",
+          "role": "Rafaella Leister",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Goya Toledo",
+          "role": "Anabel",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Iv\u00e1n S\u00e1nchez",
+          "role": "William Leister",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/7QirCB1o80NEFpQGlQRZerZbQEp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7QirCB1o80NEFpQGlQRZerZbQEp.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1156594"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33311244?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1156594?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1156594"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33311244"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1156594"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1156594"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-pritam-and-pedro",
+      "slug": "pritam-and-pedro",
+      "title": "Pritam and Pedro",
+      "type": "series",
+      "tagline": "Experience Pritam and Pedro in HD on Umbrella Movie.",
+      "synopsis": "The dynamic between the two contrasting personalities, a seasoned cop who prefers old-school methods and a tech-savvy cop who relies on modern technology for investigations, as they navigate their partnership in solving crimes.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "director": "Arshad Warsi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Arshad Warsi",
+          "role": "Pedro",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Vir Hirani",
+          "role": "Pritam/Kabir",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Vikrant Massey",
+          "role": "Martin",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Shruti Marathe",
+          "role": "Shraddha",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Satyadeep Misra",
+          "role": "D N Sardesai",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/eAXSlqAJwpdsZ59G10lao9OJ4SG.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/eAXSlqAJwpdsZ59G10lao9OJ4SG.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=243206&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/243206/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/243206/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/243206/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/243206/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/243206/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/243206/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-satluj",
+      "slug": "satluj",
+      "title": "Satluj",
+      "type": "movie",
+      "tagline": "Experience Satluj in HD on Umbrella Movie.",
+      "synopsis": "Jaswant Singh Khalra, a human rights activist, challenges a hollow system in a courageous campaign to uncover murderous corruption during the nadir of Punjab\u2019s period of insurgency.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 163,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "director": "Diljit Dosanjh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Diljit Dosanjh",
+          "role": "Jaswant Singh Khalra",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Arjun Rampal",
+          "role": "Samudra Singh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Suvinder Vicky",
+          "role": "SSP Surjit Singh Sugga",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Geetika Vidya",
+          "role": "Pammi (Paramjit Kaur)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Kanwaljit Singh",
+          "role": "DGP Inderpal Singh Bitta",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Saurabh Sachdeva",
+          "role": "Senior Constable Satnam Singh",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/h7VptulPVCJUIvWCE2HzXdHljkj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/h7VptulPVCJUIvWCE2HzXdHljkj.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1155818"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt28089784?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1155818?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1155818"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt28089784"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1155818"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1155818"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-demon-slayer-kimetsu-no-yaiba-infinity-castle",
+      "slug": "demon-slayer-kimetsu-no-yaiba-infinity-castle",
+      "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+      "type": "movie",
+      "tagline": "Experience Demon Slayer: Kimetsu no Yaiba Infinity Castle in HD on Umbrella Movie.",
+      "synopsis": "As the Demon Slayer Corps members and Hashira engaged in a group strength training program, the Hashira Training, in preparation for the forthcoming battle against the demons, Muzan Kibutsuji appears at the Ubuyashiki Mansion. With the head of the Demon Corps in danger, Tanjiro and the Hashira rush",
+      "releaseYear": 2025,
+      "runtimeMinutes": 156,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Animation"
+      ],
+      "director": "Natsuki Hanae",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Natsuki Hanae",
+          "role": "Tanjiro Kamado (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Takahiro Sakurai",
+          "role": "Giyu Tomioka (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Akira Ishida",
+          "role": "Akaza (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Hiro Shimono",
+          "role": "Zenitsu Agatsuma (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Yoshimasa Hosoya",
+          "role": "Kaigaku (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Saori Hayami",
+          "role": "Shinobu Kocho (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1311031"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32820897?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1311031?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1311031"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32820897"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1311031"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1311031"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-bads-of-bollywood",
+      "slug": "the-bads-of-bollywood",
+      "title": "The Bastards of Bollywood",
+      "type": "series",
+      "tagline": "Experience The Bastards of Bollywood in HD on Umbrella Movie.",
+      "synopsis": "In this high-stakes drama, an ambitious outsider and his friends navigate the chaotic, larger-than-life, yet uncertain world of Bollywood.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Lakshya",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Lakshya",
+          "role": "Aasmaan Singh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Bobby Deol",
+          "role": "Ajay Talvar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Sahher Bambba",
+          "role": "Karishma Talvar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Raghav Juyal",
+          "role": "Parvez",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Mona Singh",
+          "role": "Neeta",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Manoj Pahwa",
+          "role": "Avtaar Singh",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/tW80eVy19UxCp9WZrmLiztdthSE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tW80eVy19UxCp9WZrmLiztdthSE.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=247043&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/247043/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/247043/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/247043/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/247043/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/247043/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/247043/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-jolly-llb-3",
+      "slug": "jolly-llb-3",
+      "title": "Jolly LLB 3",
+      "type": "movie",
+      "tagline": "Experience Jolly LLB 3 in HD on Umbrella Movie.",
+      "synopsis": "The third part of the Jolly LLB trilogy brings back Jagdish Tyagi and Jagdishwar Mishra for the biggest face-off as Janki Devi Solanki awaits justice against industrialist Khaitan in a satire on the judiciary, justice and the gulf between the privileged and the people on the other side of the spectr",
+      "releaseYear": 2025,
+      "runtimeMinutes": 157,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Akshay Kumar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Akshay Kumar",
+          "role": "Jagdishwar \"Jolly\" Mishra",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Arshad Warsi",
+          "role": "Jagdish \"Jolly\" Tyagi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Saurabh Shukla",
+          "role": "Justice Sunderlal Tripathi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Gajraj Rao",
+          "role": "Haribhai Khaitan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Amrita Rao",
+          "role": "Sandhya Tyagi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Huma Qureshi",
+          "role": "Pushpa Mishra",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/gC1kJpDPtaogbq7N543si20jC0w.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gC1kJpDPtaogbq7N543si20jC0w.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1015981"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27996020?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1015981?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1015981"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27996020"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1015981"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1015981"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-how-to-train-your-dragon-3",
+      "slug": "how-to-train-your-dragon-3",
+      "title": "How to Train Your Dragon",
+      "type": "movie",
+      "tagline": "Experience How to Train Your Dragon in HD on Umbrella Movie.",
+      "synopsis": "On the rugged isle of Berk, where Vikings and dragons have been bitter enemies for generations, Hiccup stands apart, defying centuries of tradition when he befriends Toothless, a feared Night Fury dragon. Their unlikely bond reveals the true nature of dragons, challenging the very foundations of Vik",
+      "releaseYear": 2025,
+      "runtimeMinutes": 125,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Family"
+      ],
+      "director": "Mason Thames",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mason Thames",
+          "role": "Hiccup",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Nico Parker",
+          "role": "Astrid",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Gerard Butler",
+          "role": "Stoick",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Nick Frost",
+          "role": "Gobber",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Gabriel Howell",
+          "role": "Snotlout",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Julian Dennison",
+          "role": "Fishlegs",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/7HqLLVjdjhXS0Qoz1SgZofhkIpE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7HqLLVjdjhXS0Qoz1SgZofhkIpE.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1087192"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26743210?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1087192?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1087192"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26743210"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1087192"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1087192"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-solo-leveling-reawakening",
+      "slug": "solo-leveling-reawakening",
+      "title": "Solo Leveling -ReAwakening",
+      "type": "movie",
+      "tagline": "Experience Solo Leveling -ReAwakening in HD on Umbrella Movie.",
+      "synopsis": "Over a decade after \u2018gates\u2019 connecting worlds appeared, awakening \u2018hunters\u2019 with superpowers, weakest hunter Sung Jinwoo encounters a double dungeon and accepts a mysterious quest, becoming the only one able to level up, changing his fate. A catch-up recap of the first season coupled with an exclusi",
+      "releaseYear": 2024,
+      "runtimeMinutes": 116,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Taito Ban",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Taito Ban",
+          "role": "Shun Mizushino (voice) (archive footage)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Genta Nakamura",
+          "role": "Kenta Morobishi (voice) (archive footage)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Haruna Mikawa",
+          "role": "Aoi Mizushino (voice) (archive footage)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Reina Ueda",
+          "role": "Shizuku Kousaka (voice) (archive footage)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Daisuke Hirakawa",
+          "role": "Shin Mogami (voice) (archive footage)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Hiroki Touchi",
+          "role": "Taiga Shirakawa (voice) (archive footage)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/hlfu6g0h0D65SjkVhQBU20zePTl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hlfu6g0h0D65SjkVhQBU20zePTl.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1357633"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33428606?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1357633?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1357633"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33428606"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1357633"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1357633"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-culpa-tuya",
+      "slug": "culpa-tuya",
+      "title": "Your Fault",
+      "type": "movie",
+      "tagline": "Experience Your Fault in HD on Umbrella Movie.",
+      "synopsis": "The love between Noah and Nick seems unwavering despite their parents\u2019 attempts to separate them. But his job and her entry into college open up their lives to new relationships that will shake the foundations of both their relationship and the Leister family itself.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 118,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": "Nicole Wallace",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nicole Wallace",
+          "role": "Noah Mor\u00e1n",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Gabriel Guevara",
+          "role": "Nick Leister",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Marta Hazas",
+          "role": "Rafaella Leister",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Iv\u00e1n S\u00e1nchez",
+          "role": "William Leister",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Eva Ruiz",
+          "role": "Jenna",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "V\u00edctor Varona",
+          "role": "Lion",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1156593"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt28510079?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1156593?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1156593"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt28510079"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1156593"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1156593"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-jaat",
+      "slug": "jaat",
+      "title": "Jaat",
+      "type": "movie",
+      "tagline": "Experience Jaat in HD on Umbrella Movie.",
+      "synopsis": "In a remote coastal village, ruthless criminal Ranatunga terrorizes the locals. A traveling stranger\u2019s chance encounter with his men uncovers the villagers\u2019 suffering. Realizing the deep-rooted corruption, he takes matters into his own hands. Armed with truth and justice, he sets out for a final con",
+      "releaseYear": 2025,
+      "runtimeMinutes": 153,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Sunny Deol",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sunny Deol",
+          "role": "Jaat",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Randeep Hooda",
+          "role": "Ranatunga",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Saiyami Kher",
+          "role": "SI Vijaya Lakshmi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Regena Cassandrra",
+          "role": "Bharathi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Vineet Kumar Singh",
+          "role": "Somulu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Ramya Krishnan",
+          "role": "Vasundhara",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/nzlO8Z6JH4JUmZ4XuwoFe52xgN1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/nzlO8Z6JH4JUmZ4XuwoFe52xgN1.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1306845"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32223398?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1306845?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1306845"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32223398"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1306845"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1306845"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-greatest-of-all-time",
+      "slug": "the-greatest-of-all-time",
+      "title": "The Greatest of All Time",
+      "type": "movie",
+      "tagline": "Experience The Greatest of All Time in HD on Umbrella Movie.",
+      "synopsis": "A once decorated member of the Special Anti-Terrorism Squad (SATS) is called back into action by his former colleagues for an important mission, setting him on a dangerous collision course with his own past.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 183,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Vijay",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vijay",
+          "role": "Gandhi / Jeevan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Prashanth",
+          "role": "Sunil Thiagarajan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Prabhu Deva",
+          "role": "Kalyan Sundaram",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Mohan",
+          "role": "Rajiv Menon",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Ajmal Ameer",
+          "role": "Ajay Govindharaj",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Jayaram",
+          "role": "Nazeer",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/5B0koej1juwlTdGUSsfScT2cXZU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5B0koej1juwlTdGUSsfScT2cXZU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1129608"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27487934?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1129608?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1129608"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27487934"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1129608"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1129608"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-from",
+      "slug": "from",
+      "title": "FROM",
+      "type": "series",
+      "tagline": "Experience FROM in HD on Umbrella Movie.",
+      "synopsis": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest \u2013 including the terrifying creatures that come out when the",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "director": "Harold Perrineau",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Harold Perrineau",
+          "role": "Boyd Stevens",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Catalina Sandino Moreno",
+          "role": "Tabitha Matthews",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Ricky He",
+          "role": "Kenny Liu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "David Alpay",
+          "role": "Jade Herrera",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Chloe Van Landschoot",
+          "role": "Kristi Miller",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Hannah Cheramy",
+          "role": "Julie Matthews",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/auyEi4Xho43HFvVQnd42LzqBdiV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/auyEi4Xho43HFvVQnd42LzqBdiV.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=124364&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/124364/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/124364/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/124364/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/124364/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/124364/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/124364/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-stree-2",
+      "slug": "stree-2",
+      "title": "Stree 2",
+      "type": "movie",
+      "tagline": "Experience Stree 2 in HD on Umbrella Movie.",
+      "synopsis": "A hollow headless creature \u2018Sarkata\u2019 is spreading terror in the sleepy small town of Chanderi. The trio of Vicky, Jana and Bittu, along with the wise man Rudra summon \u2018Stree\u2019, who has her own secrets, to save them and the town from the new monster.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 147,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Horror"
+      ],
+      "director": "Rajkummar Rao",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Rajkummar Rao",
+          "role": "Vicky",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Shraddha Kapoor",
+          "role": "Unnamed Woman",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Aparshakti Khurana",
+          "role": "Bittu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Abhishek Banerjee",
+          "role": "'Jana' Janardan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Pankaj Tripathi",
+          "role": "Rudra",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Anya Singh",
+          "role": "Chitti",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/rXFigM0VfGcxWZ8QWbnuTlVqpgW.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rXFigM0VfGcxWZ8QWbnuTlVqpgW.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1112426"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27510174?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1112426?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1112426"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27510174"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1112426"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1112426"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-deadpool-wolverine",
+      "slug": "deadpool-wolverine",
+      "title": "Deadpool and Wolverine",
+      "type": "movie",
+      "tagline": "Experience Deadpool and Wolverine in HD on Umbrella Movie.",
+      "synopsis": "Deadpool and Wolverine\\r\\nA listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine.\\r\\n&nbsp;",
+      "releaseYear": 2024,
+      "runtimeMinutes": 128,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "director": "Ryan Reynolds",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ryan Reynolds",
+          "role": "Wade Wilson / Deadpool / Nicepool",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Hugh Jackman",
+          "role": "Logan / Wolverine",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Emma Corrin",
+          "role": "Cassandra Nova",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Matthew Macfadyen",
+          "role": "Mr. Paradox",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Dafne Keen",
+          "role": "Laura / X-23",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Jon Favreau",
+          "role": "Happy Hogan",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=533535"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt6263850?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/533535?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/533535"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt6263850"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/533535"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/533535"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-solo-leveling",
+      "slug": "solo-leveling",
+      "title": "Solo Leveling",
+      "type": "series",
+      "tagline": "Experience Solo Leveling in HD on Umbrella Movie.",
+      "synopsis": "They say whatever doesn\u2019t kill you makes you stronger, but that\u2019s not the case for the world\u2019s weakest hunter Sung Jinwoo. After being brutally slaughtered by monsters in a high-ranking dungeon, Jinwoo came back with the System, a program only he could see, that\u2019s leveling him up in every way. Now,",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "War"
+      ],
+      "director": "Taito Ban",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Taito Ban",
+          "role": "Shun Mizushino (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Genta Nakamura",
+          "role": "Kenta Morobishi (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Haruna Mikawa",
+          "role": "Aoi Mizushino (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Reina Ueda",
+          "role": "Shizuku Kousaka (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Daisuke Hirakawa",
+          "role": "Shin Mogami (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Hiroki Touchi",
+          "role": "Taiga Shirakawa (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=127532&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/127532/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/127532/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/127532/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/127532/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/127532/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/127532/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-jawan",
+      "slug": "jawan",
+      "title": "Jawan",
+      "type": "movie",
+      "tagline": "Experience Jawan in HD on Umbrella Movie.",
+      "synopsis": "\\r\\n\\r\\nAn emotional journey of a prison warden, driven by a personal vendetta while keeping up to a promise made years ago, recruits inmates to commit outrageous crimes that shed light on corruption and injustice, in an attempt to get even with his past, and that leads him to an unexpected reunion.",
+      "releaseYear": 2023,
+      "runtimeMinutes": 169,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Animation"
+      ],
+      "director": "Shah Rukh Khan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shah Rukh Khan",
+          "role": "Vikram Rathore / Azad",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Nayanthara",
+          "role": "Narmada",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Vijay Sethupathi",
+          "role": "Kalee Gaikwad",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Deepika Padukone",
+          "role": "Aishwarya Rathore",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Sanjay Dutt",
+          "role": "Madhavan Naik",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Priyamani",
+          "role": "Laxmi",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/5LtSjMNw6j3LkG29Oa4O0iY5U8.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5LtSjMNw6j3LkG29Oa4O0iY5U8.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=872906"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt15354916?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/872906?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/872906"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt15354916"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/872906"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/872906"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-guns-and-gulaabs",
+      "slug": "guns-and-gulaabs",
+      "title": "Guns and Gulaabs",
+      "type": "series",
+      "tagline": "Experience Guns and Gulaabs in HD on Umbrella Movie.",
+      "synopsis": "\\r\\n\\r\\nIn the cartel-run town of Gulaabgunj, an unprecedented opium deal pulls a big-city cop and a lovesick mechanic into its chaotic clutches.\\r\\n\\r\\n",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "director": "Dulquer Salmaan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Dulquer Salmaan",
+          "role": "Arjun Varma",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Rajkummar Rao",
+          "role": "Paana Tipu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Adarsh Gourav",
+          "role": "Jugnu 'Chota' Ganchi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Gulshan Devaiah",
+          "role": "4 Cut Atmaram",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Satish Kaushik",
+          "role": "Ganchi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "TJ Bhanu",
+          "role": "Chandralekha",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/6jJmcfqBnb4Kua7N1cFwJQFR0k2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6jJmcfqBnb4Kua7N1cFwJQFR0k2.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=156714&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/156714/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/156714/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/156714/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/156714/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/156714/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/156714/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ajmer-92",
+      "slug": "ajmer-92",
+      "title": "Ajmer 92",
+      "type": "movie",
+      "tagline": "Experience Ajmer 92 in HD on Umbrella Movie.",
+      "synopsis": "Based on true events, Ajmer 92 tells the story of the grim plight of as many as 250 girls who were trapped, sexually exploited and blackmailed for years by caretakers of Ajmer Dargah, including many influential men in the area and Indian National Congress leaders in the city of Ajmer in Rajasthan in",
+      "releaseYear": 2023,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation"
+      ],
+      "director": "Sayaji Shinde",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sayaji Shinde",
+          "role": "Cast",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Manoj Joshi",
+          "role": "Cast",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Rajesh Sharma",
+          "role": "Cast",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Brijendra Kala",
+          "role": "Cast",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Zarina Wahab",
+          "role": "Cast",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Sumit Singh",
+          "role": "Cast",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/mBc7EMQaIGNeUIH7hhVtKn3HHhZ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mBc7EMQaIGNeUIH7hhVtKn3HHhZ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1132482"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27862531?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1132482?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1132482"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27862531"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1132482"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1132482"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-satyaprem-ki-katha",
+      "slug": "satyaprem-ki-katha",
+      "title": "Satyaprem Ki Katha",
+      "type": "movie",
+      "tagline": "Experience Satyaprem Ki Katha in HD on Umbrella Movie.",
+      "synopsis": "A young dreamer weds the woman he loves, oblivious to the fact that she does not share his joy.",
+      "releaseYear": 2023,
+      "runtimeMinutes": 146,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Drama"
+      ],
+      "director": "Kartik Aaryan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Kartik Aaryan",
+          "role": "Satyaprem",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Kiara Advani",
+          "role": "Katha",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Gajraj Rao",
+          "role": "Narayan Bhai",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Supriya Pathak",
+          "role": "Diwali Ben",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Siddharth Randeria",
+          "role": "Harikishen Bhai",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Shikha Talsania",
+          "role": "Sejal",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/ohKz3nyYMlJzqr3G0RkDbnLepxi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ohKz3nyYMlJzqr3G0RkDbnLepxi.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1020376"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt14914988?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1020376?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1020376"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt14914988"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1020376"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1020376"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-horimiya-the-missing-pieces",
+      "slug": "horimiya-the-missing-pieces",
+      "title": "Horimiya: The Missing Pieces",
+      "type": "series",
+      "tagline": "Experience Horimiya: The Missing Pieces in HD on Umbrella Movie.",
+      "synopsis": "When the popular Hori and the gloomy Miyamura meet, they reveal another side of themselves. Could this be the start of something new?",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "director": "Haruka Tomatsu",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Haruka Tomatsu",
+          "role": "Kyoko Hori (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Koki Uchiyama",
+          "role": "Izumi Miyamura (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Seiichiro Yamashita",
+          "role": "Toru Ishikawa (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Yurie Kozakai",
+          "role": "Yuki Yoshikawa (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Nobuhiko Okamoto",
+          "role": "Kakeru Sengoku (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Mao Ichimichi",
+          "role": "Remi Ayasaki (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/mNFcBM82O0AG5pU9JwOcJqH98G9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mNFcBM82O0AG5pU9JwOcJqH98G9.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=228663&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/228663/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/228663/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/228663/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/228663/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/228663/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/228663/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-extraction-2",
+      "slug": "extraction-2",
+      "title": "Extraction 2",
+      "type": "movie",
+      "tagline": "Experience Extraction 2 in HD on Umbrella Movie.",
+      "synopsis": "Tasked with extracting a family who is at the mercy of a Georgian gangster, Tyler Rake infiltrates one of the world\u2019s deadliest prisons in order to save them. But when the extraction gets hot, and the gangster dies in the heat of battle, his equally ruthless brother tracks down Rake and his team to",
+      "releaseYear": 2023,
+      "runtimeMinutes": 122,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Animation"
+      ],
+      "director": "Chris Hemsworth",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Chris Hemsworth",
+          "role": "Tyler Rake",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Golshifteh Farahani",
+          "role": "Nik Khan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Adam Bessa",
+          "role": "Yaz Khan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Tornike Gogrichiani",
+          "role": "Zurab Radiani / Nikoloz Radiani",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Tornike Bziava",
+          "role": "David Radiani",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Tinatin Dalakishvili",
+          "role": "Ketevan Radiani",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/wRxLAw4l17LqiFcPLkobriPTZAw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wRxLAw4l17LqiFcPLkobriPTZAw.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=697843"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12263384?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/697843?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/697843"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12263384"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/697843"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/697843"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-akudama-drive",
+      "slug": "akudama-drive",
+      "title": "Akudama Drive",
+      "type": "series",
+      "tagline": "Experience Akudama Drive in HD on Umbrella Movie.",
+      "synopsis": "Many years ago, a Great Civil War ravaged Japan, leaving the country fragmented between two regions: Kansai and Kanto. In Kansai, a group of six Akudama carry out missions given to them by a mysterious black cat, while evading the police. But a dangerous journey is about to unfold when a civilian gi",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Crime"
+      ],
+      "director": "Tomoyo Kurosawa",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Tomoyo Kurosawa",
+          "role": "Ordinary Person (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Yuuichirou Umehara",
+          "role": "Courier (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Shunsuke Takeuchi",
+          "role": "Brawler (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Shun Horie",
+          "role": "Hacker (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Megumi Ogata",
+          "role": "Doctor (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Subaru Kimura",
+          "role": "Hoodlum (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/9guUQdqCWB1P6yK35p6UJ7lhQVw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9guUQdqCWB1P6yK35p6UJ7lhQVw.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=100436&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/100436/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/100436/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/100436/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/100436/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/100436/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/100436/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-my-fault",
+      "slug": "my-fault",
+      "title": "My fault",
+      "type": "movie",
+      "tagline": "Experience My fault in HD on Umbrella Movie.",
+      "synopsis": "Noah must leave his town, boyfriend and friends to move into the mansion of William Leister, his mother Rafaela\u2019s newly rich husband. On the other hand, 17 years old, proud and independent, Noah resists living in a mansion surrounded by luxury. There she meets Nick, her new stepbrother, and the clas",
+      "releaseYear": 2023,
+      "runtimeMinutes": 117,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Drama"
+      ],
+      "director": "Nicole Wallace",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nicole Wallace",
+          "role": "Noah",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Gabriel Guevara",
+          "role": "Nick",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Marta Hazas",
+          "role": "Rafaella",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Iv\u00e1n S\u00e1nchez",
+          "role": "William",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Eva Ruiz",
+          "role": "Jenna",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "V\u00edctor Varona",
+          "role": "Lion",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/oz4U9eA6ilYf1tyiVuGmkftdLac.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/oz4U9eA6ilYf1tyiVuGmkftdLac.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1010581"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt21909764?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1010581?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1010581"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt21909764"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1010581"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1010581"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-adipurush",
+      "slug": "adipurush",
+      "title": "Adipurush",
+      "type": "movie",
+      "tagline": "Experience Adipurush in HD on Umbrella Movie.",
+      "synopsis": "7000 years ago, Ayodhya\u2019s king Raghava travels to the island of Lanka with an aim to rescue his wife Janaki, who has been abducted by Lankesh, the king of Lanka.",
+      "releaseYear": 2023,
+      "runtimeMinutes": 179,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Prabhas",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Prabhas",
+          "role": "Raghava",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Saif Ali Khan",
+          "role": "Ravan \"Lankesh\"",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Kriti Sanon",
+          "role": "Janaki",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Sunny Singh",
+          "role": "Sesh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Devdutta Nage",
+          "role": "Bajarang",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Vatsal Sheth",
+          "role": "Meghanadha \"Indrajit\"",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/xjjHH1SxphgYtwCCdAlN5wmYGqR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xjjHH1SxphgYtwCCdAlN5wmYGqR.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=734253"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12915716?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/734253?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/734253"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12915716"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/734253"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/734253"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-guardians-of-the-galaxy-volume-3",
+      "slug": "guardians-of-the-galaxy-volume-3",
+      "title": "Guardians of the Galaxy Volume 3",
+      "type": "movie",
+      "tagline": "Experience Guardians of the Galaxy Volume 3 in HD on Umbrella Movie.",
+      "synopsis": "Peter Quill, still reeling from the loss of Gamora, must rally his team around him to defend the universe along with protecting one of their own. A mission that, if not completed successfully, could quite possibly lead to the end of the Guardians as we know them.",
+      "releaseYear": 2023,
+      "runtimeMinutes": 150,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Chris Pratt",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Chris Pratt",
+          "role": "Peter Quill / Star-Lord",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Zoe Salda\u00f1a",
+          "role": "Gamora",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Dave Bautista",
+          "role": "Drax",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Karen Gillan",
+          "role": "Nebula",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Pom Klementieff",
+          "role": "Mantis",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Vin Diesel",
+          "role": "Groot (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/4IYRAyTbpL05xHqCii5lMTtxMHO.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/4IYRAyTbpL05xHqCii5lMTtxMHO.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=447365"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt6791350?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/447365?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/447365"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt6791350"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/447365"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/447365"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-tokyo-24th-ward",
+      "slug": "tokyo-24th-ward",
+      "title": "Tokyo 24th Ward",
+      "type": "series",
+      "tagline": "Experience Tokyo 24th Ward in HD on Umbrella Movie.",
+      "synopsis": "The Far Eastern Special Administrative Region, also known as the 24th Ward, is a man-made island. Shuta, Ran, and Koki were born and raised on the island. Their family backgrounds, preferences, and personalities are completely different, but they always stuck together. However, one incident changed",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Thriller"
+      ],
+      "director": "Yuma Uchida",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Yuma Uchida",
+          "role": "Ran Akagi (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Kaito Ishikawa",
+          "role": "Koki Suido (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Junya Enoki",
+          "role": "Shuta Aoi (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Yui Makino",
+          "role": "Mari Sakuragi (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Nanami Tomaru",
+          "role": "Kinako (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Hitomi Nabatame",
+          "role": "Sakiko Tsuzuragawa (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/zehW179C3TdFBdIE0bOhQ5TZnVn.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zehW179C3TdFBdIE0bOhQ5TZnVn.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=137045&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/137045/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/137045/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/137045/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/137045/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/137045/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/137045/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-miss-kuroitsu-from-the-monster-development-department",
+      "slug": "miss-kuroitsu-from-the-monster-development-department",
+      "title": "Miss Kuroitsu From the Monster Development Department",
+      "type": "series",
+      "tagline": "Experience Miss Kuroitsu From the Monster Development Department in HD on Umbrella Movie.",
+      "synopsis": "Touka Kuroitsu is a research assistant who belongs to the Monster Development Department of the evil organization Agastia. However, the enemy she has to fight right now isn\u2019t the heroes of justice, but her boss.\\r\\n\\r\\nSo long justice exists, evil too, will exist. This is the story of those who figh",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "director": "Kaori Maeda",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Kaori Maeda",
+          "role": "Touka Kuroitsu (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Satomi Amano",
+          "role": "Wolf Bate (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Yuuichirou Umehara",
+          "role": "Dr. Sadamaki (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Tetsu Inada",
+          "role": "Megistus (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Mao Ichimichi",
+          "role": "Akashic (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Takuma Terashima",
+          "role": "Kenji Sadamaki (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/zYJqj1bnINvbqBwxAEFiMZ78XrS.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zYJqj1bnINvbqBwxAEFiMZ78XrS.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=128826&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/128826/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/128826/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/128826/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/128826/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/128826/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/128826/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-ancient-magus-bride",
+      "slug": "the-ancient-magus-bride",
+      "title": "The Ancient Magus' Bride",
+      "type": "series",
+      "tagline": "Experience The Ancient Magus' Bride in HD on Umbrella Movie.",
+      "synopsis": "Fifteen-year-old Chise has nothing and no one to live for. But that changes when she becomes the apprentice and future wife of inhuman mage, Elias.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Atsumi Tanezaki",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Atsumi Tanezaki",
+          "role": "Chise Hatori (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Ryota Takeuchi",
+          "role": "Elias Ainsworth (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Koki Uchiyama",
+          "role": "Ruth (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Aya Endo",
+          "role": "Silky (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Minami Tsuda",
+          "role": "Lucy Webster (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Maki Kawase",
+          "role": "Philomela Sergeant (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/tsf3msEsM0uTbtsuwmtSQnje4zJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tsf3msEsM0uTbtsuwmtSQnje4zJ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=73833&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/73833/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/73833/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/73833/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/73833/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/73833/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/73833/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-spider-man-across-the-spider-verse",
+      "slug": "spider-man-across-the-spider-verse",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "type": "movie",
+      "tagline": "Experience Spider-Man: Across the Spider-Verse in HD on Umbrella Movie.",
+      "synopsis": "After reuniting with Gwen Stacy, Miles Morales \u2014 Brooklyn\u2019s full-time, friendly neighborhood Spider-Man \u2014 is catapulted across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence. But when the heroes clash on how to handle a new threat, Miles finds",
+      "releaseYear": 2023,
+      "runtimeMinutes": 140,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Shameik Moore",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shameik Moore",
+          "role": "Miles Morales (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Hailee Steinfeld",
+          "role": "Gwen Stacy (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Brian Tyree Henry",
+          "role": "Jeff Morales (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Luna Lauren V\u00e9lez",
+          "role": "Rio Morales (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Jake Johnson",
+          "role": "Peter B. Parker (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Oscar Isaac",
+          "role": "Miguel O'Hara (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/9xfDWXAUbFXQK585JvByT5pEAhe.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9xfDWXAUbFXQK585JvByT5pEAhe.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=569094"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt9362722?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/569094?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/569094"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt9362722"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/569094"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/569094"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-dhamaka-2",
+      "slug": "dhamaka-2",
+      "title": "Dhamaka",
+      "type": "movie",
+      "tagline": "Experience Dhamaka in HD on Umbrella Movie.",
+      "synopsis": "Swamy and Anand Chakravarthy are lookalikes. Swamy is a jobless guy, while Anand is the son of Nanda Gopal Chakravarthy, running a company called People Mart. Under dicey circumstances Pranavi, a pretty young girl falls in love with both of them. When JP, a monstrous corporate honcho seeks to acquir",
+      "releaseYear": 2022,
+      "runtimeMinutes": 138,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "director": "Ravi Teja",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ravi Teja",
+          "role": "Anand Chakravarthy / Swamy",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sreeleela",
+          "role": "Pranavi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Jayaram",
+          "role": "JP",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Sachin Khedekar",
+          "role": "Nanda Gopal Chakravarthy",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Tanikella Bharani",
+          "role": "Vasudeva Rao",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Rao Ramesh",
+          "role": "Pranavi\u2019s father",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/A7TbMCzUAwSlcbsWKq0UJt1WIz7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/A7TbMCzUAwSlcbsWKq0UJt1WIz7.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=888234"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt15685876?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/888234?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/888234"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt15685876"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/888234"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/888234"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-pushpa-the-rise-part-1",
+      "slug": "pushpa-the-rise-part-1",
+      "title": "Pushpa: The Rise - Part 1",
+      "type": "movie",
+      "tagline": "Experience Pushpa: The Rise - Part 1 in HD on Umbrella Movie.",
+      "synopsis": "Pushpa Raj is a coolie who rises in the world of red sandalwood smuggling. Along the way, he doesn\u2019t shy from making an enemy or two.",
+      "releaseYear": 2021,
+      "runtimeMinutes": 179,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Allu Arjun",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Allu Arjun",
+          "role": "Pushpa Raj",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Fahadh Faasil",
+          "role": "Bhanwar Singh Shekhawat",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Rashmika Mandanna",
+          "role": "Srivalli",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Jagadeesh Bandari",
+          "role": "Kesava",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Sunil Varma",
+          "role": "Mangalam Srinu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Anasuya Bharadwaj",
+          "role": "Dakshayani",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/2f9YnS7JKrIqBv7dMQG8sRS2aJv.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/2f9YnS7JKrIqBv7dMQG8sRS2aJv.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=690957"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt9389998?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/690957?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/690957"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt9389998"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/690957"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/690957"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-night-school",
+      "slug": "night-school",
+      "title": "Night School",
+      "type": "movie",
+      "tagline": "Experience Night School in HD on Umbrella Movie.",
+      "synopsis": "Teddy Walker is a successful salesman whose life takes an unexpected turn when he accidentally blows up his place of employment. Forced to attend night school to get his GED, Teddy soon finds himself dealing with a group of misfit students, his former high school nemesis and a feisty teacher who doe",
+      "releaseYear": 2018,
+      "runtimeMinutes": 111,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Kevin Hart",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Kevin Hart",
+          "role": "Teddy",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Tiffany Haddish",
+          "role": "Carrie",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Rob Riggle",
+          "role": "Mackenzie",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Romany Malco",
+          "role": "Jaylen",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Taran Killam",
+          "role": "Stewart",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Megalyn Echikunwoke",
+          "role": "Lisa",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/lIgl1Y9DhTcvnqoFSsVtG7CgOij.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/lIgl1Y9DhTcvnqoFSsVtG7CgOij.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=454293"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt6781982?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/454293?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/454293"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt6781982"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/454293"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/454293"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-vincenzo",
+      "slug": "vincenzo",
+      "title": "Vincenzo",
+      "type": "series",
+      "tagline": "Experience Vincenzo in HD on Umbrella Movie.",
+      "synopsis": "Vincenzo Cassano is an Italian lawyer and Mafia consigliere who moves back to Korea due to a conflict within his organization. He ends up crossing paths with a sharp-tongued lawyer named Cha-young, and the two join forces in using villainous methods to take down villains who cannot be punished by th",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Song Joong-ki",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Song Joong-ki",
+          "role": "Vincenzo Cassano / Park Joo-hyung",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Jeon Yeo-bin",
+          "role": "Hong Cha-young",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "TAECYEON",
+          "role": "Jang Joon-woo / Jang Han-seok",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Kim Yeo-jin",
+          "role": "Choi Myung-hee",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Kwak Dong-yeon",
+          "role": "Jang Han-seo",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Cho Han-chul",
+          "role": "Han Seung-hyuk",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/urKRigdnyltCutcrBzBa7TVnIKd.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/urKRigdnyltCutcrBzBa7TVnIKd.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=117376&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/117376/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/117376/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/117376/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/117376/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/117376/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/117376/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-naruto-hindi-dubbed",
+      "slug": "naruto-hindi-dubbed",
+      "title": "Naruto",
+      "type": "series",
+      "tagline": "Experience Naruto in HD on Umbrella Movie.",
+      "synopsis": "In another world, ninjas are the ultimate power, and in the Village Hidden in the Leaves live the stealthiest ninja in the land. Twelve years earlier, the fearsome Nine-Tailed Fox terrorized the village and claimed many lives before it was subdued and its spirit sealed within the body of a baby boy.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation"
+      ],
+      "director": "Junko Takeuchi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Junko Takeuchi",
+          "role": "Naruto Uzumaki (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Noriaki Sugiyama",
+          "role": "Sasuke Uchiha (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Chie Nakamura",
+          "role": "Sakura Haruno (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Kazuhiko Inoue",
+          "role": "Kakashi Hatake (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Hidekatsu Shibata",
+          "role": "Hiruzen Sarutobi (3\u00ba Hokage) (voice)",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Koichi Tochika",
+          "role": "Neji Hyuga (voice)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/xuJ0F9RfKvVSJNDg2usurQ9WvY5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xuJ0F9RfKvVSJNDg2usurQ9WvY5.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=46260&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/46260/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/46260/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/46260/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/46260/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/46260/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/46260/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-never-have-i-ever",
+      "slug": "never-have-i-ever",
+      "title": "Never Have I Ever",
+      "type": "series",
+      "tagline": "Experience Never Have I Ever in HD on Umbrella Movie.",
+      "synopsis": "After a traumatic year, all an Indian-American teen wants is to go from pariah to popular \u2014 but friends, family and feeling won\u2019t make it easy on her.",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Maitreyi Ramakrishnan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Maitreyi Ramakrishnan",
+          "role": "Devi Vishwakumar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Darren Barnet",
+          "role": "Paxton Hall-Yoshida",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Poorna Jagannathan",
+          "role": "Dr. Nalini Vishwakumar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Jaren Lewison",
+          "role": "Ben Gross",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Lee Rodriguez",
+          "role": "Fabiola Torres",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Ramona Young",
+          "role": "Eleanor Wong",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/a51slt8xs4smZJNys29AfHDCy2R.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/a51slt8xs4smZJNys29AfHDCy2R.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=100883&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/100883/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/100883/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/100883/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/100883/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/100883/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/100883/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-taaza-khabar",
+      "slug": "taaza-khabar",
+      "title": "Taaza Khabar",
+      "type": "series",
+      "tagline": "Experience Taaza Khabar in HD on Umbrella Movie.",
+      "synopsis": "A public toilet caretaker\u2019s poverty-stricken life takes a drastic U-turn when he helps an old woman. How long will fate smile upon him?",
+      "releaseYear": 2024,
+      "runtimeMinutes": 120,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Drama"
+      ],
+      "director": "Bhuvan Bam",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Bhuvan Bam",
+          "role": "Vasant \"Vasya\" Gawde",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Shriya Pilgaonkar",
+          "role": "Madhu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Deven Bhojani",
+          "role": "Mehboob Bhai",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Prathmesh Parab",
+          "role": "Raja \"Peter\" Chaturvedi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Shilpa Shukla",
+          "role": "Reshma \"Aapa\"",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Nitya Mathur",
+          "role": "Shazia",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/wlDKzauBiswZ1ugcF40JhwTGI2m.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wlDKzauBiswZ1ugcF40JhwTGI2m.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=203832&s=1&e=1"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/tv/203832/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/tv/203832/1/1"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/tv/203832/1/1"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/tv/203832/s1/e1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/203832/1/1"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/tv/203832/1/1"
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "mov-pathaan",
+      "slug": "pathaan",
+      "title": "Pathaan",
+      "type": "movie",
+      "tagline": "Experience Pathaan in HD on Umbrella Movie.",
+      "synopsis": "\\r\\nA soldier caught by enemies and presumed dead comes back to complete his mission, accompanied by old companions and foes.\\r\\n",
+      "releaseYear": 2023,
+      "runtimeMinutes": 146,
+      "imdbRating": 7.5,
+      "popularityScore": 88,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2024-2026 Featured Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Shah Rukh Khan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shah Rukh Khan",
+          "role": "Pathaan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Deepika Padukone",
+          "role": "Rubina Mohsin",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "John Abraham",
+          "role": "Jim",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Dimple Kapadia",
+          "role": "Nandini",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Ashutosh Rana",
+          "role": "Sunil Luthra",
+          "department": "Cast"
+        },
+        {
+          "id": "c-5",
+          "name": "Prakash Belawadi",
+          "role": "Dr. Sahani",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/original/o0nLkPesXPugGw0rB15hDhZd1DX.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/o0nLkPesXPugGw0rB15hDhZd1DX.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "released",
+      "introStartSec": 0,
+      "introEndSec": 15,
+      "mediaAssets": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=864692"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12844910?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/864692?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/864692"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12844910"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/864692"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/864692"
+        }
+      ],
+      "subtitles": []
     }
   ],
   "collections": [
