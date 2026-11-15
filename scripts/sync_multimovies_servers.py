@@ -6,6 +6,7 @@ import time
 import urllib.parse
 import urllib.request
 import difflib
+import html
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 BASE_URL = "https://m1.multimovies.courses"
@@ -19,6 +20,22 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.5",
 }
 
+ROMAN_MAP = {
+    "viii": "8", "vii": "7", "vi": "6", "iv": "4", "v": "5",
+    "iii": "3", "ii": "2", "ix": "9", "x": "10", "three": "3", "two": "2", "one": "1"
+}
+
+def roman_to_int(text):
+    words = text.split()
+    res = []
+    for w in words:
+        low = w.lower()
+        if low in ROMAN_MAP:
+            res.append(ROMAN_MAP[low])
+        else:
+            res.append(w)
+    return " ".join(res)
+
 def fetch_url(url, timeout=7):
     try:
         req = urllib.request.Request(url, headers=HEADERS)
@@ -30,11 +47,24 @@ def fetch_url(url, timeout=7):
     return ""
 
 def extract_numbers(s):
-    return re.findall(r"\b\d+\b", s)
+    clean = re.sub(r"(\d+)[a-zA-Z]\b", r"\1", s)
+    return re.findall(r"\b\d+\b", clean)
 
 def is_title_match(orig_title, page_title):
-    t0 = orig_title.lower().strip()
-    t1 = page_title.lower().strip()
+    t0 = roman_to_int(html.unescape(orig_title).lower().strip())
+    t1 = roman_to_int(html.unescape(page_title).lower().strip())
+
+    nums0 = extract_numbers(t0)
+    nums1 = extract_numbers(t1)
+
+    if nums0 != nums1:
+        if not ("l2" in t1 and nums0 == []):
+            return False
+
+    c0 = re.sub(r"[^a-z0-9]", "", t0)
+    c1 = re.sub(r"[^a-z0-9]", "", t1)
+    if c0 == c1:
+        return True
 
     t0_clean = re.sub(r"[:–—\-\(\)\*\'\"]", " ", t0)
     t1_clean = re.sub(r"[:–—\-\(\)\*\'\"]", " ", t1)
@@ -45,31 +75,34 @@ def is_title_match(orig_title, page_title):
     if not words0 or not words1:
         return False
 
-    nums0 = extract_numbers(t0)
-    nums1 = extract_numbers(t1)
-
-    # If numbers differ, allow only if one has L2 / sequel prefix matching
-    if nums0 != nums1:
-        if not ("l2" in t1 and nums0 == []):
-            return False
-
-    # Exact words match
     if "".join(words0) == "".join(words1):
         return True
 
-    # High difflib ratio
-    c0 = re.sub(r"[^a-z0-9]", "", t0)
-    c1 = re.sub(r"[^a-z0-9]", "", t1)
     ratio = difflib.SequenceMatcher(None, c0, c1).ratio()
-    if ratio >= 0.80:
+    if ratio >= 0.85:
         return True
 
-    # Word subset check for multi-word titles
+    # If both have subtitles, their subtitles MUST match
+    has_sub0 = any(d in orig_title for d in [":", "–", "—", " - "])
+    has_sub1 = any(d in page_title for d in [":", "–", "—", " - "])
+
+    if has_sub0 and has_sub1:
+        sub0 = re.split(r"[:–—]| - ", orig_title)[-1].strip().lower()
+        sub1 = re.split(r"[:–—]| - ", page_title)[-1].strip().lower()
+        sub0_words = [w for w in re.sub(r"[^a-z0-9]", " ", sub0).split() if w not in ("the", "a", "an", "part", "movie")]
+        sub1_words = [w for w in re.sub(r"[^a-z0-9]", " ", sub1).split() if w not in ("the", "a", "an", "part", "movie")]
+        if sub0_words and sub1_words:
+            if not any(w in sub1_words for w in sub0_words):
+                return False
+
+    # Prevent single word matching long titles
+    if len(words0) == 1:
+        if len(words1) > 2:
+            return False
+        return words0[0] == words1[0]
+
+    # If all words of t0 are in t1 and words0 length >= 2
     if len(words0) >= 2 and all(w in words1 for w in words0):
-        return True
-
-    # Single word title match
-    if len(words0) == 1 and len(words1) == 1 and words0[0] == words1[0]:
         return True
 
     return False
@@ -79,32 +112,44 @@ def search_and_extract_movie(movie_item):
     if not title:
         return None
 
-    # Generate search queries: Tier 1 full, Tier 2 main title before colon/dash
     queries = []
-    clean_q = re.sub(r"[*:\-–—\(\)\'\"]", " ", title).strip()
-    clean_q = " ".join(clean_q.split())
-    if clean_q:
-        queries.append(clean_q)
+    # 1. Raw title (keeps apostrophes, e.g. Hell's Paradise)
+    raw_q = title.replace("*", "").strip()
+    if raw_q:
+        queries.append(raw_q)
 
-    # If title has colon or dash, also add base title
-    for delim in [":", "–", "—", "-"]:
+    # 2. Main title before colon / dash
+    for delim in [":", "–", "—", " - "]:
         if delim in title:
             base = title.split(delim)[0].strip()
-            base_clean = re.sub(r"[*:\-–—\(\)\'\"]", " ", base).strip()
-            base_clean = " ".join(base_clean.split())
-            if base_clean and base_clean not in queries and len(base_clean) >= 3:
-                queries.append(base_clean)
+            if base and base not in queries and len(base) >= 3:
+                queries.append(base)
+
+    # 3. Clean title without punctuation
+    clean_q = re.sub(r"[*:\-–—\(\)\'\"]", " ", title).strip()
+    clean_q = " ".join(clean_q.split())
+    if clean_q and clean_q not in queries:
+        queries.append(clean_q)
+
+    roman_q = roman_to_int(clean_q)
+    if roman_q not in queries:
+        queries.append(roman_q)
+
+    # 4. Acronym query e.g. G.O.A.T -> GOAT / goat
+    acronym = re.sub(r"[^a-zA-Z0-9]", "", title)
+    if len(acronym) in (3, 4, 5) and acronym not in queries:
+        queries.append(acronym)
 
     all_paths = []
     for q in queries:
         search_url = f"{BASE_URL}/search?q={urllib.parse.quote(q)}"
-        html = fetch_url(search_url)
-        if html:
-            paths = list(dict.fromkeys(re.findall(r"href=[\"\'](/(?:movie|series)/[a-zA-Z0-9\-]+)[\"\']", html)))
+        page_search = fetch_url(search_url)
+        if page_search:
+            paths = list(dict.fromkeys(re.findall(r"href=[\"\'](/(?:movie|series)/[a-zA-Z0-9\-]+)[\"\']", page_search)))
             for p in paths:
                 if p not in all_paths:
                     all_paths.append(p)
-        if len(all_paths) >= 4:
+        if len(all_paths) >= 5:
             break
 
     if not all_paths:
@@ -117,7 +162,8 @@ def search_and_extract_movie(movie_item):
             continue
 
         h1_match = re.search(r"<h1[^>]*>(.*?)<\/h1>", page_html)
-        page_title = h1_match.group(1).strip() if h1_match else path
+        raw_h1 = h1_match.group(1).strip() if h1_match else path
+        page_title = html.unescape(raw_h1)
 
         if is_title_match(title, page_title):
             cfg_match = re.search(r"const watchConfig\s*=\s*(\{.*?\});", page_html)
@@ -141,7 +187,7 @@ def search_and_extract_movie(movie_item):
                     backdrop_url = og_img.group(1) if og_img else None
 
                     desc_match = re.search(r'<meta name="description" content="([^"]+)"', page_html)
-                    synopsis = desc_match.group(1).strip() if desc_match else None
+                    synopsis = html.unescape(desc_match.group(1).strip()) if desc_match else None
 
                     return {
                         "slug": movie_item.get("slug"),
@@ -169,7 +215,7 @@ def main():
 
     movies_to_process = [m for m in db.get("movies", []) if not m.get("embedServers") or len(m["embedServers"]) == 0]
     print(f"Total movies in database: {len(db.get('movies', []))}")
-    print(f"Movies without embed servers: {len(movies_to_process)}")
+    print(f"Movies without embed servers to process: {len(movies_to_process)}")
 
     matched_results = []
     start_time = time.time()
