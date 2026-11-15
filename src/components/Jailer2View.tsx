@@ -173,7 +173,6 @@ export function Jailer2View({
                 src={currentServer.url}
                 title={`Jailer 2 — ${currentServer.name}`}
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                sandbox="allow-scripts allow-same-origin"
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 allowFullScreen

@@ -477,7 +477,6 @@ export function VideoPlayerModal({
             src={embedServers[activeServerIndex].url}
             title={`${movie.title} — ${embedServers[activeServerIndex].name}`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            sandbox="allow-scripts allow-same-origin"
             referrerPolicy="no-referrer"
             className="w-full h-full max-h-screen border-0 bg-black"
             allowFullScreen

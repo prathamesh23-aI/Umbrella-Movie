@@ -36,11 +36,11 @@ def is_title_match(orig_title, page_title):
     t0 = orig_title.lower().strip()
     t1 = page_title.lower().strip()
 
-    t0_clean = re.sub(r"[:–—\-\(\)]", " ", t0)
-    t1_clean = re.sub(r"[:–—\-\(\)]", " ", t1)
+    t0_clean = re.sub(r"[:–—\-\(\)\*\'\"]", " ", t0)
+    t1_clean = re.sub(r"[:–—\-\(\)\*\'\"]", " ", t1)
 
-    words0 = [w for w in t0_clean.split() if w not in ("the", "a", "an", "movie", "part")]
-    words1 = [w for w in t1_clean.split() if w not in ("the", "a", "an", "movie", "part")]
+    words0 = [w for w in t0_clean.split() if w not in ("the", "a", "an", "movie", "part", "series")]
+    words1 = [w for w in t1_clean.split() if w not in ("the", "a", "an", "movie", "part", "series")]
 
     if not words0 or not words1:
         return False
@@ -61,11 +61,15 @@ def is_title_match(orig_title, page_title):
     c0 = re.sub(r"[^a-z0-9]", "", t0)
     c1 = re.sub(r"[^a-z0-9]", "", t1)
     ratio = difflib.SequenceMatcher(None, c0, c1).ratio()
-    if ratio >= 0.82:
+    if ratio >= 0.80:
         return True
 
     # Word subset check for multi-word titles
     if len(words0) >= 2 and all(w in words1 for w in words0):
+        return True
+
+    # Single word title match
+    if len(words0) == 1 and len(words1) == 1 and words0[0] == words1[0]:
         return True
 
     return False
@@ -75,27 +79,45 @@ def search_and_extract_movie(movie_item):
     if not title:
         return None
 
-    # Clean title for search
-    clean_q = re.sub(r"[:–—\-\(\)]", " ", title).strip()
+    # Generate search queries: Tier 1 full, Tier 2 main title before colon/dash
+    queries = []
+    clean_q = re.sub(r"[*:\-–—\(\)\'\"]", " ", title).strip()
     clean_q = " ".join(clean_q.split())
-    search_url = f"{BASE_URL}/search?q={urllib.parse.quote(clean_q)}"
+    if clean_q:
+        queries.append(clean_q)
 
-    html = fetch_url(search_url)
-    if not html:
+    # If title has colon or dash, also add base title
+    for delim in [":", "–", "—", "-"]:
+        if delim in title:
+            base = title.split(delim)[0].strip()
+            base_clean = re.sub(r"[*:\-–—\(\)\'\"]", " ", base).strip()
+            base_clean = " ".join(base_clean.split())
+            if base_clean and base_clean not in queries and len(base_clean) >= 3:
+                queries.append(base_clean)
+
+    all_paths = []
+    for q in queries:
+        search_url = f"{BASE_URL}/search?q={urllib.parse.quote(q)}"
+        html = fetch_url(search_url)
+        if html:
+            paths = list(dict.fromkeys(re.findall(r"href=[\"\'](/(?:movie|series)/[a-zA-Z0-9\-]+)[\"\']", html)))
+            for p in paths:
+                if p not in all_paths:
+                    all_paths.append(p)
+        if len(all_paths) >= 4:
+            break
+
+    if not all_paths:
         return None
 
-    slugs = list(dict.fromkeys(re.findall(r"href=[\"\']/movie/([a-zA-Z0-9\-]+)[\"\']", html)))
-    if not slugs:
-        return None
-
-    for slug in slugs[:4]:
-        page_url = f"{BASE_URL}/movie/{slug}"
+    for path in all_paths[:6]:
+        page_url = f"{BASE_URL}{path}"
         page_html = fetch_url(page_url)
         if not page_html:
             continue
 
         h1_match = re.search(r"<h1[^>]*>(.*?)<\/h1>", page_html)
-        page_title = h1_match.group(1).strip() if h1_match else slug
+        page_title = h1_match.group(1).strip() if h1_match else path
 
         if is_title_match(title, page_title):
             cfg_match = re.search(r"const watchConfig\s*=\s*(\{.*?\});", page_html)
@@ -115,7 +137,6 @@ def search_and_extract_movie(movie_item):
                     if not embed_servers:
                         continue
 
-                    # Extract TMDB backdrop/poster if present
                     og_img = re.search(r'<meta property="og:image" content="(https://image\.tmdb\.org/t/p/[^"]+)"', page_html)
                     backdrop_url = og_img.group(1) if og_img else None
 
@@ -126,7 +147,7 @@ def search_and_extract_movie(movie_item):
                         "slug": movie_item.get("slug"),
                         "title": title,
                         "matched_page_title": page_title,
-                        "matched_slug": slug,
+                        "matched_path": path,
                         "embed_servers": embed_servers,
                         "backdrop_url": backdrop_url,
                         "synopsis": synopsis,
@@ -153,8 +174,7 @@ def main():
     matched_results = []
     start_time = time.time()
 
-    # Process using ThreadPoolExecutor with 5 workers
-    with ThreadPoolExecutor(max_workers=5) as executor:
+    with ThreadPoolExecutor(max_workers=6) as executor:
         future_to_movie = {executor.submit(search_and_extract_movie, m): m for m in movies_to_process}
         done_count = 0
         total = len(movies_to_process)
@@ -163,19 +183,18 @@ def main():
             res = future.result()
             if res:
                 matched_results.append(res)
-                print(f"[{done_count}/{total}] FOUND: {res['title']} -> {res['matched_page_title']} ({len(res['embed_servers'])} servers)")
+                print(f"[{done_count}/{total}] FOUND: {res['title']} -> {res['matched_page_title']} ({res['matched_path']}, {len(res['embed_servers'])} servers)")
             else:
                 if done_count % 25 == 0:
                     print(f"[{done_count}/{total}] Processed... ({len(matched_results)} matches found so far)")
 
     elapsed = time.time() - start_time
-    print(f"\nScan completed in {elapsed:.1f}s. Total newly matched movies with stream servers: {len(matched_results)}")
+    print(f"\nScan completed in {elapsed:.1f}s. Total newly matched titles with stream servers: {len(matched_results)}")
 
     if not matched_results:
         print("No new movies matched.")
         return
 
-    # Update database
     match_map = {r["slug"]: r for r in matched_results}
 
     for m in db.get("movies", []):
@@ -192,7 +211,6 @@ def main():
     with open(DB_PATH, "w", encoding="utf-8") as f:
         json.dump(db, f, indent=2)
 
-    # Update global catalog
     for m in catalog:
         slug = m.get("slug")
         if slug in match_map:
@@ -207,7 +225,7 @@ def main():
     with open(CATALOG_PATH, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=2)
 
-    print(f"\nSuccessfully updated {len(matched_results)} movies in umbrella-db.json and global-catalog-2025-2027.json!")
+    print(f"\nSuccessfully updated {len(matched_results)} additional titles in umbrella-db.json and global-catalog-2025-2027.json!")
 
 if __name__ == "__main__":
     main()

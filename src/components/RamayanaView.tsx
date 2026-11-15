@@ -64,7 +64,6 @@ export function RamayanaView({ onBack }: { onBack: () => void }) {
               src={currentServer.url}
               title={`Ramayana: Rise of a Legend — ${currentServer.name}`}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              sandbox="allow-scripts allow-same-origin"
               referrerPolicy="no-referrer"
               allowFullScreen
             />
