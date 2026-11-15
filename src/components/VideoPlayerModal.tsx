@@ -5,8 +5,6 @@ import {
   ArrowUpRight,
   Captions,
   Check,
-  Copy,
-  ExternalLink,
   FastForward,
   Maximize,
   Minimize,
@@ -97,7 +95,6 @@ export function VideoPlayerModal({
     }
     return embedServers.length > 0 ? 0 : -1;
   });
-  const [copiedServerUrl, setCopiedServerUrl] = useState(false);
 
   const [selectedAsset, setSelectedAsset] = useState<MediaAsset>(mediaAssets[0]);
   const [hlsLevels, setHlsLevels] = useState<{ index: number; label: string }[]>([]);
@@ -411,6 +408,7 @@ export function VideoPlayerModal({
   return (
     <div
       ref={containerRef}
+      onContextMenu={(e) => e.preventDefault()}
       className="fixed inset-0 z-50 bg-black flex flex-col justify-center select-none"
       onMouseMove={() => setControlsVisible(true)}
     >
@@ -474,33 +472,6 @@ export function VideoPlayerModal({
                 </button>
               ))}
             </div>
-
-            {activeServerIndex >= 0 && embedServers[activeServerIndex] && (
-              <div className="flex items-center gap-1.5 shrink-0 pl-1.5 border-l border-white/15">
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(embedServers[activeServerIndex].url);
-                    setCopiedServerUrl(true);
-                    setTimeout(() => setCopiedServerUrl(false), 2000);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium glass-btn text-slate-200 hover:text-[#FFDA63] hover:border-[#FFC400]/40 transition-all cursor-pointer shadow-sm"
-                  title="Copy direct server streaming link to clipboard"
-                >
-                  {copiedServerUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span className="hidden sm:inline">{copiedServerUrl ? 'Copied' : 'Copy Server Link'}</span>
-                </button>
-                <a
-                  href={embedServers[activeServerIndex].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white glass-btn transition-colors"
-                  title="Open active server link in new browser tab"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
           </div>
         )}
 
@@ -512,12 +483,15 @@ export function VideoPlayerModal({
       </div>
 
       {/* Video Surface */}
-      <div className="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
+      <div 
+        onContextMenu={(e) => e.preventDefault()}
+        className="relative flex-1 flex items-center justify-center overflow-hidden bg-black"
+      >
         {activeServerIndex >= 0 && embedServers[activeServerIndex] ? (
           <iframe
             key={embedServers[activeServerIndex].url}
             src={embedServers[activeServerIndex].url}
-            title={`${movie.title} — ${embedServers[activeServerIndex].name}`}
+            title={`${movie.title} — Server #${activeServerIndex + 1}`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="no-referrer"
             className="w-full h-full max-h-screen border-0 bg-black"

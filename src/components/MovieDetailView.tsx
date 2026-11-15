@@ -3,8 +3,6 @@ import {
   ArrowLeft,
   BellRing,
   Check,
-  Copy,
-  ExternalLink,
   Film,
   Flag,
   Play,
@@ -57,7 +55,6 @@ export function MovieDetailView({
   >('buffering');
   const [reportDetails, setReportDetails] = useState('');
   const [reportSubmitting, setReportSubmitting] = useState(false);
-  const [copiedServerIdx, setCopiedServerIdx] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -316,48 +313,16 @@ export function MovieDetailView({
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {movie.embedServers.map((server, idx) => (
-                    <div
+                    <button
                       key={`${server.name}-${idx}`}
-                      className="inline-flex items-center rounded-xl glass-btn overflow-hidden hover:border-[#FFC400] transition-all shadow-sm"
+                      type="button"
+                      onClick={() => onPlay(movie, movie.episodes?.[0], idx)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-btn text-xs font-semibold text-slate-200 hover:border-[#FFC400] hover:text-[#FFDA63] hover:bg-[#FFC400]/15 transition-all cursor-pointer shadow-sm active:scale-95"
                     >
-                      <button
-                        type="button"
-                        onClick={() => onPlay(movie, movie.episodes?.[0], idx)}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-[#FFC400]/15 hover:text-[#FFDA63] transition-all cursor-pointer"
-                        title={`Stream on ${server.name}`}
-                      >
-                        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-slate-400 font-mono">#{idx + 1}</span>
-                        <span>{server.name}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigator.clipboard.writeText(server.url);
-                          setCopiedServerIdx(idx);
-                          setTimeout(() => setCopiedServerIdx(null), 2000);
-                        }}
-                        className="px-2.5 py-2 border-l border-white/[0.08] text-slate-400 hover:text-[#FFC400] hover:bg-white/[0.05] transition-colors cursor-pointer"
-                        title="Copy direct server streaming link to clipboard"
-                      >
-                        {copiedServerIdx === idx ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5" />
-                        )}
-                      </button>
-                      <a
-                        href={server.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="px-2 py-2 border-l border-white/[0.08] text-slate-400 hover:text-[#FFC400] hover:bg-white/[0.05] transition-colors cursor-pointer"
-                        title="Open server player in new tab"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-slate-400 font-mono">#{idx + 1}</span>
+                      <span>{server.name}</span>
+                    </button>
                   ))}
                 </div>
               </div>
