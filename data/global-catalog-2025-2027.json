@@ -350881,20 +350881,18 @@
     "title": "Chumbak",
     "type": "series",
     "tagline": "Stream Chumbak in full HD with multi-server playback on Umbrella Movie.",
-    "synopsis": "Chumbak (2026) {language} Netflix Original Web series Season 1 [All Episodes] Download &amp; Watch Online [WEB-DL] 480p | 720p | 1080p HEVC | GDrive | ESub – CineFreak | CineFreak is your go-to platform to Watch Online and Download Chumbak (2026) Full Series with ease. We provide direct Google Drive (G-Drive) links for",
+    "synopsis": "Five quirky families navigate life as neighbors in Chumbak Colony, where chaotic conflicts and hilarious antics turn each day into a new chapter.",
     "releaseYear": 2026,
     "runtimeMinutes": 45,
     "imdbRating": 8.4,
     "popularityScore": 95,
-    "language": "Korean",
+    "language": "Hindi",
     "country": "United States",
-    "maturityRating": "TV-MA",
+    "maturityRating": "TV-PG",
     "licenseLabel": "Premium Digital Broadcast",
     "genres": [
-      "Action",
-      "Animation",
-      "Anime",
       "Comedy",
+      "Family",
       "Drama"
     ],
     "director": "Executive Producer",
@@ -350907,7 +350905,7 @@
       }
     ],
     "posterUrl": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/r2TJ9s9uhfxTssar1gBAWcxIXx7.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/r2TJ9s9uhfxTssar1gBAWcxIXx7.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/original/r2TJ9s9uhfxTssar1gBAWcxIXx7.jpg",
     "trailerUrl": "",
     "isHeroFeatured": false,
     "isTrending": true,
@@ -350917,6 +350915,10 @@
     "introEndSec": 15,
     "mediaAssets": [],
     "embedServers": [
+      {
+        "name": "CineCloud Stream HD",
+        "url": "https://cinecloud.top/f/UrA4pK8APTbwKWYen35v1sGzhEco-_qeSRGK4ZyeWtItIqjsEOu3d8_4lv6s8Q"
+      },
       {
         "name": "Cineverse HD",
         "url": "https://rozgarlelo.modiplay.xyz/embed/imdb/tv?id=tt6782838&s=1&e=1"
@@ -350948,14 +350950,18 @@
     ],
     "episodes": [
       {
-        "id": "chumbak-2026-s1-e1",
+        "id": "chumbak-2026-s1-p1",
         "seasonNumber": 1,
         "episodeNumber": 1,
-        "title": "Episodes 01-04",
-        "synopsis": "Chumbak (2026) - Part 1 • Hindi",
+        "title": "Episodes 01-04 (Part 1)",
+        "synopsis": "Chumbak (2026) - Part 1: The introduction of the quirky families of Chumbak Colony.",
         "runtimeMinutes": 45,
         "mediaAssets": [],
         "embedServers": [
+          {
+            "name": "CineCloud Stream HD",
+            "url": "https://cinecloud.top/f/UrA4pK8APTbwKWYen35v1sGzhEco-_qeSRGK4ZyeWtItIqjsEOu3d8_4lv6s8Q"
+          },
           {
             "name": "Cineverse HD",
             "url": "https://rozgarlelo.modiplay.xyz/embed/imdb/tv?id=tt6782838&s=1&e=1"
@@ -350987,14 +350993,18 @@
         ]
       },
       {
-        "id": "chumbak-2026-s1-e5",
+        "id": "chumbak-2026-s1-p2",
         "seasonNumber": 1,
-        "episodeNumber": 5,
-        "title": "Episodes 05-08",
-        "synopsis": "Chumbak (2026) - Part 1 • Hindi",
+        "episodeNumber": 2,
+        "title": "Episodes 05-08 (Part 1)",
+        "synopsis": "Chumbak (2026) - Part 1: Neighborly chaos intensifies with hilarious conflicts.",
         "runtimeMinutes": 45,
         "mediaAssets": [],
         "embedServers": [
+          {
+            "name": "CineCloud Stream HD",
+            "url": "https://cinecloud.top/f/6ybDH54iGBeRw4_hP6vLuhdOF_xe-h1Lbkp3GvLqiJKNbcCMmT0QPkX0N7PHDQ"
+          },
           {
             "name": "Cineverse HD",
             "url": "https://rozgarlelo.modiplay.xyz/embed/imdb/tv?id=tt6782838&s=1&e=5"
@@ -351026,14 +351036,18 @@
         ]
       },
       {
-        "id": "chumbak-2026-s1-e9",
+        "id": "chumbak-2026-s1-p3",
         "seasonNumber": 1,
-        "episodeNumber": 9,
-        "title": "Episodes 09-12",
-        "synopsis": "Chumbak (2026) - Part 2 • Hindi",
+        "episodeNumber": 3,
+        "title": "Episodes 09-12 (Part 2)",
+        "synopsis": "Chumbak (2026) - Part 2: Unexpected turns bring the colony residents together.",
         "runtimeMinutes": 45,
         "mediaAssets": [],
         "embedServers": [
+          {
+            "name": "CineCloud Stream HD",
+            "url": "https://cinecloud.top/f/YkzSAbAHM4QRAjOMIZ7_keBXdTCmn8DyLxNumfl68vTZND8UUY5Sz-bDbPCrlw"
+          },
           {
             "name": "Cineverse HD",
             "url": "https://rozgarlelo.modiplay.xyz/embed/imdb/tv?id=tt6782838&s=1&e=9"
@@ -351065,14 +351079,18 @@
         ]
       },
       {
-        "id": "chumbak-2026-s1-e13",
+        "id": "chumbak-2026-s1-p4",
         "seasonNumber": 1,
-        "episodeNumber": 13,
-        "title": "Episodes 13-16",
-        "synopsis": "Chumbak (2026) - Part 2 • Hindi",
+        "episodeNumber": 4,
+        "title": "Episodes 13-16 (Part 2)",
+        "synopsis": "Chumbak (2026) - Part 2: Season finale with all neighborhood secrets revealed.",
         "runtimeMinutes": 45,
         "mediaAssets": [],
         "embedServers": [
+          {
+            "name": "CineCloud Stream HD",
+            "url": "https://cinecloud.top/f/Vmtoq5H_MH3ifYwE6DfXu86R-PQGQKDFgdBgrO6DFfBcGm3gKERh8mdERgCQaQ"
+          },
           {
             "name": "Cineverse HD",
             "url": "https://rozgarlelo.modiplay.xyz/embed/imdb/tv?id=tt6782838&s=1&e=13"
