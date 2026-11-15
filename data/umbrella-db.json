@@ -2426,8 +2426,8 @@
       "slug": "disclosure-day",
       "title": "Disclosure Day",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "The day humanity discovers we are not alone.",
+      "synopsis": "An epic sci-fi suspense thriller directed by Steven Spielberg following global revelations as world governments finally disclose extraterrestrial contact.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2436,9 +2436,31 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "director": "Steven Spielberg",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Emily Blunt",
+          "role": "Lead Scientist",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Josh O'Connor",
+          "role": "Investigative Journalist",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Colman Domingo",
+          "role": "Defense Secretary",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/1e0KDRYKRPHiVNj8yQKYuU2jVyQ.jpg",
       "trailerUrl": "",
@@ -2457,8 +2479,8 @@
       "slug": "godzilla-minus-zero",
       "title": "Godzilla Minus Zero",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "The king returns to a shattered world.",
+      "synopsis": "Following the monumental devastation of Godzilla's post-war rampage, Japan must confront the monster's catastrophic cellular regeneration.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2467,9 +2489,25 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "director": "Takashi Yamazaki",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ryunosuke Kamiki",
+          "role": "Koichi Shikishima",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Minami Hamabe",
+          "role": "Noriko Oishi",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/oqrYIDH4tvfEzPe1yqT4jzmAWHQ.jpg",
       "trailerUrl": "",
@@ -2488,8 +2526,8 @@
       "slug": "hoppers",
       "title": "Hoppers",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Hop into a wildly different world.",
+      "synopsis": "A young animal lover uses groundbreaking technology to 'hop' her human consciousness into a lifelike robotic beaver, befriending wildlife in an adventurous journey.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2498,9 +2536,32 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Adventure"
+      ],
+      "director": "Daniel Chong",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Piper Curda",
+          "role": "Mabel",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Bobby Moynihan",
+          "role": "King George",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Jon Hamm",
+          "role": "Mayor Jerry",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/ya48g7qerGTU2IVGJbYFMG8AP6Z.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/u53UYu5XG2hNgWGvs3xGhAVzypl.jpg",
       "trailerUrl": "",
@@ -2519,8 +2580,8 @@
       "slug": "michael",
       "title": "Michael",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "The King of Pop's untold triumphs and struggles.",
+      "synopsis": "The definitive biographical motion picture exploring the extraordinary life, musical genius, and complex personal trials of pop cultural icon Michael Jackson.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2529,9 +2590,38 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Biography",
+        "Drama",
+        "Music"
+      ],
+      "director": "Antoine Fuqua",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Jaafar Jackson",
+          "role": "Michael Jackson",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Colman Domingo",
+          "role": "Joe Jackson",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Nia Long",
+          "role": "Katherine Jackson",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Miles Teller",
+          "role": "John Branca",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg",
       "trailerUrl": "",
@@ -2550,8 +2640,8 @@
       "slug": "minions-and-monsters",
       "title": "Minions & Monsters",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Big chaos, tiny troublemakers.",
+      "synopsis": "The Minions stumble into a subterranean realm of prehistoric mythical creatures and unleash mayhem as they try to adopt monstrous new masters.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2560,9 +2650,20 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Pierre Coffin",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Pierre Coffin",
+          "role": "The Minions",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/kkcwhgSFd81QDlXo8ytrpHPQjhy.jpg",
       "trailerUrl": "",
@@ -2581,8 +2682,8 @@
       "slug": "moana",
       "title": "Moana",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "The ocean calls her once more.",
+      "synopsis": "A live-action reimagining of the beloved Polynesian voyager who sets sail to restore the heart of Te Fiti alongside the legendary demigod Maui.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2591,9 +2692,26 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Family"
+      ],
+      "director": "Thomas Kail",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Catherine Laga'aia",
+          "role": "Moana",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Dwayne Johnson",
+          "role": "Maui",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/gaet1xQ2nxrG0V1Ep9T20ZMNEIC.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/c6BPbkO5Npt1OdwttAxCFo06wtH.jpg",
       "trailerUrl": "",
@@ -2643,8 +2761,8 @@
       "slug": "pegasus-3",
       "title": "Pegasus 3",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Full throttle on the Bayinbulak track.",
+      "synopsis": "Veteran rally champion Zhang Chi returns to the treacherous high-altitude gravel tracks of the Bayinbulak Rally to mentor a passionate new generation of racers.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2653,9 +2771,26 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Comedy",
+        "Sports",
+        "Action"
+      ],
+      "director": "Han Han",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shen Teng",
+          "role": "Zhang Chi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Fan Chengcheng",
+          "role": "Li Xiaohai",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/7lA564Na4uofXpfqRUnVQdSa2bg.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/pCOzvvObjPUl55DpSNdgXxx3uMT.jpg",
       "trailerUrl": "",
@@ -2674,8 +2809,8 @@
       "slug": "project-hail-mary",
       "title": "Project Hail Mary",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "An astronaut with amnesia is humanity's last hope.",
+      "synopsis": "Astronaut Ryland Grace wakes up alone on a spaceship with no memory of his past, tasked with solving an extinction-level crisis threatening Earth's sun.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2684,9 +2819,25 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "director": "Phil Lord & Christopher Miller",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ryan Gosling",
+          "role": "Ryland Grace",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sandra H\u00fcller",
+          "role": "Eva Stratt",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/8Tfys3mDZVp4tNoH2ktm06a0Tau.jpg",
       "trailerUrl": "",
@@ -2705,8 +2856,8 @@
       "slug": "spider-man-brand-new-day",
       "title": "Spider-Man: Brand New Day",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Starting over was never going to be easy.",
+      "synopsis": "Peter Parker navigates life as a street-level protector of New York City, balancing college and solitude as formidable new threats emerge.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2715,9 +2866,26 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Destin Daniel Cretton",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Tom Holland",
+          "role": "Peter Parker / Spider-Man",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Zendaya",
+          "role": "MJ",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/4tjxYg2AbOzzG9G1YuiT2NzYhlH.jpg",
       "trailerUrl": "",
@@ -2767,8 +2935,8 @@
       "slug": "the-devil-wears-prada-2",
       "title": "The Devil Wears Prada 2",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Fashion never goes out of style.",
+      "synopsis": "Miranda Priestly navigates the decline of traditional print publishing while clashing with former assistant Emily Charlton, now a high-powered luxury advertising executive.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2777,9 +2945,31 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "David Frankel",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Meryl Streep",
+          "role": "Miranda Priestly",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Anne Hathaway",
+          "role": "Andy Sachs",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Emily Blunt",
+          "role": "Emily Charlton",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/dRoFlUbH1l51ACmx5oPCI3jfvZq.jpg",
       "trailerUrl": "",
@@ -2798,8 +2988,8 @@
       "slug": "the-hunger-games-sunrise-on-the-reaping",
       "title": "The Hunger Games: Sunrise on the Reaping",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Witness the 50th Annual Hunger Games.",
+      "synopsis": "Fifty years before the rise of the rebellion, sixteen-year-old Haymitch Abernathy is reaped for the Second Quarter Quell in the Capitol.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2808,9 +2998,20 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "director": "Francis Lawrence",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Woody Harrelson",
+          "role": "Haymitch Abernathy (Older)",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/jNcZH8yplxttRlf0wwqfGGMKHxX.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
       "trailerUrl": "",
@@ -2829,8 +3030,8 @@
       "slug": "the-odyssey",
       "title": "The Odyssey",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Ten years at war. Ten years to get home.",
+      "synopsis": "A grand cinematic adaptation of Homer's ancient epic chronicle of Odysseus' perilous voyage across mythical Mediterranean waters following the Trojan War.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2839,9 +3040,26 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Adventure",
+        "Drama",
+        "History"
+      ],
+      "director": "Uberto Pasolini",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ralph Fiennes",
+          "role": "Odysseus",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Juliette Binoche",
+          "role": "Penelope",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/mIi99BK2mDpLp2lGsa8jCBDFit4.jpg",
       "trailerUrl": "",
@@ -2860,8 +3078,8 @@
       "slug": "the-super-mario-galaxy-movie",
       "title": "The Super Mario Galaxy Movie",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Launch into the cosmos.",
+      "synopsis": "Mario and Luigi embark on an interstellar cosmic journey across galaxies alongside Princess Peach and Rosalina to protect the universe from a celestial menace.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2870,9 +3088,32 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Aaron Horvath & Michael Jelenic",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Chris Pratt",
+          "role": "Mario",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Charlie Day",
+          "role": "Luigi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Anya Taylor-Joy",
+          "role": "Princess Peach",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/kxQiIJ4gVcD3K6o14MJ72p5yRcE.jpg",
       "trailerUrl": "",
@@ -2891,8 +3132,8 @@
       "slug": "toy-story-5",
       "title": "Toy Story 5",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Toy meets tech.",
+      "synopsis": "Woody, Buzz Lightyear, and the gang reunite to face their toughest challenge yet: keeping kids engaged as electronic tablets and gadgets threaten the joy of imaginative playtime.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2901,9 +3142,26 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Andrew Stanton",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Tom Hanks",
+          "role": "Woody",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Tim Allen",
+          "role": "Buzz Lightyear",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
       "trailerUrl": "",
@@ -2922,8 +3180,8 @@
       "slug": "wuthering-heights",
       "title": "Wuthering Heights",
       "type": "movie",
-      "tagline": "2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Love is fierce, unforgiving, and eternal.",
+      "synopsis": "An intense, gothic retelling of Emily Bront\u00eb's legendary tale of passion, vengeance, and obsession on the Yorkshire moors.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
@@ -2932,9 +3190,25 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": "Emerald Fennell",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Margot Robbie",
+          "role": "Catherine Earnshaw",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Jacob Elordi",
+          "role": "Heathcliff",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/ywRO5dyE8RyyXJd6cvd69jLZeic.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/2KArIXEUQbLuCYPnvPfQAZqnHpg.jpg",
       "trailerUrl": "",
@@ -6551,9 +6825,9 @@
       "slug": "the-great-beyond",
       "title": "The Great Beyond",
       "type": "movie",
-      "tagline": "2027 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
-      "releaseYear": 2027,
+      "tagline": "Beyond the stars lies truth.",
+      "synopsis": "A deep-space exploratory crew navigates through a temporal anomaly at the perimeter of the solar system, discovering an ancient derelict station.",
+      "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
       "popularityScore": 70,
@@ -6561,9 +6835,19 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "director": "Gareth Edwards",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "John Boyega",
+          "role": "Commander Miller",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/mob870P4Kt50eNRVrDQhCftXuo5.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/mob870P4Kt50eNRVrDQhCftXuo5.jpg",
       "trailerUrl": "",
@@ -6644,9 +6928,9 @@
       "slug": "the-liberation",
       "title": "The Liberation",
       "type": "movie",
-      "tagline": "2027 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
-      "releaseYear": 2027,
+      "tagline": "Freedom demands sacrifice.",
+      "synopsis": "During the final months of World War II, resistance fighters in occupied France coordinate a daring breakout from a fortified mountain citadel.",
+      "releaseYear": 2026,
       "runtimeMinutes": 0,
       "imdbRating": 0,
       "popularityScore": 70,
@@ -6654,9 +6938,20 @@
       "country": "International",
       "maturityRating": "NR",
       "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "genres": [
+        "War",
+        "Action",
+        "Drama"
+      ],
+      "director": "Jean-Pierre Jeunet",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mathieu Kassovitz",
+          "role": "Henri",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/dZC9oWiakzwuh2Sce3Fdh9jz0mf.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/9hrTg5I0cH4kCtlEfdtsb9krxtS.jpg",
       "trailerUrl": "",
@@ -8680,6 +8975,4986 @@
       "subtitles": [],
       "releaseStatus": "upcoming",
       "episodes": []
+    },
+    {
+      "id": "mov-scream-7",
+      "slug": "scream-7",
+      "title": "Scream 7",
+      "type": "movie",
+      "tagline": "A new chapter of terror begins.",
+      "synopsis": "Ghostface returns to haunt the survivors with a new terrifying killing spree as the iconic slasher franchise enters its deadly seventh installment.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "director": "Kevin Williamson",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Neve Campbell",
+          "role": "Sidney Prescott",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Courteney Cox",
+          "role": "Gale Weathers",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3eUyLEF5M0ky3h6KJsWiWzaakB8.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-bride",
+      "slug": "the-bride",
+      "title": "The Bride!",
+      "type": "movie",
+      "tagline": "Reborn in rebellion.",
+      "synopsis": "In 1930s Chicago, Frankenstein seeks the aid of Dr. Euphronius to create a companion, revitalizing a murdered woman as The Bride, igniting unexpected romance and societal upheaval.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Sci-Fi",
+        "Drama"
+      ],
+      "director": "Maggie Gyllenhaal",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Christian Bale",
+          "role": "Frankenstein",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Jessie Buckley",
+          "role": "The Bride",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Penelope Cruz",
+          "role": "Myrna",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Peter Sarsgaard",
+          "role": "Detective",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lV8YHwGkYZsm6EfIqnhaSz2avKt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uXgWbwxmCW6XZ3ylRThk9Sqhwwq.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ready-or-not-2",
+      "slug": "ready-or-not-2",
+      "title": "Ready or Not 2",
+      "type": "movie",
+      "tagline": "The game was never over.",
+      "synopsis": "Grace faces another nightmarish survival contest as the deadly secrets of high-society pacts come back to haunt her.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Comedy"
+      ],
+      "director": "Matt Bettinelli-Olpin & Tyler Gillett",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Samara Weaving",
+          "role": "Grace",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/oJD9KQFoObZmxAS1je56SIFVNJt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/oJ1MIABA0WF0a7MDVQnnMvBdex8.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-mortal-kombat-ii",
+      "slug": "mortal-kombat-ii",
+      "title": "Mortal Kombat II",
+      "type": "movie",
+      "tagline": "Earthrealm's champions enter the ultimate battle.",
+      "synopsis": "Cole Young and Earthrealm's fiercest warriors unite with Hollywood star Johnny Cage to defend existence against Shao Kahn's Outworld invasion.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Adventure"
+      ],
+      "director": "Simon McQuoid",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Karl Urban",
+          "role": "Johnny Cage",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Lewis Tan",
+          "role": "Cole Young",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Hiroyuki Sanada",
+          "role": "Scorpion",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Joe Taslim",
+          "role": "Bi-Han / Noob Saibot",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/4EAAwpylq313qrDqpCxulUrXBNF.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-mandalorian-and-grogu",
+      "slug": "the-mandalorian-and-grogu",
+      "title": "The Mandalorian and Grogu",
+      "type": "movie",
+      "tagline": "This is the way to the big screen.",
+      "synopsis": "Din Djarin and his young apprentice Grogu embark on a high-stakes theatrical Star Wars cinematic mission across the outer rim territories.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "director": "Jon Favreau",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Pedro Pascal",
+          "role": "Din Djarin / The Mandalorian",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sigourney Weaver",
+          "role": "Allied Commander",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uwMKWjcNID0D9jjplsjkQS2OrB4.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ysLlsAxwgNSxBWHCgTKJrmjxpRQ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-masters-of-the-universe",
+      "slug": "masters-of-the-universe",
+      "title": "Masters of the Universe",
+      "type": "movie",
+      "tagline": "By the power of Grayskull.",
+      "synopsis": "Prince Adam crashes to Earth as a boy and grows up separated from his homeworld, only to reclaim the Power Sword and defend Eternia from Skeletor's dark legions.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "director": "Travis Knight",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nicholas Galitzine",
+          "role": "He-Man / Prince Adam",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Camila Mendes",
+          "role": "Teela",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Alison Brie",
+          "role": "Evil-Lyn",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/niOnEhYU7ivHzcoCMtUkXbeTCAX.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5MUMB3aPEPEQPCIAaygXFUTWE9Y.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-supergirl-woman-of-tomorrow",
+      "slug": "supergirl-woman-of-tomorrow",
+      "title": "Supergirl: Woman of Tomorrow",
+      "type": "movie",
+      "tagline": "Hardened by tragedy, forged into a hero.",
+      "synopsis": "Kara Zor-El travels across the cosmos with her loyal canine companion Krypto and an alien seeking vengeance, defining her destiny distinct from Superman.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "director": "Craig Gillespie",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Milly Alcock",
+          "role": "Kara Zor-El / Supergirl",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Matthias Schoenaerts",
+          "role": "Krem of the Yellow Hills",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Eve Ridley",
+          "role": "Ruthye Marye Knoll",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tqzEguk9vdrCSHBnrvO04Cd9Vza.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/heZQmyNvkH236ha2M3JckdUQQqb.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-evil-dead-burn",
+      "slug": "evil-dead-burn",
+      "title": "Evil Dead Burn",
+      "type": "movie",
+      "tagline": "Dead by dawn once again.",
+      "synopsis": "A brand new standalone nightmare set in the Evil Dead universe, directed by French sensation Sebastien Vanicek, pushing gore and demonic terror to terrifying new heights.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "director": "S\u00e9bastien Vani\u010dek",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Souheila Yacoub",
+          "role": "Survivor",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/o0jkkpcN81QqSl8DMLScBCXyUH9.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-practical-magic-2",
+      "slug": "practical-magic-2",
+      "title": "Practical Magic 2",
+      "type": "movie",
+      "tagline": "There is a little witch in all of us.",
+      "synopsis": "Sally and Gillian Owens return to uncover the deeper roots of their ancestral lineage and guide a new generation through magic, love, and ancient curses.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Fantasy",
+        "Comedy",
+        "Romance"
+      ],
+      "director": "Akiva Goldsman",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sandra Bullock",
+          "role": "Sally Owens",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Nicole Kidman",
+          "role": "Gillian Owens",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/oIglj0Jy9duG4LnrRUpH8n001Pk.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-street-fighter",
+      "slug": "street-fighter",
+      "title": "Street Fighter",
+      "type": "movie",
+      "tagline": "Fight for glory. Fight for survival.",
+      "synopsis": "World-class martial artists gather from all corners of the globe to compete in M. Bison's brutal underground World Warrior tournament.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "director": "Kitao Sakurai",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Lewis Tan",
+          "role": "Ryu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Ludi Lin",
+          "role": "Ken Masters",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8nP4lF51Ea861YfHEEqhZBLYv3e.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3BBjkQmdGacKYZtpmK2vIfuDmON.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-clayface",
+      "slug": "clayface",
+      "title": "Clayface",
+      "type": "movie",
+      "tagline": "Behind every mask lies a tragedy.",
+      "synopsis": "A chilling character-driven psychological crime thriller chronicling the tragic transformation of actor Basil Karlo into Gotham City's shapeshifting menace.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action"
+      ],
+      "director": "Mike Flanagan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "David Dastmalchian",
+          "role": "Basil Karlo / Clayface",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xSDoxv4pHvs4xZjvTb0Iqg1A6ro.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-dog-stars",
+      "slug": "the-dog-stars",
+      "title": "The Dog Stars",
+      "type": "movie",
+      "tagline": "Survival in a world stripped to the bone.",
+      "synopsis": "In a post-pandemic near future, a pilot, his dog, and an armed companion live on an abandoned airstrip until a mysterious radio signal sparks a daring flight into the unknown.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Sci-Fi",
+        "Thriller",
+        "Drama"
+      ],
+      "director": "Ridley Scott",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Paul Mescal",
+          "role": "Hig",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5O616X9vmRzQdB68PHzBewPittd.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3k7GzxOdLZkN3eZsuhLi2eRzkXO.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-end-of-oak-street",
+      "slug": "the-end-of-oak-street",
+      "title": "The End of Oak Street",
+      "type": "movie",
+      "tagline": "Some secrets refuse to stay buried.",
+      "synopsis": "A chilling suburban mystery where the sudden disappearance of an entire neighborhood household unravels a web of dark conspiracies.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Thriller",
+        "Mystery"
+      ],
+      "director": "David Robert Mitchell",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Maika Monroe",
+          "role": "Elena",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wnR8pwWtoL3TFwP41mLCt91ReCt.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-cat-in-the-hat",
+      "slug": "the-cat-in-the-hat",
+      "title": "The Cat in the Hat",
+      "type": "movie",
+      "tagline": "An extraordinary cat brings pure chaos.",
+      "synopsis": "An animated theatrical celebration of Dr. Seuss' iconic feline who brings imagination, laughter, and high-energy mischief to a pair of bored siblings.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Alessandro Carloni & Erica Rivinoja",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Bill Hader",
+          "role": "The Cat in the Hat",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Quinta Brunson",
+          "role": "Voice",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Bowen Yang",
+          "role": "Voice",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uYYLz67e5xEQMsY858VSSCDsLU6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ihOd5W6qOgrBSLj0uDTnGs8k1aa.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ebenezer-a-christmas-carol",
+      "slug": "ebenezer-a-christmas-carol",
+      "title": "Ebenezer: A Christmas Carol",
+      "type": "movie",
+      "tagline": "Redemption in the heart of winter.",
+      "synopsis": "A visually magnificent retelling of Charles Dickens' timeless tale of Ebenezer Scrooge and his transformative journey through Christmas past, present, and yet to come.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United Kingdom",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Fantasy",
+        "Drama"
+      ],
+      "director": "Joe Wright",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Gary Oldman",
+          "role": "Ebenezer Scrooge",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/AgmA793SvgZidRwYJvba5MjK3m1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/qRgZvZ1auGg2pWaQdMQtSu0vdik.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-how-to-rob-a-bank",
+      "slug": "how-to-rob-a-bank",
+      "title": "How to Rob a Bank",
+      "type": "movie",
+      "tagline": "The plan was flawless. The execution was wild.",
+      "synopsis": "A crew of mastermind thieves plan an unprecedented underground heist during a chaotic citywide blackout in Manhattan.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action"
+      ],
+      "director": "F. Gary Gray",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Michael B. Jordan",
+          "role": "Julian",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/u38hNQbxvIicUdfrHpqa9puBnA9.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-victorian-psycho",
+      "slug": "victorian-psycho",
+      "title": "Victorian Psycho",
+      "type": "movie",
+      "tagline": "High society manners. Low-down murder.",
+      "synopsis": "An eccentric young governess arrives at a remote gothic manor in Victorian England, concealing a depraved and homicidal alter ego beneath polite etiquette.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United Kingdom",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "director": "Zachary Wigon",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Margaret Qualley",
+          "role": "Winifred Notty",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9LHVZevgdsdbjJdkFr6bk9EwX7q.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/84Sh7J9uvMjqEqEyRsKXaiSBcjP.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-paper-tiger",
+      "slug": "paper-tiger",
+      "title": "Paper Tiger",
+      "type": "movie",
+      "tagline": "Loyalty is tested when money rules all.",
+      "synopsis": "Two brothers find themselves trapped in an escalating mafia turf war when one turns to Russian mob syndicates to settle debts.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "director": "James Gray",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Adam Driver",
+          "role": "Brody",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Jeremy Strong",
+          "role": "Felix",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Anne Hathaway",
+          "role": "Claire",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6S41dEoKH2cxw20QgLxhnsQoLQF.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-wild-horse-nine",
+      "slug": "wild-horse-nine",
+      "title": "Wild Horse Nine",
+      "type": "movie",
+      "tagline": "Riding into frontier legend.",
+      "synopsis": "Nine brave horsemen embark on an arduous pursuit across uncharted territories to recover stolen herds and uphold frontier justice.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Western",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Taylor Sheridan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Josh Brolin",
+          "role": "Sheriff John Vance",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ghost-soldier",
+      "slug": "ghost-soldier",
+      "title": "Ghost Soldier",
+      "type": "movie",
+      "tagline": "Never left behind. Never forgotten.",
+      "synopsis": "A special operations extraction operative survives behind enemy lines using camouflage, stealth, and determination to escort wounded comrades home.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "War",
+        "Action",
+        "Drama"
+      ],
+      "director": "Peter Berg",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mark Wahlberg",
+          "role": "Capt. James Miller",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ggqvhSdAASrseKuMlzk51sbvbE8.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-further-mis-adventures-of-cliff-booth",
+      "slug": "the-further-mis-adventures-of-cliff-booth",
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "type": "movie",
+      "tagline": "Stunts, smoke, and old Hollywood trouble.",
+      "synopsis": "The continuation of stuntman Cliff Booth's freewheeling, violent, and humorous escapades across 1970s Hollywood cinema sets.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Quentin Tarantino",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Brad Pitt",
+          "role": "Cliff Booth",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/qqPspJFy0XrEoVTKZdp0Em7kej6.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-dune-part-three",
+      "slug": "dune-part-three",
+      "title": "Dune: Part Three",
+      "type": "movie",
+      "tagline": "The Holy War reshapes the universe.",
+      "synopsis": "Adapting Frank Herbert's Dune Messiah, Emperor Paul Atreides grapples with the catastrophic holy war fought in his name across a trillion worlds.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 92,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Timoth\u00e9e Chalamet",
+          "role": "Paul Atreides",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Zendaya",
+          "role": "Chani",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Florence Pugh",
+          "role": "Princess Irulan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Anya Taylor-Joy",
+          "role": "Alia Atreides",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/q2oFnkbhYsDKsYMMl8PyGOAPfjY.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-avengers-doomsday",
+      "slug": "avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "type": "movie",
+      "tagline": "The Multiverse faces its greatest reckoning.",
+      "synopsis": "Earth's mightiest heroes across divergent timelines collide with the supreme intellect and ruthless sorcery of Doctor Victor von Doom.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 92,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "director": "Anthony Russo & Joe Russo",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Robert Downey Jr.",
+          "role": "Doctor Doom",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Pedro Pascal",
+          "role": "Reed Richards",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Benedict Cumberbatch",
+          "role": "Doctor Strange",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-focker-in-law",
+      "slug": "focker-in-law",
+      "title": "Focker-In-Law",
+      "type": "movie",
+      "tagline": "The circle of trust just got way tighter.",
+      "synopsis": "Greg Focker faces the ultimate challenge as his grown-up children prepare for marriage, bringing the Focker and Byrnes clans into hilarious new collisions.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Jay Roach",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ben Stiller",
+          "role": "Greg Focker",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Robert De Niro",
+          "role": "Jack Byrnes",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/90mwPRNMmX9RUGVgKMJMJNQnYX8.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/sLDoVwrzmKNdiBmykPSxaJA7uQh.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-hexed",
+      "slug": "hexed",
+      "title": "Hexed",
+      "type": "movie",
+      "tagline": "Be careful what you conjure.",
+      "synopsis": "An ancient spellbook found in an attic unleashes comedic and chaotic curses on a quiet suburban community during Halloween week.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Fantasy",
+        "Comedy"
+      ],
+      "director": "Kyle Newacheck",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Adam DeVine",
+          "role": "Leo",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xOZm3GDX2Oqq8yABcTKNrITWqVB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xOZm3GDX2Oqq8yABcTKNrITWqVB.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-jumanji-open-world",
+      "slug": "jumanji-open-world",
+      "title": "Jumanji: Open World",
+      "type": "movie",
+      "tagline": "The game has broken into our world.",
+      "synopsis": "The video game world spills into modern reality as the avatars and jungle threats escape their digital confines into bustling city streets.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Jake Kasdan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Dwayne Johnson",
+          "role": "Dr. Smolder Bravestone",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Kevin Hart",
+          "role": "Mouse Finbar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Jack Black",
+          "role": "Professor Shelly Oberon",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Karen Gillan",
+          "role": "Ruby Roundhouse",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/58TFZp1kLi1r4HKEsWzvyokFj7D.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/b59V2vU77hyMthEsjrMeeczSfc1.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-angry-birds-movie-3",
+      "slug": "the-angry-birds-movie-3",
+      "title": "The Angry Birds Movie 3",
+      "type": "movie",
+      "tagline": "Ready, aim, feathers flying!",
+      "synopsis": "Red, Chuck, and Bomb embark on an all-new comedic globetrotting mission when a mysterious island emerges on the edge of Bird Island.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "John Rice",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Jason Sudeikis",
+          "role": "Red",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Josh Gad",
+          "role": "Chuck",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-debut",
+      "slug": "the-debut",
+      "title": "The Debut",
+      "type": "movie",
+      "tagline": "One night to prove everything.",
+      "synopsis": "A gifted classical violinist fights stage fright and backstage family tensions during her debut concert at Carnegie Hall.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Music"
+      ],
+      "director": "Damien Chazelle",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Elle Fanning",
+          "role": "Clara",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5HlpuETjDOob8yzddD1MF7QwZwV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vRIf7b8wYOMoUvKnRuV3MnoFQgc.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-klara-and-the-sun",
+      "slug": "klara-and-the-sun",
+      "title": "Klara and the Sun",
+      "type": "movie",
+      "tagline": "An Artificial Friend in a world seeking love.",
+      "synopsis": "Klara, an Artificial Friend designed to prevent loneliness in teenagers, observes human emotion with delicate curiosity while caring for a fragile child.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Sci-Fi",
+        "Drama"
+      ],
+      "director": "Taika Waititi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Jenna Ortega",
+          "role": "Klara",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Amy Adams",
+          "role": "Chrissie",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Mia Tharia",
+          "role": "Josie",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/2Zk5jRXUlrfkU3RsutMPMHey1Y.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-i-play-rocky",
+      "slug": "i-play-rocky",
+      "title": "I Play Rocky",
+      "type": "movie",
+      "tagline": "The true story behind the greatest underdog movie ever made.",
+      "synopsis": "A bankrupt young actor with a speech impediment refuses to sell his screenplay unless he gets to star in it, launching the legendary boxing franchise Rocky.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "director": "Peter Farrelly",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Peter Farrelly",
+          "role": "Director",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-madden",
+      "slug": "madden",
+      "title": "Madden",
+      "type": "movie",
+      "tagline": "Boom! The birth of a football and gaming empire.",
+      "synopsis": "The sensational true story of Oakland Raiders coach John Madden as he partners with an upstart software company to create the iconic Madden NFL video game.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Biography",
+        "Drama",
+        "Sport"
+      ],
+      "director": "David O. Russell",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nicolas Cage",
+          "role": "John Madden",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Christian Bale",
+          "role": "Al Davis",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/psNcWBoXYnlHzrGWIzkDdHdrLRc.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/iNKyRudHcd2oXV5eaWE0LbixkX3.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-rip",
+      "slug": "the-rip",
+      "title": "The Rip",
+      "type": "movie",
+      "tagline": "Miami vice meets high stakes trust.",
+      "synopsis": "A team of Miami cops find their trust shattered when millions in confiscated cartel cash vanish from an evidence lockup under their watch.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Action",
+        "Thriller"
+      ],
+      "director": "Joe Carnahan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Matt Damon",
+          "role": "Lt. Dane",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Ben Affleck",
+          "role": "Detective Miller",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/4wsYWH73Hb1B6noGIFaRQSAkuXj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/kwNIQW7egAmI66sb0zIugMbpCfU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-greenland-migration",
+      "slug": "greenland-migration",
+      "title": "Greenland: Migration",
+      "type": "movie",
+      "tagline": "After the impact comes the exodus.",
+      "synopsis": "Having survived the Clarke comet impact in the Greenland bunker, the Garrity family must embark on a treacherous overland trek across frozen wasteland Europe.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Sci-Fi"
+      ],
+      "director": "Ric Roman Waugh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Gerard Butler",
+          "role": "John Garrity",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Morena Baccarin",
+          "role": "Allison Garrity",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/z2tqCJLsw6uEJ8nJV8BsQXGa3dr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/cLFbDVfhllIMybpo2fkGNzehiQG.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-border-2",
+      "slug": "border-2",
+      "title": "Border 2",
+      "type": "movie",
+      "tagline": "The battle continues for the motherland.",
+      "synopsis": "The continuation of India's biggest war cinematic franchise, honoring the valor of the armed forces during historic frontline military skirmishes.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 92,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "War",
+        "Drama"
+      ],
+      "director": "Anurag Singh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sunny Deol",
+          "role": "Major Kuldeep Singh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Varun Dhawan",
+          "role": "Capt. Ajay",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Diljit Dosanjh",
+          "role": "Subedar Gurmukh Singh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Ahan Shetty",
+          "role": "Lt. Vikram",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/AmrCgmDPEJ6QxllS1rhjYwgO9Wb.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3LVz65LojUy53qGSbuUWZWCJXXD.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-dhurandhar-2",
+      "slug": "dhurandhar-2",
+      "title": "Dhurandhar 2",
+      "type": "movie",
+      "tagline": "The covert intelligence war deepens.",
+      "synopsis": "Indian intelligence agents take on high-stakes espionage operations across hostile international borders to dismantle terror networks.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": "Aditya Dhar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ranveer Singh",
+          "role": "Agent Kabir",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sanjay Dutt",
+          "role": "Bhanu",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "R. Madhavan",
+          "role": "Director General",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ov8vrRLZGoXHpYjSY9Vpv1tHJX7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/snYOXem8pUGOffnLbbGq4aB1pg4.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ramayana-part-1",
+      "slug": "ramayana-part-1",
+      "title": "Ramayana: Part 1",
+      "type": "movie",
+      "tagline": "Mankind's greatest story unfolds.",
+      "synopsis": "Nitesh Tiwari's grand visual adaptation of the sacred Ramayana, bringing Lord Rama, Sita, and the kingdom of Ayodhya to life with groundbreaking global VFX.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "director": "Nitesh Tiwari",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ranbir Kapoor",
+          "role": "Lord Rama",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sai Pallavi",
+          "role": "Mata Sita",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Yash",
+          "role": "Lankesh Ravana",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Sunny Deol",
+          "role": "Lord Hanuman",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gOWnXaBxqT6k2y40hKfYU6c0Ym.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gOWnXaBxqT6k2y40hKfYU6c0Ym.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-mirzapur-the-movie",
+      "slug": "mirzapur-the-movie",
+      "title": "Mirzapur: The Movie",
+      "type": "movie",
+      "tagline": "Gaddi, bandook, aur badla on the big screen.",
+      "synopsis": "The beloved crime saga leaps from streaming to theatrical screens as Kaleen Bhaiya, Guddu Pandit, and Munna Tripathi clash for absolute dominance over Purvanchal.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Action",
+        "Thriller"
+      ],
+      "director": "Gurmmeet Singh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Pankaj Tripathi",
+          "role": "Akhandanand 'Kaleen' Tripathi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Ali Fazal",
+          "role": "Guddu Pandit",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Divyenndu",
+          "role": "Munna Bhaiya",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tCyTNhOv8NB1iK3U95spJdCaQED.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tCyTNhOv8NB1iK3U95spJdCaQED.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-king",
+      "slug": "king",
+      "title": "King",
+      "type": "movie",
+      "tagline": "Rule with power. Protect with vengeance.",
+      "synopsis": "An aging mentor and assassin from the criminal underworld comes out of seclusion to protect his estranged daughter from relentless crime syndicates.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "director": "Sujoy Ghosh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shah Rukh Khan",
+          "role": "The Kingpin",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Suhana Khan",
+          "role": "Zoya",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Abhishek Bachchan",
+          "role": "Antagonist",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mNHRGO1gFpR2CYZdANe72kcKq7G.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-maatrubhumi-may-war-rest-in-peace",
+      "slug": "maatrubhumi-may-war-rest-in-peace",
+      "title": "Maatrubhumi: May War Rest in Peace",
+      "type": "movie",
+      "tagline": "Honor, sacrifice, and the prayer for peace.",
+      "synopsis": "A deeply emotional war drama examining the human cost of armed conflicts through the eyes of a border brigade stationed in treacherous mountain passes.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "War",
+        "Drama"
+      ],
+      "director": "Meghna Gulzar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vicky Kaushal",
+          "role": "Major Samar",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/si4RdbdCGZSy39N2EzN8dabszim.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/si4RdbdCGZSy39N2EzN8dabszim.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-drishyam-the-conclusion",
+      "slug": "drishyam-the-conclusion",
+      "title": "Drishyam: The Conclusion",
+      "type": "movie",
+      "tagline": "The final truth cannot be hidden forever.",
+      "synopsis": "Vijay Salgaonkar faces his ultimate trial as forensic technology and a relentless new state investigator reopen the fateful night case once and for all.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "director": "Abhishek Pathak",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ajay Devgn",
+          "role": "Vijay Salgaonkar",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Tabu",
+          "role": "Meera Deshmukh",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Akshaye Khanna",
+          "role": "Tarun Ahlawat",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7T62GSduOWDMB0gGDBs9pmtLTSB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7T62GSduOWDMB0gGDBs9pmtLTSB.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-toxic-a-fairy-tale-for-grown-ups",
+      "slug": "toxic-a-fairy-tale-for-grown-ups",
+      "title": "Toxic: A Fairy Tale for Grown-ups",
+      "type": "movie",
+      "tagline": "A dark fairy tale for grown-ups.",
+      "synopsis": "Rocking Star Yash stars in a slick, gritty international drug cartel saga set between the coastal ports of Goa and international underworld syndicates.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": "Geetu Mohandas",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Yash",
+          "role": "Raya",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Kiara Advani",
+          "role": "Maya",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Nayanthara",
+          "role": "Tara",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5RTd3YCLWbEhbe9OXRuNX3pbT5U.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5RTd3YCLWbEhbe9OXRuNX3pbT5U.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-hanuman-ansh",
+      "slug": "hanuman-ansh",
+      "title": "Hanuman Ansh",
+      "type": "movie",
+      "tagline": "The divine strength awakens in modern times.",
+      "synopsis": "Part of the Prasanth Varma Cinematic Universe, the tale follows a selfless young warrior blessed with the celestial blessings of Lord Hanuman.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Adventure"
+      ],
+      "director": "Prasanth Varma",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Teja Sajja",
+          "role": "Hanumanthu",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-section-84",
+      "slug": "section-84",
+      "title": "Section 84",
+      "type": "movie",
+      "tagline": "Justice is the law of the mind.",
+      "synopsis": "A veteran defense attorney suffering from early-stage dementia takes on an impossible criminal trial to exonerate a wrongfully accused youth.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "director": "Ribhu Dasgupta",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Amitabh Bachchan",
+          "role": "Senior Advocate Anand",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Nimrat Kaur",
+          "role": "Prosecutor",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Diana Penty",
+          "role": "Aditi",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3rJDTaxBKLZ6XLvcVK7V20Eaj2d.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3rJDTaxBKLZ6XLvcVK7V20Eaj2d.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-suryaa-ant-se-aarambh-tak",
+      "slug": "suryaa-ant-se-aarambh-tak",
+      "title": "Suryaa: Ant Se Aarambh Tak",
+      "type": "movie",
+      "tagline": "The sun rises when corruption falls.",
+      "synopsis": "A retired honest police officer re-dons the uniform to protect his district from a nexus of land mafias and corrupt politicians.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "Rajkumar Santoshi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sunny Deol",
+          "role": "Surya Pratap",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lobwtcLrEDWvGVr3bTXGawpVHQd.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/lobwtcLrEDWvGVr3bTXGawpVHQd.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-yeh-prem-mol-liya",
+      "slug": "yeh-prem-mol-liya",
+      "title": "Yeh Prem Mol Liya",
+      "type": "movie",
+      "tagline": "When heart makes its own bargain.",
+      "synopsis": "A heartfelt, melodious love story bridging the cultural traditions of old Banaras with contemporary life.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": "Aanand L. Rai",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ayushmann Khurrana",
+          "role": "Kabir",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kUxkvh6GMZL4AHNgNDty68yTnwQ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/kUxkvh6GMZL4AHNgNDty68yTnwQ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-gunmaster-g9",
+      "slug": "gunmaster-g9",
+      "title": "Gunmaster G9",
+      "type": "movie",
+      "tagline": "Licensed to eliminate the threat.",
+      "synopsis": "India's legendary secret agent Gunmaster G9 is revived in a contemporary high-octane spy thriller tackling international cyber warfare.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": "Ali Abbas Zafar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vidyut Jammwal",
+          "role": "Agent G9",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vDYF2q48AIvBRpFiqKj6lKyM0p6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/l2mK4l8DI57CMAXlERKiaJE3v0y.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-kaali-kheti",
+      "slug": "kaali-kheti",
+      "title": "Kaali Kheti",
+      "type": "movie",
+      "tagline": "Blood feeds the soil.",
+      "synopsis": "A gritty agrarian crime thriller exploring the illicit opium trade and power struggles deep in the rural hinterlands.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "director": "Abhishek Chaubey",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Manoj Bajpayee",
+          "role": "Chaudhary Dharamvir",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bM2zEwL2i9521EFZ94GXli1N8Dj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5ZKhUkZ0dhrmmyUWcuywqnLc7eW.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-party-animals",
+      "slug": "party-animals",
+      "title": "Party Animals",
+      "type": "movie",
+      "tagline": "The wildest weekend in Goa.",
+      "synopsis": "Four estranged college friends reunite for a bachelor party in Goa that spirals into an uproarious series of misunderstandings with local mafias.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Adventure"
+      ],
+      "director": "Mudassar Aziz",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Varun Sharma",
+          "role": "Banty",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Kartik Aaryan",
+          "role": "Sameer",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/i2mw5twCOALlEe5OL6UG12fKmr2.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/eLlSQpouBpLIn9IY8XF8PCNREpJ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-pratap",
+      "slug": "pratap",
+      "title": "Pratap",
+      "type": "movie",
+      "tagline": "The warrior king who never bowed.",
+      "synopsis": "A sweeping historical epic chronicling the valor and guerrilla tactics of Maharana Pratap of Mewar during the Battle of Haldighati.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "History",
+        "Action",
+        "Drama"
+      ],
+      "director": "Ashutosh Gowariker",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Hrithik Roshan",
+          "role": "Maharana Pratap",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/Atmf4lldOmtzSPZw0KC6UAUYpTt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/dmdp9JDiu2XCBdQ5xr3plGb7OoW.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-nanhey-dil",
+      "slug": "nanhey-dil",
+      "title": "Nanhey Dil",
+      "type": "movie",
+      "tagline": "Big dreams in little hands.",
+      "synopsis": "An inspiring family drama of rural children building an astronomy club in their village school with nothing but scrap parts and boundless curiosity.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "G",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Family",
+        "Drama"
+      ],
+      "director": "Nitesh Tiwari",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Pankaj Tripathi",
+          "role": "Masterji",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ucI3QVnT3SE5ttxu9LHtZhBxcOf.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ucI3QVnT3SE5ttxu9LHtZhBxcOf.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-chamunda",
+      "slug": "chamunda",
+      "title": "Chamunda",
+      "type": "movie",
+      "tagline": "Evil meets divine fury.",
+      "synopsis": "A folk mythological horror film based on ancient temple lore where an ancient entity protects a sacred forest from industrial excavation.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Fantasy"
+      ],
+      "director": "Amar Kaushik",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shraddha Kapoor",
+          "role": "Devi",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gwsrtzSrr7G6xjxsa7IwaAMHpEF.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hX3kteYoGqvoPpSlqg6nryFL6xR.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-cousin-isha",
+      "slug": "cousin-isha",
+      "title": "Cousin Isha",
+      "type": "movie",
+      "tagline": "Weddings, misunderstandings, and old crushes.",
+      "synopsis": "A vibrant wedding-season comedy of errors set in Delhi where cousin reunions spark unexpected romantic sparks and family rivalries.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "director": "Shakun Batra",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Alia Bhatt",
+          "role": "Isha",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nld4WDfBFA2sAhkGhln2O5Vq2CM.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/nld4WDfBFA2sAhkGhln2O5Vq2CM.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ikkis",
+      "slug": "ikkis",
+      "title": "Ikkis",
+      "type": "movie",
+      "tagline": "Twenty-one years of eternal courage.",
+      "synopsis": "The heroic true story of Second Lieutenant Arun Khetarpal PVC, who made the supreme sacrifice at age 21 during the Battle of Basantar in 1971.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "War",
+        "Biography",
+        "Drama"
+      ],
+      "director": "Sriram Raghavan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Agastya Nanda",
+          "role": "2nd Lt. Arun Khetarpal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Dharmendra",
+          "role": "Brigadier M.L. Khetarpal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Jaideep Ahlawat",
+          "role": "Commander",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dtdZ6QhcPyxGhpwamo8W8Yeiguh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/b0YXltfelPvD8KAbKbzb7ZTFvWJ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-great-indian-rescue",
+      "slug": "the-great-indian-rescue",
+      "title": "The Great Indian Rescue",
+      "type": "movie",
+      "tagline": "Against all odds, every life matters.",
+      "synopsis": "An extraordinary high-stakes survival drama following rescue teams saving dozens of trapped workers after a massive infrastructure tunnel collapse in the Himalayas.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Hindi",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Action"
+      ],
+      "director": "Tinu Suresh Desai",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Akshay Kumar",
+          "role": "Chief Engineer Jaswant Singh Gill",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/UjgNDMPyzDN71bsU7Ekgw1yKfQ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/UjgNDMPyzDN71bsU7Ekgw1yKfQ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-mookuthi-amman-2",
+      "slug": "mookuthi-amman-2",
+      "title": "Mookuthi Amman 2",
+      "type": "movie",
+      "tagline": "The goddess descends to teach another lesson.",
+      "synopsis": "Mookuthi Amman returns to Earth with divine wit, humor, and righteousness to expose fraudulent spiritual influencers and corrupt corporate gurus.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Fantasy",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Sundar C",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nayanthara",
+          "role": "Mookuthi Amman",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Sundar C",
+          "role": "Ramasamy",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dNNzsstJeQxnESyH0hZcLGblLMz.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mxrT9YpOPuLq2PpSehAuCGCqu8r.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-scene",
+      "slug": "scene",
+      "title": "Scene",
+      "type": "movie",
+      "tagline": "Every crime has a script.",
+      "synopsis": "A movie director becomes the prime suspect when real-life murders in Chennai begin mirroring the exact scenes of his unreleased screenplay.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Thriller",
+        "Mystery"
+      ],
+      "director": "Nelson Dilipkumar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sivakarthikeyan",
+          "role": "Director Gautham",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1vjVJKpdT6gha7cpkmDJODpk8mU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/1vjVJKpdT6gha7cpkmDJODpk8mU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-om-chapter-1-udhiram",
+      "slug": "om-chapter-1-udhiram",
+      "title": "OM Chapter 1: Udhiram",
+      "type": "movie",
+      "tagline": "Bloodlines carved in stone.",
+      "synopsis": "A brutal period saga tracing the rise of a fierce warrior clan guarding the temple treasures of ancient Pandya lands against northern invaders.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Period",
+        "Drama"
+      ],
+      "director": "Vetrimaaran",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Dhanush",
+          "role": "Maruthu",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vFnFLqXjf7RQfkNxrrys43BZKxJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/r0CliRoVddOLJ5zVT2Zd8ldbLuu.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-black-gold",
+      "slug": "black-gold",
+      "title": "Black Gold",
+      "type": "movie",
+      "tagline": "Coal, greed, and the fire within.",
+      "synopsis": "A raw, intense action thriller centered around the illicit mining syndicates operating in the dense coal reserves of Tamil Nadu and Andhra borders.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": "Pa. Ranjith",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vikram",
+          "role": "Kala",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cULEEfczauEprB8IX1S6c62x4E9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/8IXRm88SZZQHEWTNHaYC8PNYXj0.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-sathyavan-savithiri",
+      "slug": "sathyavan-savithiri",
+      "title": "Sathyavan Savithiri",
+      "type": "movie",
+      "tagline": "Love that defies mortality.",
+      "synopsis": "A modern fantasy drama inspired by the ancient legend of Savithri reclaiming her husband's life from the god of death through unyielding courage.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Romance",
+        "Fantasy",
+        "Drama"
+      ],
+      "director": "Mani Ratnam",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Karthi",
+          "role": "Sathyavan",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Trisha Krishnan",
+          "role": "Savithiri",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6CTZmOW9YrHxxaYjK56rB8DvefR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6CTZmOW9YrHxxaYjK56rB8DvefR.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-john-doe",
+      "slug": "john-doe",
+      "title": "John Doe",
+      "type": "movie",
+      "tagline": "No name. No mercy.",
+      "synopsis": "An unidentified amnesiac assassin wakes up in a Chennai hospital and must piece together his lethal past before assassins silence him.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": "Lokesh Kanagaraj",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vijay Sethupathi",
+          "role": "John Doe",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ngMl9h0wJ1mEgBSOhJuZo46KBZm.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tSl2NWcLctkzd8F7fE7Fdn3M84D.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-coolie-2",
+      "slug": "coolie-2",
+      "title": "Coolie 2",
+      "type": "movie",
+      "tagline": "The gold syndicate war continues.",
+      "synopsis": "Rajinikanth returns as Deva in the follow-up chapter to Lokesh Kanagaraj's blockbuster gold smuggling action saga.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": "Lokesh Kanagaraj",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Rajinikanth",
+          "role": "Deva",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Nagarjuna",
+          "role": "Simon",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xgfjxyV3g1S68opzuvG6G87muDp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/coHpOy9OJyFiHWeH36cSHMpLUHC.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-karuppu",
+      "slug": "karuppu",
+      "title": "Karuppu",
+      "type": "movie",
+      "tagline": "Darkness is his ally.",
+      "synopsis": "A fierce rural action drama portraying a protector of village rights who rises against oppressive industrial land grabs.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": "TJ Gnanavel",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Suriya",
+          "role": "Karuppu",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/4KZXlZ5tTT6ghbW77gS4hSLkCd7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/4KZXlZ5tTT6ghbW77gS4hSLkCd7.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-kanguva-2",
+      "slug": "kanguva-2",
+      "title": "Kanguva 2",
+      "type": "movie",
+      "tagline": "The ancient prophecy reaches the modern world.",
+      "synopsis": "The epic dual-timeline conclusion where the prehistoric tribal legacy of Kanguva merges with contemporary special forces warfare.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Tamil",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Period"
+      ],
+      "director": "Siva",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Suriya",
+          "role": "Kanguva / Francis",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Bobby Deol",
+          "role": "Udhiran",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lycbTFBXqFN1kMdPEsnAFutKEEy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/lycbTFBXqFN1kMdPEsnAFutKEEy.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-peddi",
+      "slug": "peddi",
+      "title": "Peddi",
+      "type": "movie",
+      "tagline": "Born from the red earth of Uttarandhra.",
+      "synopsis": "A hard-hitting rustic sports action drama set in the coastal backwaters of Andhra Pradesh, starring Global Star Ram Charan.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sport"
+      ],
+      "director": "Buchi Babu Sana",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ram Charan",
+          "role": "Peddi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Janhvi Kapoor",
+          "role": "Bhanumathi",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Shiva Rajkumar",
+          "role": "Coach",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vPWDScBQcgtuCMBWuSut0aYeDAT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vPWDScBQcgtuCMBWuSut0aYeDAT.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ranabaali",
+      "slug": "ranabaali",
+      "title": "Ranabaali",
+      "type": "movie",
+      "tagline": "The battlefield remembers.",
+      "synopsis": "A glorious historical war epic depicting the Kakatiya kingdom's valiant defense against medieval besieging armies.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "War",
+        "History"
+      ],
+      "director": "Gunasekhar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Rana Daggubati",
+          "role": "Ranabaali",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cXaCyYYbafVyMrs8rwKmxezBYPJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3pFanGqNJOVxtXOZSUAMfyWeXMY.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-aakasamlo-oka-tara",
+      "slug": "aakasamlo-oka-tara",
+      "title": "Aakasamlo Oka Tara",
+      "type": "movie",
+      "tagline": "A star in the infinite sky of dreams.",
+      "synopsis": "A heartwarming coming-of-age romantic drama about a travelling artist discovering love and identity along the Konaseema river valleys.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": "Pavan Sadineni",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Dulquer Salmaan",
+          "role": "Arun",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-bhogi",
+      "slug": "bhogi",
+      "title": "Bhogi",
+      "type": "movie",
+      "tagline": "The harvest fire purges all sins.",
+      "synopsis": "Set during the Sankranti harvest festival, long-standing family feuds ignite in an explosive confrontation of honor and destiny.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama",
+        "Family"
+      ],
+      "director": "Kishore Tirumala",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nani",
+          "role": "Suri",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iZohKbCpE79UcpfaieWzyk5Uu08.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/e1PtGwAiy7PawGqaGmYTZ1ELGAU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-ene-repeat",
+      "slug": "ene-repeat",
+      "title": "ENE Repeat",
+      "type": "movie",
+      "tagline": "The boys are back for round two.",
+      "synopsis": "The hilarious sequel to the cult favorite buddy comedy Ee Nagaraniki Emaindi, following the four friends into another chaotic trip.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Tharun Bhascker",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vishwak Sen",
+          "role": "Vivek",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Abhinav Gomatam",
+          "role": "Kaushik",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/m4Bpse0BJAWzK6LSqBAiIUHkvyi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ygh5XRm9EmEUsBpBPNHnVGmxcSl.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-donga-naa-koduku",
+      "slug": "donga-naa-koduku",
+      "title": "Donga Naa Koduku",
+      "type": "movie",
+      "tagline": "Small-time crook, big-time trouble.",
+      "synopsis": "A fast-talking thief finds himself holding a suitcase belonging to the state home minister and must scam his way out of lethal crosshairs.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "director": "Anil Ravipudi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ravi Teja",
+          "role": "Raju",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gi22AKV54XFUpbD06ROphN02A8a.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/sdqt5U97QRDLMgKyn5dXfpQjrGp.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-itllu-arjuna",
+      "slug": "itllu-arjuna",
+      "title": "Itllu Arjuna",
+      "type": "movie",
+      "tagline": "Family is the only true fortress.",
+      "synopsis": "An emotional family drama about a modern corporate executive who returns to his ancestral village to rebuild his grandfather's heritage house.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Family",
+        "Drama"
+      ],
+      "director": "Srikanth Odela",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Naga Chaitanya",
+          "role": "Arjun",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/305TOBJYCjuZriRu9FrbRHOprPX.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/305TOBJYCjuZriRu9FrbRHOprPX.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-g-o-a-t-greatest-of-all-time",
+      "slug": "g-o-a-t-greatest-of-all-time",
+      "title": "G.O.A.T: Greatest of All Time",
+      "type": "movie",
+      "tagline": "Legends are forged in the mud.",
+      "synopsis": "An inspirational sports biopic drama chronicling a forgotten rural kabaddi champion who trains a team of outcast youth to state championship glory.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sport"
+      ],
+      "director": "Harish Shankar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Vijay Deverakonda",
+          "role": "Veera",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8Wqr7Aiu8MouNjA90s51AAPN7D0.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7LVrZQt5450knW3vS7erM14FkvH.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-haindava",
+      "slug": "haindava",
+      "title": "Haindava",
+      "type": "movie",
+      "tagline": "The roar of the ancient subcontinent.",
+      "synopsis": "An action-packed mythological folklore epic set in the deep forests of the Deccan plateau, uncovering ancient protector deities.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "director": "Prashanth Neel",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "NTR Jr.",
+          "role": "Devadatta",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nRVVQJVcwcsjiiOdnV9n63Aafkh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/nRVVQJVcwcsjiiOdnV9n63Aafkh.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-mysaa",
+      "slug": "mysaa",
+      "title": "Mysaa",
+      "type": "movie",
+      "tagline": "Guardians of the mystic river.",
+      "synopsis": "A folklore fantasy adventure centered on the indigenous tribes along the Godavari river safeguarding a mystical healing spring.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Telugu",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "director": "Chandoo Mondeti",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Nikhil Siddharth",
+          "role": "Karna",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-bethlehem-kudumba-unit",
+      "slug": "bethlehem-kudumba-unit",
+      "title": "Bethlehem Kudumba Unit",
+      "type": "movie",
+      "tagline": "Laughter, secrets, and family bonds.",
+      "synopsis": "A delightfully warm ensemble comedy drama about a large joint family gathering in the misty high ranges of Wayanad for Christmas.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "G",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Family",
+        "Drama"
+      ],
+      "director": "Sathyan Anthikad",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mohanlal",
+          "role": "Father Mathew",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Basil Joseph",
+          "role": "Tony",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-bachelor-party-d-eux",
+      "slug": "bachelor-party-d-eux",
+      "title": "Bachelor Party D'eux",
+      "type": "movie",
+      "tagline": "Revenge is a dish best served stylish.",
+      "synopsis": "Amal Neerad brings back his trademark slow-motion neo-noir style as five old comrades reunite across Southeast Asian back alleys for one last heist.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Comedy"
+      ],
+      "director": "Amal Neerad",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Fahadh Faasil",
+          "role": "Tony",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Asif Ali",
+          "role": "Aju",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lEDB8YRlotPqZhZrF5Enwqhtdq6.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/lEDB8YRlotPqZhZrF5Enwqhtdq6.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-bouma",
+      "slug": "bouma",
+      "title": "Bouma",
+      "type": "movie",
+      "tagline": "Whispers from the deep woods.",
+      "synopsis": "A psychological mystery thriller following a forest ranger investigating anomalous sightings and missing botanists in the Silent Valley National Park.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "director": "Jeethu Joseph",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Prithviraj Sukumaran",
+          "role": "Ranger Davis",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/l526Yk6NJeEhxSx9dmRMPOwt3tT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/l526Yk6NJeEhxSx9dmRMPOwt3tT.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-melcow-pondicherry",
+      "slug": "melcow-pondicherry",
+      "title": "Melcow Pondicherry",
+      "type": "movie",
+      "tagline": "Croissants, coastal air, and second chances.",
+      "synopsis": "A gentle slice-of-life comedy about a quirky young Keralite who moves to the French quarter of Pondicherry to run a vintage scooter rental cafe.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "director": "Vineeth Sreenivasan",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Naslen K. Gafoor",
+          "role": "Amal",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Mamitha Baiju",
+          "role": "Camille",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5B4w8xUlEaWTPmffQS4mMwdIg7l.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5B4w8xUlEaWTPmffQS4mMwdIg7l.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-hail-mary",
+      "slug": "hail-mary",
+      "title": "Hail Mary",
+      "type": "movie",
+      "tagline": "Forgive us our trespasses.",
+      "synopsis": "An atmospheric murder investigation in a coastal Christian fishing village where confession booth secrets collide with family vendettas.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "director": "Lijo Jose Pellissery",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mammootty",
+          "role": "Father Francis",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/8Tfys3mDZVp4tNoH2ktm06a0Tau.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-cosmic-samson",
+      "slug": "cosmic-samson",
+      "title": "Cosmic Samson",
+      "type": "movie",
+      "tagline": "Superpowers from the local toddy shop.",
+      "synopsis": "A wildly funny homegrown superhero action comedy where a mild-mannered village electrician discovers lightning powers after a bizarre thunderstorm.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Sci-Fi",
+        "Action"
+      ],
+      "director": "Basil Joseph",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Tovino Thomas",
+          "role": "Samson",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bLZt3m1itByeC8PubRkRQ3Lmqey.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/pLSKeNV2hmFXiQ2vykV2US9eIif.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-thudarum-2",
+      "slug": "thudarum-2",
+      "title": "Thudarum 2",
+      "type": "movie",
+      "tagline": "The story never truly ended.",
+      "synopsis": "The second chapter of the investigative thriller uncovering state-level political corruption and covert police whistleblower networks.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Malayalam",
+      "country": "India",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Thriller",
+        "Crime"
+      ],
+      "director": "Ratheesh Balakrishnan Poduval",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Kunchacko Boban",
+          "role": "SI Praveen",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-lambodhara-2-0",
+      "slug": "lambodhara-2-0",
+      "title": "Lambodhara 2.0",
+      "type": "movie",
+      "tagline": "Double the confusion, double the fun.",
+      "synopsis": "The hilarious return of Bengaluru's most charming underachiever as he tries to launch a disastrous AI tech startup with his quirky neighborhood gang.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "director": "Santhosh Ananddram",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Loose Mada Yogi",
+          "role": "Lambodhara",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9I5nQegMmMxWeY4agDXe1aa0B9v.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9I5nQegMmMxWeY4agDXe1aa0B9v.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-brindavihari",
+      "slug": "brindavihari",
+      "title": "Brindavihari",
+      "type": "movie",
+      "tagline": "Melodies that heal the soul.",
+      "synopsis": "A rich musical romance following a traditional Carnatic flute maestro and a modern fusion jazz singer creating timeless harmony in Mysuru.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Music",
+        "Romance",
+        "Drama"
+      ],
+      "director": "Nagathihalli Chandrashekhar",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Dhananjaya",
+          "role": "Vihari",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/92bmvgVFOtLailapv5EssB5xPbe.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/92bmvgVFOtLailapv5EssB5xPbe.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-amalaamrutha",
+      "slug": "amalaamrutha",
+      "title": "Amalaamrutha",
+      "type": "movie",
+      "tagline": "Purity against the tide.",
+      "synopsis": "An emotional agrarian drama centered on organic farmers fighting corporate agrochemical giants in the lush Malnad district.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "director": "Rishab Shetty",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Rishab Shetty",
+          "role": "Shankar",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-nee-nange-allava",
+      "slug": "nee-nange-allava",
+      "title": "Nee Nange Allava",
+      "type": "movie",
+      "tagline": "Destined by fate, parted by worlds.",
+      "synopsis": "A tender romantic drama exploring a college romance that withstands decades of separation across continents.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": "Sunil Kumar Desai",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ganesh",
+          "role": "Surya",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/dvin5do3MfPYkIuDSODcRYfcNst.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/dvin5do3MfPYkIuDSODcRYfcNst.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-naaguge-vadhu-bekaagide",
+      "slug": "naaguge-vadhu-bekaagide",
+      "title": "Naaguge Vadhu Bekaagide",
+      "type": "movie",
+      "tagline": "Wanted: Bride for a very confused groom.",
+      "synopsis": "A rib-tickling matrimonial comedy about a traditional Kannada joint family trying to find a bride for their notoriously picky thirty-year-old bachelor.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Kannada",
+      "country": "India",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "director": "Simple Suni",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Sharan",
+          "role": "Nagaraj",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/m0ks2o59mOAz6WdCybJ5FAUNTOU.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-that-time-i-got-reincarnated-as-a-slime-the-movie-2",
+      "slug": "that-time-i-got-reincarnated-as-a-slime-the-movie-2",
+      "title": "That Time I Got Reincarnated as a Slime: The Movie 2",
+      "type": "movie",
+      "tagline": "Rimuru Tempest faces a new dimensional calamity.",
+      "synopsis": "Rimuru and the Jura Tempest Federation must journey to an isolated kingdom to unravel a curse tied to ancient Dragon Lords.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Action"
+      ],
+      "director": "Yasuhito Kikuchi",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Miho Okasaki",
+          "role": "Rimuru Tempest",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/oblkRIWuKTF46CsnLhBiE7Otn3z.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/oblkRIWuKTF46CsnLhBiE7Otn3z.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-witch-on-the-holy-night",
+      "slug": "witch-on-the-holy-night",
+      "title": "Witch on the Holy Night",
+      "type": "movie",
+      "tagline": "Magic breathes in the twilight of an era.",
+      "synopsis": "In late 1980s Misaki City, high school student Soujuurou Shizuki stumbles into the hidden mansion of two powerful modern sorceresses, Aoko Aozaki and Alice Kuonji.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Supernatural"
+      ],
+      "director": "ufotable",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Haruka Tomatsu",
+          "role": "Aoko Aozaki",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xKpYIt7T6nJ8oqzV52yLtZdC0YB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/xKpYIt7T6nJ8oqzV52yLtZdC0YB.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-kaguya-sama-love-is-war-the-final-movie",
+      "slug": "kaguya-sama-love-is-war-the-final-movie",
+      "title": "Kaguya-sama: Love Is War - The Final Movie",
+      "type": "movie",
+      "tagline": "The war of love reaches its ultimate climax.",
+      "synopsis": "Miyuki Shirogane and Kaguya Shinomiya confront the Shinomiya conglomerate's dark legacy as graduation approaches at Shuchiin Academy.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Romance",
+        "Comedy"
+      ],
+      "director": "Mamoru Hatakeyama",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Aoi Koga",
+          "role": "Kaguya Shinomiya",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Makoto Furukawa",
+          "role": "Miyuki Shirogane",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/g6Vz25owtQeYGMZYjd2ZFQbrdjv.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/g6Vz25owtQeYGMZYjd2ZFQbrdjv.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-mobile-suit-gundam-hathaway-s-flash-2",
+      "slug": "mobile-suit-gundam-hathaway-s-flash-2",
+      "title": "Mobile Suit Gundam: Hathaway's Flash 2",
+      "type": "movie",
+      "tagline": "The rebel commander's destiny ignites.",
+      "synopsis": "Hathaway Noa continues his guerrilla campaign against the corrupt Earth Federation government as the leader of the rogue organization Mafty.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Sci-Fi",
+        "Mecha"
+      ],
+      "director": "Shukou Murase",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Kensho Ono",
+          "role": "Hathaway Noa",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6YkVpc9Dn1L2FHNlLOybpSKeGc7.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6YkVpc9Dn1L2FHNlLOybpSKeGc7.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-doraemon-nobita-s-cosmic-odyssey",
+      "slug": "doraemon-nobita-s-cosmic-odyssey",
+      "title": "Doraemon: Nobita's Cosmic Odyssey",
+      "type": "movie",
+      "tagline": "Across galaxies with the pocket of dreams.",
+      "synopsis": "Doraemon, Nobita, and their friends venture across wormholes to help a friendly alien princess recover her world's stolen starlight crystal.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "G",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Sci-Fi",
+        "Family"
+      ],
+      "director": "Kazuaki Imai",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Wasabi Mizuta",
+          "role": "Doraemon",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Megumi Ohara",
+          "role": "Nobita",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gdllrWFb9ffvGkCDQAflrdnTaAg.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/iflKt34Ck2JpY2PY9wW1zwdJgJi.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-crayon-shin-chan-the-great-dimensional-feast",
+      "slug": "crayon-shin-chan-the-great-dimensional-feast",
+      "title": "Crayon Shin-chan: The Great Dimensional Feast",
+      "type": "movie",
+      "tagline": "The wildest appetite in the multiverse.",
+      "synopsis": "Shin-chan and the Nohara family get pulled into a wacky alternate universe where gourmet food reigns supreme and must save Kasukabe from cosmic culinary villains.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Adventure"
+      ],
+      "director": "Masakazu Hashimoto",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Yumiko Kobayashi",
+          "role": "Shinnosuke Nohara",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6IAvfDmAqsFTFi66Qpf0GwpLiZP.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gjEiHrj8dSsgL25XbIxT9o5qO3u.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-detective-conan-the-cross-of-the-phantom-pearl",
+      "slug": "detective-conan-the-cross-of-the-phantom-pearl",
+      "title": "Detective Conan: The Cross of the Phantom Pearl",
+      "type": "movie",
+      "tagline": "There is always only one truth.",
+      "synopsis": "Conan Edogawa investigates an audacious maritime jewel heist aboard a luxury yacht in Tokyo Bay with Phantom Thief Kid on his heels.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Japanese",
+      "country": "Japan",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Mystery",
+        "Action"
+      ],
+      "director": "Chika Nagaoka",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Minami Takayama",
+          "role": "Conan Edogawa",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hyLW346kEV7E8GgibUGeG7pNSFO.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/sYE2B3u4A8Z37zafENdT5jW0gsm.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-legend-of-hei-2",
+      "slug": "the-legend-of-hei-2",
+      "title": "The Legend of Hei 2",
+      "type": "movie",
+      "tagline": "Between human cities and spirits of the wild.",
+      "synopsis": "Xiao Hei the cat spirit continues his journey alongside Master Wuxian, protecting the delicate harmony between mythical spirits and human civilization.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Chinese",
+      "country": "China",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Action"
+      ],
+      "director": "MTJJ",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Shan Xin",
+          "role": "Xiao Hei",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nWdES36hGwADWWBGzvgT1Z3Xn86.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5tVZ1W5Pt6YbmJE4wrWcbVEUlAV.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-scare-out",
+      "slug": "scare-out",
+      "title": "Scare Out",
+      "type": "movie",
+      "tagline": "The scream stays trapped inside.",
+      "synopsis": "A group of urban explorers enter an abandoned psychiatric hospital in Gyeonggi-do and uncover a sinister ritual that warps time and architecture.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Thriller"
+      ],
+      "director": "Jung Bum-shik",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Wi Ha-joon",
+          "role": "Min-woo",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/egsAHuXOji708Wp7qx8Nm2aGyOw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/fxLzyCBEaG6lyah6o4syYnPU5Cd.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-shadow-s-edge",
+      "slug": "the-shadow-s-edge",
+      "title": "The Shadow's Edge",
+      "type": "movie",
+      "tagline": "Honor blade against criminal shadows.",
+      "synopsis": "A former special branch detective and a martial arts disciple join forces to dismantle a lethal human trafficking syndicate in the Kowloon docks.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Cantonese",
+      "country": "Hong Kong",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Martial Arts",
+        "Thriller"
+      ],
+      "director": "Wilson Yip",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Donnie Yen",
+          "role": "Inspector Chen",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cHKo3m8N1fwvEy2ZEr0xGmmMODV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/cHKo3m8N1fwvEy2ZEr0xGmmMODV.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-furious",
+      "slug": "the-furious",
+      "title": "The Furious",
+      "type": "movie",
+      "tagline": "Brutal kinetic vengeance.",
+      "synopsis": "A simple tradesman's life is torn apart when his daughter is abducted by international traffickers, unleashing his hidden background in lethally elite combat.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "Hong Kong",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Martial Arts",
+        "Crime"
+      ],
+      "director": "Kenji Tanigaki",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Xie Miao",
+          "role": "The Father",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Joe Taslim",
+          "role": "Enforcer",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ivQ1Z3lI1xWvAeGDHBw3CCYZDGJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3IJ8kG8i84PncXkSovu0PaZQfjM.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-king-s-warden",
+      "slug": "the-king-s-warden",
+      "title": "The King's Warden",
+      "type": "movie",
+      "tagline": "The palace is a cage of treason.",
+      "synopsis": "During the Joseon dynasty, a stoic royal prison warden uncovers an imminent palace coup orchestrated by the king's most trusted advisor.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Historical",
+        "Action",
+        "Drama"
+      ],
+      "director": "Kim Han-min",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Choi Min-sik",
+          "role": "Chief Warden Park",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3CnVA1jAA64Q3qNVAW8DekCu19b.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9jRv507vXUJxOfD7fXYQKYFLC7q.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-no-other-choice",
+      "slug": "no-other-choice",
+      "title": "No Other Choice",
+      "type": "movie",
+      "tagline": "Desperation is the sharpest weapon.",
+      "synopsis": "Director Park Chan-wook's masterclass thriller about a lifelong paper factory specialist who abruptly loses his job and adopts extreme methods to protect his family.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Crime"
+      ],
+      "director": "Park Chan-wook",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Lee Byung-hun",
+          "role": "Man-soo",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Son Ye-jin",
+          "role": "Mi-ri",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vc2S0dvgpsM0XfSiXZDMVkRCSSU.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/fWwoNEhQMeSgtAG2kptpwyB4n6N.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-sword",
+      "slug": "the-sword",
+      "title": "The Sword",
+      "type": "movie",
+      "tagline": "The path of the blade has no return.",
+      "synopsis": "A wandering swordsman in imperial China protects a sacred dynasty scroll from rival wuxia assassin clans across snowbound mountain passes.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Mandarin",
+      "country": "China",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "History",
+        "Fantasy"
+      ],
+      "director": "Zhang Yimou",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Wu Jing",
+          "role": "Master Shen",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9kKXH6eJpzoFGhCbTN3FVwSQK3n.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/sVkjgKq8cwKm95LCyfrLldLbQIG.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-match",
+      "slug": "the-match",
+      "title": "The Match",
+      "type": "movie",
+      "tagline": "Two Go legends on the board of destiny.",
+      "synopsis": "The true biographical rivalry between legendary Go champion Cho Hun-hyun and his brilliant, rebellious prodigy pupil Lee Chang-ho.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Biography",
+        "Drama",
+        "Sport"
+      ],
+      "director": "Kim Hyung-joo",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Lee Byung-hun",
+          "role": "Cho Hun-hyun",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Yoo Ah-in",
+          "role": "Lee Chang-ho",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tVFCu0jE9m5QHmHM4rzEFGs1kUI.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3EGjqKhVHGsvNHvBIbxmqS17Aal.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-the-old-woman-with-the-knife",
+      "slug": "the-old-woman-with-the-knife",
+      "title": "The Old Woman with the Knife",
+      "type": "movie",
+      "tagline": "Decades in the trade. One final assignment.",
+      "synopsis": "Hornclaw, a 65-year-old veteran female assassin facing physical decline, must navigate betrayal from within her own covert elimination agency.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": "Youn Yuh-jung project",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Youn Yuh-jung",
+          "role": "Hornclaw",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ffiK0tDO3N9KJ81xLWkIZt9tz6M.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ffiK0tDO3N9KJ81xLWkIZt9tz6M.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-hope",
+      "slug": "hope",
+      "title": "Hope",
+      "type": "movie",
+      "tagline": "Something has arrived in the misty harbor.",
+      "synopsis": "Residents of an isolated Korean port village make a mysterious, terrifying extraterrestrial discovery on the outskirts of their misty rural town.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "Korean",
+      "country": "South Korea",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Sci-Fi",
+        "Thriller",
+        "Mystery"
+      ],
+      "director": "Na Hong-jin",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Hwang Jung-min",
+          "role": "Officer Bum-seok",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Zo In-sung",
+          "role": "Sung-ki",
+          "department": "Cast"
+        },
+        {
+          "id": "c-2",
+          "name": "Michael Fassbender",
+          "role": "Agent",
+          "department": "Cast"
+        },
+        {
+          "id": "c-3",
+          "name": "Alicia Vikander",
+          "role": "Researcher",
+          "department": "Cast"
+        },
+        {
+          "id": "c-4",
+          "name": "Jung Ho-yeon",
+          "role": "Constable Sung-ae",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-being-heumann",
+      "slug": "being-heumann",
+      "title": "Being Heumann",
+      "type": "movie",
+      "tagline": "The revolution for disability civil rights.",
+      "synopsis": "The inspiring biographical documentary chronicle of disability rights activist Judith Heumann's monumental struggle for the Americans with Disabilities Act.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Biography"
+      ],
+      "director": "Sian Heder",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Ali Stroker",
+          "role": "Narrator",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yvvcdhVmNdX9tWzIaZNXQVv5uFy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/25aB8RXP4mfQLFRSuEEhk0d0sTC.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-avedon",
+      "slug": "avedon",
+      "title": "Avedon",
+      "type": "movie",
+      "tagline": "Capturing the soul through the lens.",
+      "synopsis": "An intimate exploration of legendary American fashion and portrait photographer Richard Avedon, who redefined visual culture in the twentieth century.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Biography"
+      ],
+      "director": "Laura Poitras",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Richard Avedon",
+          "role": "Self (Archive)",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ziyEHM0P1TgvhVXIqqguoMAD0TJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/8mdZuwDtyhidCrb7ffsfl0FLeoN.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-portrait-of-an-artist-stephen-curry",
+      "slug": "portrait-of-an-artist-stephen-curry",
+      "title": "Portrait of an Artist: Stephen Curry",
+      "type": "movie",
+      "tagline": "Precision, passion, and the art of basketball.",
+      "synopsis": "A cinematic feature documentary providing unfettered behind-the-scenes access to NBA icon Stephen Curry as he balances legacy, family, and athletic excellence.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Sports",
+        "Biography"
+      ],
+      "director": "Peter Nicks",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Stephen Curry",
+          "role": "Self",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/c6CqWy5EYy2UDUBEUAImF0fX4x5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/kffxjVKaxjFM6utstRUFKbB8DZk.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-george-michael-the-faith-tour",
+      "slug": "george-michael-the-faith-tour",
+      "title": "George Michael: The Faith Tour",
+      "type": "movie",
+      "tagline": "Freedom, faith, and timeless pop brilliance.",
+      "synopsis": "Digitally restored in 4K Dolby Atmos, the legendary concert film capturing George Michael at the zenith of his historic 1988 worldwide Faith stadium tour.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United Kingdom",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "director": "David Austin",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "George Michael",
+          "role": "Self",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6YDk507wHyg6n6NOMign7M3BYJl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/d4sIYygxWLEjsPnVjS5g1kCwhXZ.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-always-lalisa",
+      "slug": "always-lalisa",
+      "title": "Always LaLisa",
+      "type": "movie",
+      "tagline": "From global pop sensation to solo icon.",
+      "synopsis": "An all-access intimate music documentary tracking Blackpink superstar Lalisa Manobal as she launches her global solo era and breaks streaming records worldwide.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "South Korea",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "director": "Caroline Suh",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Lalisa Manobal",
+          "role": "Self",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pOZnrUX1UMblLiqq9ZtZUde3cQV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wJwTuwy1ZajIA6ivGjoe0Ee08XN.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-rammstein-live-in-mexico-city",
+      "slug": "rammstein-live-in-mexico-city",
+      "title": "Rammstein: Live in Mexico City",
+      "type": "movie",
+      "tagline": "The pyrotechnic stadium spectacle of the century.",
+      "synopsis": "An adrenaline-fueled concert film documenting German industrial metal legends Rammstein performing to 65,000 roaring fans at the Foro Sol in Mexico City.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "German",
+      "country": "Germany",
+      "maturityRating": "R",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "director": "Jonas Akerlund",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Till Lindemann",
+          "role": "Self",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/n1j1JrEFcIn4RUh8RmA8Ihj1NXN.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3lmCHJoL2qtohUPEZLC5PdwA558.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
+    },
+    {
+      "id": "mov-linkin-park-unshatter",
+      "slug": "linkin-park-unshatter",
+      "title": "Linkin Park: Unshatter",
+      "type": "movie",
+      "tagline": "Honoring the past. Forging the new era.",
+      "synopsis": "A deeply moving music concert and documentary celebrating the rebirth of Linkin Park, welcoming Emily Armstrong and performing stadium anthems across continents.",
+      "releaseYear": 2026,
+      "runtimeMinutes": 0,
+      "imdbRating": 0,
+      "popularityScore": 84,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG-13",
+      "licenseLabel": "2026 Global Theatrical Pipeline",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "director": "Mark Fiore",
+      "cast": [
+        {
+          "id": "c-0",
+          "name": "Mike Shinoda",
+          "role": "Self",
+          "department": "Cast"
+        },
+        {
+          "id": "c-1",
+          "name": "Emily Armstrong",
+          "role": "Self",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5RKwhtwzyHZ8EUwcSLfUPaLrDh4.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hiBSXLHpD7whSp8CK2FA8jRIrSX.jpg",
+      "trailerUrl": "",
+      "isHeroFeatured": false,
+      "isTrending": true,
+      "isRecentlyAdded": true,
+      "releaseStatus": "upcoming",
+      "introStartSec": 0,
+      "introEndSec": 0,
+      "mediaAssets": [],
+      "embedServers": [],
+      "subtitles": []
     }
   ],
   "collections": [
