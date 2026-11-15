@@ -1440,9 +1440,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1196943"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27922706?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1196943?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1196943"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27922706"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1196943"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1196943"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-coolie",
@@ -1471,9 +1500,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1153399"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27441481?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1153399?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1153399"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27441481"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1153399"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1153399"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-court-state-vs-a-nobody",
@@ -1564,9 +1622,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1291608"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33014583?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1291608?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1291608"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33014583"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1291608"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1291608"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-dragon",
@@ -1626,9 +1713,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=627336"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt10505918?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/627336?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/627336"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt10505918"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/627336"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/627336"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-f1-the-movie",
@@ -1657,9 +1773,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=911430"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt16311594?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/911430?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/911430"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt16311594"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/911430"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/911430"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-frankenstein",
@@ -1688,9 +1833,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1062722"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt1312221?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1062722?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1062722"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt1312221"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1062722"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1062722"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-game-changer",
@@ -1719,9 +1893,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=811944"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt14209618?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/811944?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/811944"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt14209618"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/811944"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/811944"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-good-bad-ugly",
@@ -1750,9 +1953,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1259024"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27540217?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1259024?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1259024"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27540217"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1259024"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1259024"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-happy-gilmore-2",
@@ -1781,9 +2013,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1263256"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31868189?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1263256?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1263256"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31868189"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1263256"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1263256"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-housefull-5",
@@ -1843,9 +2104,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1234821"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31036941?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1234821?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1234821"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31036941"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1234821"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1234821"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-kantara-chapter-1",
@@ -1967,9 +2257,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1383072"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt34365591?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1383072?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1383072"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt34365591"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1383072"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1383072"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-mission-impossible-the-final-reckoning",
@@ -2029,9 +2348,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=980477"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt34956443?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/980477?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/980477"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt34956443"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/980477"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/980477"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-one-battle-after-another",
@@ -2060,9 +2408,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1054867"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt30144839?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1054867?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1054867"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt30144839"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1054867"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1054867"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-retro",
@@ -2091,9 +2468,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1265827"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31945132?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1265827?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1265827"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31945132"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1265827"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1265827"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-saiyaara",
@@ -2122,9 +2528,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1241634"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31115829?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1241634?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1241634"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31115829"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1241634"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1241634"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-sikandar",
@@ -2153,9 +2588,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1257960"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31712434?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1257960?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1257960"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31712434"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1257960"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1257960"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-sinners",
@@ -2184,9 +2648,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1233413"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31193180?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1233413?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1233413"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31193180"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1233413"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1233413"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-su-from-so",
@@ -2215,9 +2708,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1513656"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt37629310?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1513656?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1513656"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt37629310"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1513656"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1513656"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-superman",
@@ -2246,9 +2768,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1061474"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt5950044?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1061474?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1061474"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt5950044"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1061474"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1061474"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-they-call-him-og",
@@ -2277,9 +2828,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1080365"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt24060892?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1080365?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1080365"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt24060892"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1080365"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1080365"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-thudarum",
@@ -2308,9 +2888,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1261125"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31969600?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1261125?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1261125"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31969600"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1261125"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1261125"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-thunderbolts",
@@ -2370,9 +2979,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1398359"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt34915705?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1398359?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1398359"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt34915705"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1398359"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1398359"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-war-2",
@@ -2401,9 +3039,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1109086"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27425164?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1109086?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1109086"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27425164"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1109086"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1109086"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-weapons",
@@ -2432,9 +3099,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1078605"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26581740?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1078605?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1078605"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26581740"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1078605"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1078605"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-zootopia-2",
@@ -2463,9 +3159,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1084242"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26443597?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1084242?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1084242"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26443597"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1084242"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1084242"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-backrooms",
@@ -2494,9 +3219,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1083381"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26657236?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1083381?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1083381"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26657236"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1083381"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1083381"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-disclosure-day",
@@ -2547,9 +3301,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1275779"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt15047880?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1275779?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1275779"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt15047880"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1275779"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1275779"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-godzilla-minus-zero",
@@ -2648,9 +3431,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1327819"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26443616?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1327819?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1327819"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26443616"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1327819"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1327819"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-michael",
@@ -2708,9 +3520,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=936075"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt11378946?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/936075?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/936075"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt11378946"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/936075"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/936075"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-minions-and-monsters",
@@ -2798,9 +3639,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1108427"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27419466?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1108427?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1108427"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27419466"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1108427"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1108427"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-obsession",
@@ -2829,9 +3699,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1339713"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt37287335?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1339713?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1339713"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt37287335"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1339713"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1339713"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-pegasus-3",
@@ -2924,9 +3823,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=687163"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12042730?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/687163?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/687163"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12042730"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/687163"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/687163"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-spider-man-brand-new-day",
@@ -3056,9 +3984,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1314481"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33612209?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1314481?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1314481"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33612209"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1314481"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1314481"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-the-hunger-games-sunrise-on-the-reaping",
@@ -3146,9 +4103,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1368337"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33764258?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1368337?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1368337"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33764258"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1368337"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1368337"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-the-super-mario-galaxy-movie",
@@ -3200,9 +4186,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1226863"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt28650488?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1226863?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1226863"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt28650488"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1226863"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1226863"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-toy-story-5",
@@ -3248,9 +4263,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1084244"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt29355505?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1084244?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1084244"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt29355505"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1084244"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1084244"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-wuthering-heights",
@@ -3295,9 +4339,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1316092"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32897959?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1316092?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1316092"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32897959"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1316092"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1316092"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-agent-kim-reactivated",
@@ -3614,10 +4687,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1104844"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt28671146?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1104844?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1104844"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt28671146"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1104844"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1104844"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-boyfriend-on-demand",
@@ -3710,10 +4812,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1218925"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt30472557?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1218925?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1218925"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt30472557"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1218925"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1218925"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-crash-2",
@@ -3998,10 +5129,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1438392"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33737583?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1438392?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1438392"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33737583"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1438392"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1438392"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-fallout",
@@ -4030,10 +5190,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=795514"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt11847410?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/795514?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/795514"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt11847410"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/795514"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/795514"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-fire-force",
@@ -4094,10 +5283,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=328425"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt4178092?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/328425?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/328425"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt4178092"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/328425"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/328425"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-good-partner",
@@ -4286,10 +5504,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1451344"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt36876775?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1451344?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1451344"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt36876775"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1451344"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1451344"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-if-wishes-could-kill",
@@ -4382,10 +5629,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1338799"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt36956670?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1338799?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1338799"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt36956670"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1338799"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1338799"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-kappi-squad",
@@ -5214,10 +6490,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1455575"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt36548443?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1455575?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1455575"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt36548443"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1455575"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1455575"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-tantara",
@@ -5598,10 +6903,39 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1147546"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26229612?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1147546?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1147546"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26229612"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1147546"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1147546"
+        }
+      ],
       "subtitles": [],
       "episodes": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-ser-the-empress",
@@ -7100,9 +8434,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=282035"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt2345759?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/282035?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/282035"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt2345759"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/282035"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/282035"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-the-new-simpsons-movie",
@@ -7416,9 +8779,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=339846"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt1469304?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/339846?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/339846"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt1469304"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/339846"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/339846"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -7832,9 +9224,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1660940"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt40720168?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1660940?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1660940"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt40720168"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1660940"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1660940"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -8056,9 +9477,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1326106"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt35636950?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1326106?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1326106"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt35636950"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1326106"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1326106"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -8312,9 +9762,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=44727"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt1006926?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/44727?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/44727"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt1006926"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/44727"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/44727"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -8472,9 +9951,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1062807"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt26684398?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1062807?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1062807"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt26684398"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1062807"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1062807"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -8664,9 +10172,38 @@
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=50348"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt1189340?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/50348?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/50348"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt1189340"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/50348"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/50348"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "episodes": []
     },
     {
@@ -9093,11 +10630,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1159559"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27047903?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1159559?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1159559"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27047903"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1159559"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1159559"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9195,11 +10761,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1266127"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33978029?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1266127?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1266127"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33978029"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1266127"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1266127"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9303,11 +10898,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1228710"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt30825738?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1228710?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1228710"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt30825738"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1228710"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1228710"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9357,11 +10981,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=454639"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt0427340?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/454639?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/454639"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt0427340"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/454639"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/454639"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9452,11 +11105,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1212763"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt31170389?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1212763?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1212763"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt31170389"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1212763"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1212763"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9618,11 +11300,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1400940"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt34890576?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1400940?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1400940"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt34890576"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1400940"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1400940"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9701,11 +11412,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1101383"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27165187?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1101383?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1101383"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27165187"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1101383"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1101383"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -9838,11 +11578,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1291143"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32308418?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1291143?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1291143"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32308418"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1291143"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1291143"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -10599,11 +12368,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1306368"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32642706?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1306368?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1306368"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32642706"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1306368"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1306368"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -10707,11 +12505,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1213898"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt30387012?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1213898?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1213898"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt30387012"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1213898"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1213898"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -11119,11 +12946,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1709391"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt39390582?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1709391?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1709391"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt39390582"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1709391"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1709391"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -11604,11 +13460,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1196946"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt15464188?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1196946?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1196946"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt15464188"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1196946"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1196946"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -11997,11 +13882,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1367220"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33988385?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1367220?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1367220"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33988385"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1367220"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1367220"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -12170,11 +14084,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1389379"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt32324552?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1389379?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1389379"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt32324552"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1389379"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1389379"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -12554,11 +14497,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1508168"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt37535100?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1508168?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1508168"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt37535100"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1508168"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1508168"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -12732,11 +14704,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=687163"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12042730?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/687163?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/687163"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12042730"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/687163"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/687163"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -13370,11 +15371,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1144107"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt37284198?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1144107?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1144107"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt37284198"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1144107"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1144107"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -13502,11 +15532,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1280738"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt33311069?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1280738?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1280738"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt33311069"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1280738"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1280738"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -13592,11 +15651,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=639988"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt1527793?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/639988?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/639988"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt1527793"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/639988"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/639988"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -13682,11 +15770,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=760497"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt13498824?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/760497?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/760497"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt13498824"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/760497"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/760497"
+        }
+      ],
       "subtitles": []
     },
     {
@@ -13790,11 +15907,40 @@
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1058424"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27369017?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1058424?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1058424"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27369017"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1058424"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1058424"
+        }
+      ],
       "subtitles": []
     },
     {
