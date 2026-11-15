@@ -9513,10 +9513,10 @@
       "title": "Street Fighter",
       "type": "movie",
       "tagline": "Fight for glory. Fight for survival.",
-      "synopsis": "World-class martial artists gather from all corners of the globe to compete in M. Bison's brutal underground World Warrior tournament.",
+      "synopsis": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and confront the darkness threatening to destroy them both.",
       "releaseYear": 2026,
-      "runtimeMinutes": 0,
-      "imdbRating": 0,
+      "runtimeMinutes": 112,
+      "imdbRating": 7.1,
       "popularityScore": 84,
       "language": "English",
       "country": "United States",
@@ -9542,16 +9542,45 @@
         }
       ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/8nP4lF51Ea861YfHEEqhZBLYv3e.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3BBjkQmdGacKYZtpmK2vIfuDmON.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5H5YphHsQmkQhrw13Wv1whCZKtN.jpg",
       "trailerUrl": "",
       "isHeroFeatured": false,
       "isTrending": true,
       "isRecentlyAdded": true,
-      "releaseStatus": "upcoming",
+      "releaseStatus": "released",
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1153576"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt27419420?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/1153576?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/1153576"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt27419420"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/1153576"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/1153576"
+        }
+      ],
       "subtitles": []
     },
     {
