@@ -121,7 +121,7 @@
         {
           "id": "jailer-2-es",
           "lang": "es",
-          "label": "Español",
+          "label": "Espa\u00f1ol",
           "url": "/api/subtitles/jailer-2/es.vtt"
         }
       ]
@@ -535,7 +535,7 @@
       "cast": [
         {
           "id": "dune-c1",
-          "name": "Timothée Chalamet",
+          "name": "Timoth\u00e9e Chalamet",
           "role": "Paul Atreides",
           "department": "Cast"
         },
@@ -1319,7 +1319,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1334,7 +1334,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-chhaava",
@@ -1350,7 +1350,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1365,7 +1365,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-coolie",
@@ -1381,7 +1381,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1396,7 +1396,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-court-state-vs-a-nobody",
@@ -1412,7 +1412,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1427,7 +1427,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-demon-slayer-infinity-castle",
@@ -1443,7 +1443,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1458,7 +1458,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-dhurandhar",
@@ -1474,7 +1474,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1489,7 +1489,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-dragon",
@@ -1505,7 +1505,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1520,7 +1520,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-empuraan",
@@ -1536,7 +1536,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1551,7 +1551,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-f1-the-movie",
@@ -1567,7 +1567,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1582,7 +1582,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-frankenstein",
@@ -1598,7 +1598,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1613,7 +1613,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-game-changer",
@@ -1629,7 +1629,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1644,7 +1644,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-good-bad-ugly",
@@ -1660,7 +1660,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1675,7 +1675,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-happy-gilmore-2",
@@ -1691,7 +1691,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1706,7 +1706,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-housefull-5",
@@ -1722,7 +1722,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1737,7 +1737,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-jurassic-world-rebirth",
@@ -1753,7 +1753,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1768,7 +1768,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-kantara-chapter-1",
@@ -1784,7 +1784,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1799,7 +1799,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-lilo-and-stitch",
@@ -1815,7 +1815,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1830,7 +1830,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-lokah-chapter-1-chandra",
@@ -1846,7 +1846,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1861,7 +1861,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-mahavatar-narsimha",
@@ -1877,7 +1877,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1892,12 +1892,12 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-mission-impossible-the-final-reckoning",
       "slug": "mission-impossible-the-final-reckoning",
-      "title": "Mission: Impossible – The Final Reckoning",
+      "title": "Mission: Impossible \u2013 The Final Reckoning",
       "type": "movie",
       "tagline": "2025 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
@@ -1908,7 +1908,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1923,7 +1923,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-ne-zha-2",
@@ -1939,7 +1939,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1954,7 +1954,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-one-battle-after-another",
@@ -1970,7 +1970,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -1985,7 +1985,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-retro",
@@ -2001,7 +2001,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2016,7 +2016,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-saiyaara",
@@ -2032,7 +2032,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2047,7 +2047,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-sikandar",
@@ -2063,7 +2063,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2078,7 +2078,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-sinners",
@@ -2094,7 +2094,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2109,7 +2109,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-su-from-so",
@@ -2125,7 +2125,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2140,7 +2140,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-superman",
@@ -2156,7 +2156,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2171,7 +2171,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-they-call-him-og",
@@ -2187,7 +2187,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2202,7 +2202,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-thudarum",
@@ -2218,7 +2218,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2233,7 +2233,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-thunderbolts",
@@ -2249,7 +2249,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2264,7 +2264,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-tourist-family",
@@ -2280,7 +2280,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2295,7 +2295,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-war-2",
@@ -2311,7 +2311,7 @@
       "language": "Regional / multilingual",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2326,7 +2326,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-weapons",
@@ -2342,7 +2342,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2357,7 +2357,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-zootopia-2",
@@ -2373,7 +2373,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2388,7 +2388,7 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "releaseStatus": "released"
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-backrooms",
@@ -2404,7 +2404,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2418,7 +2418,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-disclosure-day",
@@ -2434,7 +2435,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2448,7 +2449,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-godzilla-minus-zero",
@@ -2464,7 +2466,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2478,7 +2480,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-hoppers",
@@ -2494,7 +2497,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2508,7 +2511,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-michael",
@@ -2524,7 +2528,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2538,7 +2542,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-minions-and-monsters",
@@ -2554,7 +2559,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2568,7 +2573,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-moana",
@@ -2584,7 +2590,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2598,7 +2604,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-obsession",
@@ -2614,7 +2621,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2628,7 +2635,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-pegasus-3",
@@ -2644,7 +2652,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2658,7 +2666,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-project-hail-mary",
@@ -2674,7 +2683,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2688,7 +2697,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-spider-man-brand-new-day",
@@ -2704,7 +2714,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2718,7 +2728,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-star-wars-the-mandalorian-and-grogu",
@@ -2734,7 +2745,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2748,7 +2759,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-the-devil-wears-prada-2",
@@ -2764,7 +2776,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2778,7 +2790,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-the-hunger-games-sunrise-on-the-reaping",
@@ -2794,7 +2807,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2808,7 +2821,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-the-odyssey",
@@ -2824,7 +2838,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2838,7 +2852,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-the-super-mario-galaxy-movie",
@@ -2854,7 +2869,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2868,7 +2883,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-toy-story-5",
@@ -2884,7 +2900,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2898,7 +2914,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-wuthering-heights",
@@ -2914,7 +2931,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2928,7 +2945,8 @@
       "introEndSec": 0,
       "mediaAssets": [],
       "embedServers": [],
-      "subtitles": []
+      "subtitles": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-agent-kim-reactivated",
@@ -2944,7 +2962,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2959,7 +2977,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-akka",
@@ -2975,7 +2994,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -2990,14 +3009,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-all-s-fair",
       "slug": "all-s-fair",
       "title": "All's Fair",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3006,7 +3026,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3021,14 +3041,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-asur",
       "slug": "asur",
       "title": "Asur",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3037,7 +3058,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3052,14 +3073,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-beastars",
       "slug": "beastars",
       "title": "Beastars",
       "type": "series",
-      "tagline": "Final Season · 2026 catalog entry",
+      "tagline": "Final Season \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3068,7 +3090,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3083,14 +3105,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-black-doves",
       "slug": "black-doves",
       "title": "Black Doves",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3099,7 +3122,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3114,7 +3137,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-blade-runner-2099",
@@ -3130,7 +3154,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3145,14 +3169,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-bleach-thousand-year-blood-war",
       "slug": "bleach-thousand-year-blood-war",
       "title": "Bleach: Thousand-Year Blood War",
       "type": "series",
-      "tagline": "Final Part · 2026 catalog entry",
+      "tagline": "Final Part \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3161,7 +3186,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3176,14 +3201,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-bloodhounds",
       "slug": "bloodhounds",
       "title": "Bloodhounds",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3192,7 +3218,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3207,14 +3233,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-blue-lock",
       "slug": "blue-lock",
       "title": "Blue Lock",
       "type": "series",
-      "tagline": "Season 3 (TBA) · 2026 catalog entry",
+      "tagline": "Season 3 (TBA) \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3223,7 +3250,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3238,7 +3265,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-boyfriend-on-demand",
@@ -3254,7 +3282,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3269,7 +3297,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-can-this-love-be-translated",
@@ -3285,7 +3314,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3300,14 +3329,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-chainsaw-man",
       "slug": "chainsaw-man",
       "title": "Chainsaw Man",
       "type": "series",
-      "tagline": "TV continuation TBA · 2026 catalog entry",
+      "tagline": "TV continuation TBA \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3316,7 +3346,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3331,7 +3361,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-crash-2",
@@ -3347,7 +3378,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3362,14 +3393,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-criminal-justice",
       "slug": "criminal-justice",
       "title": "Criminal Justice",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3378,7 +3410,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3393,14 +3425,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-daredevil-born-again",
       "slug": "daredevil-born-again",
       "title": "Daredevil: Born Again",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3409,7 +3442,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3424,14 +3457,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-delhi-crime",
       "slug": "delhi-crime",
       "title": "Delhi Crime",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3440,7 +3474,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3455,7 +3489,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-dhindora",
@@ -3471,7 +3506,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3486,14 +3521,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-dorohedoro",
       "slug": "dorohedoro",
       "title": "Dorohedoro",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3502,7 +3538,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3517,14 +3553,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-dr-stone",
       "slug": "dr-stone",
       "title": "Dr. Stone",
       "type": "series",
-      "tagline": "Science Future · 2026 catalog entry",
+      "tagline": "Science Future \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3533,7 +3570,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3548,14 +3585,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-dupahiya",
       "slug": "dupahiya",
       "title": "Dupahiya",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3564,7 +3602,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3579,14 +3617,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-euphoria",
       "slug": "euphoria",
       "title": "Euphoria",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3595,7 +3634,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3610,14 +3649,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-fallout",
       "slug": "fallout",
       "title": "Fallout",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3626,7 +3666,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3641,14 +3681,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-fire-force",
       "slug": "fire-force",
       "title": "Fire Force",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3657,7 +3698,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3672,7 +3713,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-gift",
@@ -3688,7 +3730,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3703,14 +3745,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-good-partner",
       "slug": "good-partner",
       "title": "Good Partner",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3719,7 +3762,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3734,14 +3777,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-gullak",
       "slug": "gullak",
       "title": "Gullak",
       "type": "series",
-      "tagline": "Season 5 · 2026 catalog entry",
+      "tagline": "Season 5 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3750,7 +3794,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3765,14 +3809,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-hell-s-paradise",
       "slug": "hell-s-paradise",
       "title": "Hell's Paradise",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3781,7 +3826,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3796,14 +3841,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-house-of-the-dragon",
       "slug": "house-of-the-dragon",
       "title": "House of the Dragon",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3812,7 +3858,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3827,7 +3873,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-how-to-ruin-diwali",
@@ -3843,7 +3890,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3858,7 +3905,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-husbands-in-action",
@@ -3874,7 +3922,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3889,7 +3937,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-if-wishes-could-kill",
@@ -3905,7 +3954,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3920,14 +3969,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-invincible",
       "slug": "invincible",
       "title": "Invincible",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3936,7 +3986,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3951,14 +4001,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-jujutsu-kaisen",
       "slug": "jujutsu-kaisen",
       "title": "Jujutsu Kaisen",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -3967,7 +4018,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -3982,7 +4033,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-kappi-squad",
@@ -3998,7 +4050,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4013,14 +4065,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-koffee-with-karan",
       "slug": "koffee-with-karan",
       "title": "Koffee with Karan",
       "type": "series",
-      "tagline": "Season 9 · 2026 catalog entry",
+      "tagline": "Season 9 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4029,7 +4082,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4044,14 +4097,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-kota-factory",
       "slug": "kota-factory",
       "title": "Kota Factory",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4060,7 +4114,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4075,14 +4129,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-lupin",
       "slug": "lupin",
       "title": "Lupin",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4091,7 +4146,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4106,14 +4161,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-maharani",
       "slug": "maharani",
       "title": "Maharani",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4122,7 +4178,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4137,7 +4193,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-mtv-roadies-rebirth",
@@ -4153,7 +4210,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4168,14 +4225,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-mushoku-tensei",
       "slug": "mushoku-tensei",
       "title": "Mushoku Tensei",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4184,7 +4242,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4199,7 +4257,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-my-royal-nemesis",
@@ -4215,7 +4274,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4230,7 +4289,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-nine-to-six",
@@ -4246,7 +4306,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4261,7 +4321,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-no-tail-to-tell",
@@ -4277,7 +4338,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4292,7 +4353,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-notes-from-the-last-row",
@@ -4308,7 +4370,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4323,14 +4385,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-oshi-no-ko",
       "slug": "oshi-no-ko",
       "title": "Oshi no Ko",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4339,7 +4402,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4354,14 +4417,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-paatal-lok",
       "slug": "paatal-lok",
       "title": "Paatal Lok",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4370,7 +4434,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4385,14 +4449,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-pati-patni-aur-panga",
       "slug": "pati-patni-aur-panga",
       "title": "Pati Patni Aur Panga",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4401,7 +4466,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4416,14 +4481,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-percy-jackson-and-the-olympians",
       "slug": "percy-jackson-and-the-olympians",
       "title": "Percy Jackson and the Olympians",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4432,7 +4498,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4447,14 +4513,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-re-zero",
       "slug": "re-zero",
       "title": "Re:Zero",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4463,7 +4530,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4478,14 +4545,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-reacher",
       "slug": "reacher",
       "title": "Reacher",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4494,7 +4562,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4509,14 +4577,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-rivals",
       "slug": "rivals",
       "title": "Rivals",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4525,7 +4594,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4540,7 +4609,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-rudravanam-ps",
@@ -4556,7 +4626,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4571,7 +4641,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-sacred-jewel",
@@ -4587,7 +4658,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4602,7 +4673,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-shining",
@@ -4618,7 +4690,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4633,7 +4705,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-sold-out-on-you",
@@ -4649,7 +4722,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4664,14 +4737,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-special-ops",
       "slug": "special-ops",
       "title": "Special Ops",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4680,7 +4754,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4695,14 +4769,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-st-denis-medical",
       "slug": "st-denis-medical",
       "title": "St. Denis Medical",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4711,7 +4786,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4726,14 +4801,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-stick",
       "slug": "stick",
       "title": "Stick",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4742,7 +4818,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4757,14 +4833,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-stranger-things",
       "slug": "stranger-things",
       "title": "Stranger Things",
       "type": "series",
-      "tagline": "Season 5 · 2026 catalog entry",
+      "tagline": "Season 5 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4773,7 +4850,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4788,7 +4865,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-tantara",
@@ -4804,7 +4882,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4819,7 +4897,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-teach-you-a-lesson",
@@ -4835,7 +4914,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4850,14 +4929,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-that-time-i-got-reincarnated-as-a-slime",
       "slug": "that-time-i-got-reincarnated-as-a-slime",
       "title": "That Time I Got Reincarnated as a Slime",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4866,7 +4946,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4881,7 +4961,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-altruists",
@@ -4897,7 +4978,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4912,14 +4993,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-apothecary-diaries",
       "slug": "the-apothecary-diaries",
       "title": "The Apothecary Diaries",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4928,7 +5010,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4943,7 +5025,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-art-of-sarah",
@@ -4959,7 +5042,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -4974,14 +5057,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-bear",
       "slug": "the-bear",
       "title": "The Bear",
       "type": "series",
-      "tagline": "Season 5 · 2026 catalog entry",
+      "tagline": "Season 5 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -4990,7 +5074,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5005,7 +5089,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-blue-road",
@@ -5021,7 +5106,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5036,7 +5121,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-body",
@@ -5052,7 +5138,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5067,14 +5153,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-boys",
       "slug": "the-boys",
       "title": "The Boys",
       "type": "series",
-      "tagline": "Season 5 · 2026 catalog entry",
+      "tagline": "Season 5 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5083,7 +5170,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5098,14 +5185,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-chosen",
       "slug": "the-chosen",
       "title": "The Chosen",
       "type": "series",
-      "tagline": "Season 6 · 2026 catalog entry",
+      "tagline": "Season 6 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5114,7 +5202,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5129,14 +5217,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-diplomat",
       "slug": "the-diplomat",
       "title": "The Diplomat",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5145,7 +5234,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5160,14 +5249,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-empress",
       "slug": "the-empress",
       "title": "The Empress",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5176,7 +5266,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5191,14 +5281,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-gilded-age",
       "slug": "the-gilded-age",
       "title": "The Gilded Age",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5207,7 +5298,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5222,7 +5313,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-good-daughter",
@@ -5238,7 +5330,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5253,7 +5345,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-great-indian-kapil-show",
@@ -5269,7 +5362,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5284,7 +5377,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-greatest",
@@ -5300,7 +5394,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5315,14 +5409,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-hunting-wives",
       "slug": "the-hunting-wives",
       "title": "The Hunting Wives",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5331,7 +5426,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5346,14 +5441,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-institute",
       "slug": "the-institute",
       "title": "The Institute",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5362,7 +5458,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5377,14 +5473,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-last-of-us",
       "slug": "the-last-of-us",
       "title": "The Last of Us",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5393,7 +5490,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5408,14 +5505,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-legend-of-hanuman",
       "slug": "the-legend-of-hanuman",
       "title": "The Legend of Hanuman",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5424,7 +5522,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5439,14 +5537,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-lord-of-the-rings-the-rings-of-power",
       "slug": "the-lord-of-the-rings-the-rings-of-power",
       "title": "The Lord of the Rings: The Rings of Power",
       "type": "series",
-      "tagline": "Season 3 · 2026 catalog entry",
+      "tagline": "Season 3 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5455,7 +5554,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5470,14 +5569,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-night-manager",
       "slug": "the-night-manager",
       "title": "The Night Manager",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5486,7 +5586,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5501,7 +5601,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-second-signal",
@@ -5517,7 +5618,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5532,14 +5633,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-terminal-list",
       "slug": "the-terminal-list",
       "title": "The Terminal List",
       "type": "series",
-      "tagline": "Season 2 · 2026 catalog entry",
+      "tagline": "Season 2 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5548,7 +5650,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5563,7 +5665,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-traitors-india",
@@ -5579,7 +5682,7 @@
       "language": "Hindi / regional",
       "country": "India",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5594,14 +5697,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-white-lotus",
       "slug": "the-white-lotus",
       "title": "The White Lotus",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5610,7 +5714,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5625,14 +5729,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-witcher",
       "slug": "the-witcher",
       "title": "The Witcher",
       "type": "series",
-      "tagline": "Season 5 · 2026 catalog entry",
+      "tagline": "Season 5 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5641,7 +5746,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5656,7 +5761,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-the-wonderfools",
@@ -5672,7 +5778,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5687,14 +5793,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-tulsa-king",
       "slug": "tulsa-king",
       "title": "Tulsa King",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5703,7 +5810,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5718,7 +5825,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-undercover-miss-hong",
@@ -5734,7 +5842,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5749,7 +5857,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-visionquest",
@@ -5765,7 +5874,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5780,7 +5889,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-we-are-all-trying-here",
@@ -5796,7 +5906,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5811,14 +5921,15 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-yellowjackets",
       "slug": "yellowjackets",
       "title": "Yellowjackets",
       "type": "series",
-      "tagline": "Season 4 · 2026 catalog entry",
+      "tagline": "Season 4 \u00b7 2026 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2026,
       "runtimeMinutes": 0,
@@ -5827,7 +5938,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5842,7 +5953,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-ser-your-ground",
@@ -5858,7 +5970,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5873,7 +5985,8 @@
       "mediaAssets": [],
       "embedServers": [],
       "subtitles": [],
-      "episodes": []
+      "episodes": [],
+      "releaseStatus": "upcoming"
     },
     {
       "id": "global-mov-a-quiet-place-part-iii",
@@ -5889,7 +6002,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5920,7 +6033,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5951,7 +6064,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -5982,7 +6095,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6013,7 +6126,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6044,7 +6157,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6075,7 +6188,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6106,7 +6219,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6137,7 +6250,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6168,7 +6281,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6199,7 +6312,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6230,7 +6343,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6261,7 +6374,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6292,7 +6405,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6323,7 +6436,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6354,7 +6467,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6385,7 +6498,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6416,7 +6529,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6447,7 +6560,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6478,7 +6591,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6509,7 +6622,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6540,7 +6653,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6571,7 +6684,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6602,7 +6715,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6633,7 +6746,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6664,7 +6777,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6695,7 +6808,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6717,7 +6830,7 @@
       "slug": "a-good-girl-s-guide-to-murder",
       "title": "A Good Girl's Guide to Murder",
       "type": "series",
-      "tagline": "Final Season · 2027 catalog entry",
+      "tagline": "Final Season \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6726,7 +6839,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6749,7 +6862,7 @@
       "slug": "a-man-on-the-inside",
       "title": "A Man on the Inside",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6758,7 +6871,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6781,7 +6894,7 @@
       "slug": "ahsoka",
       "title": "Ahsoka",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6790,7 +6903,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6813,7 +6926,7 @@
       "slug": "all-of-us-are-dead",
       "title": "All of Us Are Dead",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6822,7 +6935,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6845,7 +6958,7 @@
       "slug": "assassin-s-creed",
       "title": "Assassin's Creed",
       "type": "series",
-      "tagline": "Season 1 · 2027 catalog entry",
+      "tagline": "Season 1 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6854,7 +6967,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6877,7 +6990,7 @@
       "slug": "avatar-the-last-airbender",
       "title": "Avatar: The Last Airbender",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6886,7 +6999,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6918,7 +7031,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6941,7 +7054,7 @@
       "slug": "beauty-in-black",
       "title": "Beauty in Black",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6950,7 +7063,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -6973,7 +7086,7 @@
       "slug": "bet",
       "title": "Bet",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -6982,7 +7095,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7005,7 +7118,7 @@
       "slug": "big-mistakes",
       "title": "Big Mistakes",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7014,7 +7127,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7037,7 +7150,7 @@
       "slug": "blue-eye-samurai",
       "title": "Blue Eye Samurai",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7046,7 +7159,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7078,7 +7191,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7101,7 +7214,7 @@
       "slug": "bridgerton",
       "title": "Bridgerton",
       "type": "series",
-      "tagline": "Season 5 · 2027 catalog entry",
+      "tagline": "Season 5 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7110,7 +7223,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7133,7 +7246,7 @@
       "slug": "dandadan",
       "title": "Dandadan",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7142,7 +7255,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7165,7 +7278,7 @@
       "slug": "delicious-in-dungeon",
       "title": "Delicious in Dungeon",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7174,7 +7287,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7197,7 +7310,7 @@
       "slug": "dept-q",
       "title": "Dept. Q",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7206,7 +7319,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7238,7 +7351,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7261,7 +7374,7 @@
       "slug": "finding-her-edge",
       "title": "Finding Her Edge",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7270,7 +7383,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7302,7 +7415,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7325,7 +7438,7 @@
       "slug": "forever",
       "title": "Forever",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7334,7 +7447,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7357,7 +7470,7 @@
       "slug": "frieren-beyond-journey-s-end",
       "title": "Frieren: Beyond Journey's End",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7366,7 +7479,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7398,7 +7511,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7430,7 +7543,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7462,7 +7575,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7494,7 +7607,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7526,7 +7639,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7549,7 +7662,7 @@
       "slug": "kaiju-no-8",
       "title": "Kaiju No. 8",
       "type": "series",
-      "tagline": "Upcoming continuation · 2027 catalog entry",
+      "tagline": "Upcoming continuation \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7558,7 +7671,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7590,7 +7703,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7622,7 +7735,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7654,7 +7767,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7686,7 +7799,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7709,7 +7822,7 @@
       "slug": "mashle",
       "title": "Mashle",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7718,7 +7831,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7741,7 +7854,7 @@
       "slug": "my-life-with-the-walter-boys",
       "title": "My Life with the Walter Boys",
       "type": "series",
-      "tagline": "Season 4 · 2027 catalog entry",
+      "tagline": "Season 4 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7750,7 +7863,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7782,7 +7895,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7805,7 +7918,7 @@
       "slug": "one-piece",
       "title": "One Piece",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7814,7 +7927,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7837,7 +7950,7 @@
       "slug": "running-point",
       "title": "Running Point",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7846,7 +7959,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7878,7 +7991,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7910,7 +8023,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7933,7 +8046,7 @@
       "slug": "silo",
       "title": "Silo",
       "type": "series",
-      "tagline": "Season 4 · 2027 catalog entry",
+      "tagline": "Season 4 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7942,7 +8055,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7965,7 +8078,7 @@
       "slug": "spy-x-family",
       "title": "Spy x Family",
       "type": "series",
-      "tagline": "Season 4 · 2027 catalog entry",
+      "tagline": "Season 4 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -7974,7 +8087,7 @@
       "language": "Japanese / dubbed",
       "country": "Japan",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -7997,7 +8110,7 @@
       "slug": "supacell",
       "title": "Supacell",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8006,7 +8119,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8029,7 +8142,7 @@
       "slug": "the-four-seasons",
       "title": "The Four Seasons",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8038,7 +8151,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8061,7 +8174,7 @@
       "slug": "the-judge-from-hell",
       "title": "The Judge from Hell",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8070,7 +8183,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8102,7 +8215,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8134,7 +8247,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8157,7 +8270,7 @@
       "slug": "the-lincoln-lawyer",
       "title": "The Lincoln Lawyer",
       "type": "series",
-      "tagline": "Season 5 · 2027 catalog entry",
+      "tagline": "Season 5 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8166,7 +8279,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8198,7 +8311,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8230,7 +8343,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8253,7 +8366,7 @@
       "slug": "the-night-agent",
       "title": "The Night Agent",
       "type": "series",
-      "tagline": "Season 4 · 2027 catalog entry",
+      "tagline": "Season 4 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8262,7 +8375,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8294,7 +8407,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8326,7 +8439,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8358,7 +8471,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8381,7 +8494,7 @@
       "slug": "the-trauma-code",
       "title": "The Trauma Code",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8390,7 +8503,7 @@
       "language": "Korean",
       "country": "South Korea",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8422,7 +8535,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8445,7 +8558,7 @@
       "slug": "untamed",
       "title": "Untamed",
       "type": "series",
-      "tagline": "Season 2 · 2027 catalog entry",
+      "tagline": "Season 2 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8454,7 +8567,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8477,7 +8590,7 @@
       "slug": "virgin-river",
       "title": "Virgin River",
       "type": "series",
-      "tagline": "Season 8 · 2027 catalog entry",
+      "tagline": "Season 8 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8486,7 +8599,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8509,7 +8622,7 @@
       "slug": "waterloo-road",
       "title": "Waterloo Road",
       "type": "series",
-      "tagline": "New Season · 2027 catalog entry",
+      "tagline": "New Season \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8518,7 +8631,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8541,7 +8654,7 @@
       "slug": "wednesday",
       "title": "Wednesday",
       "type": "series",
-      "tagline": "Season 3 · 2027 catalog entry",
+      "tagline": "Season 3 \u00b7 2027 catalog entry",
       "synopsis": "Catalog listing. A verified synopsis will be added when available.",
       "releaseYear": 2027,
       "runtimeMinutes": 0,
@@ -8550,7 +8663,7 @@
       "language": "Various",
       "country": "International",
       "maturityRating": "NR",
-      "licenseLabel": "Catalog listing · playback not configured",
+      "licenseLabel": "Catalog listing \u00b7 playback not configured",
       "genres": [],
       "director": "Not listed",
       "cast": [],
@@ -8726,7 +8839,7 @@
       "targetDevices": "all",
       "cpmUsd": 22,
       "cpcUsd": 0.95,
-      "headline": "Spatial Cinema Audio — Hear Every Frame",
+      "headline": "Spatial Cinema Audio \u2014 Hear Every Frame",
       "body": "This free stream is brought to you by Aether Audio Labs. Skip available in 5 seconds.",
       "ctaLabel": "View Featured Sound Showcase",
       "ctaMovieSlug": "agent-327-barbershop",
@@ -8758,7 +8871,7 @@
       "targetDevices": "all",
       "cpmUsd": 19.5,
       "cpcUsd": 0.82,
-      "headline": "Quick Intermission — Keeps Umbrella Movie 100% Free",
+      "headline": "Quick Intermission \u2014 Keeps Umbrella Movie 100% Free",
       "body": "Thank you for watching with our sponsors. You can skip this mid-roll break in 5 seconds.",
       "ctaLabel": "Explore Spring 4K",
       "ctaMovieSlug": "spring",

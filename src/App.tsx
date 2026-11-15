@@ -7,6 +7,7 @@ import { MovieCard } from './components/MovieCard';
 import { Navbar, type NavSection } from './components/Navbar';
 import { PopcornMascot } from './components/PopcornMascot';
 import { RecentUpdatesSection } from './components/RecentUpdatesSection';
+import { ComingSoonSection } from './components/ComingSoonSection';
 import { SwimlaneRow } from './components/SwimlaneRow';
 import type { DashboardTab } from './components/UserDashboardView';
 import { AdvertisingProvider } from './context/AdvertisingContext';
@@ -18,6 +19,9 @@ import {
 import { api } from './lib/api';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
+const ComingSoonView = lazy(() =>
+  import('./components/ComingSoonView').then((module) => ({ default: module.ComingSoonView }))
+);
 const MovieDetailView = lazy(() =>
   import('./components/MovieDetailView').then((module) => ({ default: module.MovieDetailView }))
 );
@@ -83,7 +87,12 @@ function UmbrellaAppShell() {
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
-  const [activeSection, setActiveSection] = useState<NavSection>('home');
+  const [activeSection, setActiveSection] = useState<NavSection>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#coming-soon') {
+      return 'coming-soon';
+    }
+    return 'home';
+  });
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>('library');
   const [selectedSlug, setSelectedSlug] = useState<string | null>(() => {
     const hash = window.location.hash;
@@ -143,12 +152,15 @@ function UmbrellaAppShell() {
     };
   }, []);
 
-  // Sync browser hash navigation for shareable detail pages
+  // Sync browser hash navigation for shareable detail pages and coming soon section
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#movie/')) {
         setSelectedSlug(decodeURIComponent(hash.slice('#movie/'.length)));
+      } else if (hash === '#coming-soon') {
+        setSelectedSlug(null);
+        setActiveSection('coming-soon');
       } else {
         setSelectedSlug(null);
       }
@@ -166,9 +178,13 @@ function UmbrellaAppShell() {
   const closeMovieDetail = useCallback(() => {
     setSelectedSlug(null);
     if (window.location.hash.startsWith('#movie/')) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (activeSection === 'coming-soon') {
+        window.location.hash = '#coming-soon';
+      } else {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
-  }, []);
+  }, [activeSection]);
 
   const handleNavigate = useCallback(
     (section: NavSection) => {
@@ -176,6 +192,11 @@ function UmbrellaAppShell() {
       setActiveSection(section);
       if (section === 'dashboard') {
         setDashboardTab('library');
+      }
+      if (section === 'coming-soon') {
+        window.location.hash = '#coming-soon';
+      } else if (window.location.hash === '#coming-soon') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       setSelectedGenreTab('All');
       setSelectedLanguage('All');
@@ -268,6 +289,29 @@ function UmbrellaAppShell() {
     [continueWatching, openMovieDetail]
   );
 
+  const isPlayable = useCallback((movie: MovieItem) => {
+    if (movie.releaseStatus === 'upcoming') return false;
+    return (
+      movie.slug === 'jailer-2' ||
+      movie.slug === 'ramayana-rise-of-a-legend' ||
+      movie.mediaAssets.length > 0 ||
+      Boolean(movie.embedServers?.length) ||
+      Boolean(movie.episodes?.some((ep) => ep.mediaAssets.length > 0 || ep.embedServers?.length))
+    );
+  }, []);
+
+  const upcomingMovies = useMemo(() => {
+    if (!catalog) return [];
+    return catalog.allItems.filter(
+      (m) => m.releaseStatus === 'upcoming' || (!isPlayable(m) && m.releaseYear >= 2025)
+    );
+  }, [catalog, isPlayable]);
+
+  const playableMovies = useMemo(() => {
+    if (!catalog) return [];
+    return catalog.allItems.filter((m) => isPlayable(m));
+  }, [catalog, isPlayable]);
+
   const filteredMoviesSection = useMemo(() => {
     if (!catalog) return [];
     let list = catalog.allItems;
@@ -275,6 +319,8 @@ function UmbrellaAppShell() {
       list = list.filter((m) => m.type === 'movie');
     } else if (activeSection === 'series' && !facetBrowse) {
       list = list.filter((m) => m.type === 'series');
+    } else if (activeSection === 'coming-soon') {
+      list = upcomingMovies;
     } else if (activeSection === 'watchlist') {
       list = list.filter((m) => watchlistIds.includes(m.id));
     }
@@ -446,27 +492,34 @@ function UmbrellaAppShell() {
               <SwimlaneRow
                 title="Featured Titles"
                 subtitle="Stream blockbusters and high-definition releases"
-                items={catalog.allItems.map((movie) => ({ movie }))}
+                items={playableMovies.map((movie) => ({ movie }))}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+              />
+
+              {/* Dedicated Coming Soon Showcase Section on Homepage */}
+              <ComingSoonSection
+                upcomingTitles={upcomingMovies}
+                onSelectMovie={openMovieDetail}
+                onExploreAllComingSoon={() => handleNavigate('coming-soon')}
               />
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">
-                      Stream online
+                      Ready to stream now
                     </p>
                     <h2 className="mt-1 font-display text-xl font-bold text-white">
-                      All Titles
+                      Available Titles
                     </h2>
                   </div>
                   <span className="text-xs text-slate-500">
-                    {catalog.allItems.length} available
+                    {playableMovies.length} streamable titles with HD player
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
-                  {catalog.allItems.map((movie) => (
+                  {playableMovies.map((movie) => (
                     <MovieCard
                       key={movie.id}
                       movie={movie}
@@ -478,6 +531,14 @@ function UmbrellaAppShell() {
               </div>
             </div>
           </>
+        ) : activeSection === 'coming-soon' && catalog ? (
+          <Suspense fallback={<div className="min-h-[50vh] grid place-items-center text-sm text-slate-400">Loading Coming Soon Slate…</div>}>
+            <ComingSoonView
+              upcomingTitles={upcomingMovies}
+              onSelectMovie={openMovieDetail}
+              onBackHome={() => handleNavigate('home')}
+            />
+          </Suspense>
         ) : catalog ? (
           /* Filtered Catalog Views: Movies / TV Shows / Genres / Watchlist */
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-8">

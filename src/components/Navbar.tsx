@@ -17,6 +17,7 @@ export type NavSection =
   | 'home'
   | 'movies'
   | 'series'
+  | 'coming-soon'
   | 'genres'
   | 'watchlist'
   | 'dashboard';
@@ -34,10 +35,11 @@ interface NavbarProps {
   onOpenSOS: (topic: Exclude<FooterTopic, null | 'brand'>) => void;
 }
 
-const NAV_LINKS: { id: NavSection; label: string }[] = [
+const NAV_LINKS: { id: NavSection; label: string; badge?: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'movies', label: 'Movies' },
   { id: 'series', label: 'TV Shows' },
+  { id: 'coming-soon', label: 'Coming Soon', badge: '2025–27' },
   { id: 'watchlist', label: 'Watchlist' },
 ];
 
@@ -100,7 +102,14 @@ export function Navbar({
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {link.label}
+                <span className="inline-flex items-center gap-1.5">
+                  {link.label}
+                  {link.badge && (
+                    <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#FFC400]/15 text-[#FFDA63] border border-[#FFC400]/30 leading-tight">
+                      {link.badge}
+                    </span>
+                  )}
+                </span>
                 {isActive && (
                   <span className="absolute inset-x-0 -bottom-[21px] h-0.5 bg-[#FFC400]" />
                 )}
@@ -111,6 +120,7 @@ export function Navbar({
           {renderBrowseMenu('categories', 'Category', [
             { label: 'Top Rated', onSelect: () => onSelectCategory('top_rated') },
             { label: 'Recently Updated', onSelect: () => onSelectCategory('recent') },
+            { label: 'Coming Soon (2025–2027)', onSelect: () => onNavigate('coming-soon') },
             { label: 'Movies', onSelect: () => onNavigate('movies') },
             { label: 'Series', onSelect: () => onNavigate('series') },
             { label: 'My Watchlist', onSelect: () => onNavigate('watchlist') },
@@ -260,13 +270,18 @@ export function Navbar({
                 onNavigate(link.id);
                 setMobileNavOpen(false);
               }}
-              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium ${
                 activeSection === link.id
                   ? 'bg-[#111827] text-[#FFC400]'
                   : 'text-slate-300 hover:bg-[#111827]'
               }`}
             >
-              {link.label}
+              <span>{link.label}</span>
+              {link.badge && (
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#FFC400]/15 text-[#FFDA63] border border-[#FFC400]/30">
+                  {link.badge}
+                </span>
+              )}
             </button>
           ))}
           <button type="button" onClick={() => { onNavigate('genres'); setMobileNavOpen(false); }} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-[#111827]">Genres & Collections</button>
