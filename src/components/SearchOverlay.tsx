@@ -126,13 +126,13 @@ export function SearchOverlay({
                 if (e.key === 'Enter') recordSearchTerm(query);
               }}
               placeholder="Search by movie title, actor, director, genre, year, language, or country..."
-              className="w-full h-12 pl-12 pr-10 rounded-xl border border-white/15 bg-[#111827] text-white placeholder:text-slate-400 text-sm sm:text-base focus:outline-none focus:border-[#FFC400]"
+              className="w-full h-12 pl-12 pr-10 rounded-2xl glass-input text-white placeholder:text-slate-400 text-sm sm:text-base focus:outline-none focus:border-[#FFC400] shadow-md"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -142,7 +142,7 @@ export function SearchOverlay({
           <button
             type="button"
             onClick={onClose}
-            className="h-12 px-4 rounded-xl border border-white/15 bg-[#111827] text-slate-200 hover:text-white text-sm font-medium cursor-pointer whitespace-nowrap"
+            className="h-12 px-5 rounded-2xl glass-btn text-slate-200 hover:text-white text-sm font-medium cursor-pointer whitespace-nowrap shadow-md"
           >
             Close
           </button>
@@ -151,7 +151,7 @@ export function SearchOverlay({
         {/* Live Suggestions / Trending / Recent Searches */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {recentSearches.length > 0 && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#111827]/70 p-4 space-y-2.5">
+            <div className="rounded-2xl glass-server-box p-4 space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
                 <Clock className="w-3.5 h-3.5 text-[#FFC400]" />
                 <span>Recently Searched</span>
@@ -162,7 +162,7 @@ export function SearchOverlay({
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3 py-1.5 rounded-lg bg-[#080B18] border border-white/10 hover:border-[#FFC400]/60 text-xs text-slate-200 cursor-pointer"
+                    className="px-3 py-1.5 rounded-full glass-btn text-xs text-slate-200 hover:text-[#FFDA63] hover:border-[#FFC400]/40 cursor-pointer"
                   >
                     {term}
                   </button>
@@ -171,7 +171,7 @@ export function SearchOverlay({
             </div>
           )}
 
-          <div className="rounded-xl border border-white/[0.08] bg-[#111827]/70 p-4 space-y-2.5">
+          <div className="rounded-2xl glass-server-box p-4 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
               <Flame className="w-3.5 h-3.5 text-[#E53935]" />
               <span>Trending Searches</span>
@@ -185,7 +185,7 @@ export function SearchOverlay({
                     setQuery(term);
                     recordSearchTerm(term);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#080B18] border border-white/10 hover:border-[#FFC400]/60 text-xs text-slate-200 cursor-pointer"
+                  className="px-3 py-1.5 rounded-full glass-btn text-xs text-slate-200 hover:text-[#FFDA63] hover:border-[#FFC400]/40 cursor-pointer"
                 >
                   {term}
                 </button>
@@ -207,7 +207,7 @@ export function SearchOverlay({
                   onSelectMovie(m);
                   onClose();
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#111827] border border-white/10 hover:border-[#FFC400] text-slate-200 cursor-pointer"
+                className="px-3 py-1.5 rounded-full glass-btn text-slate-200 hover:text-[#FFDA63] hover:border-[#FFC400] cursor-pointer"
               >
                 {m.title} · {m.releaseYear}
               </button>
@@ -216,7 +216,7 @@ export function SearchOverlay({
         )}
 
         {/* Filter Controls */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#111827] p-4 flex flex-wrap items-center gap-3">
+        <div className="rounded-2xl glass-server-box p-4 flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 mr-1">
             <SlidersHorizontal className="w-4 h-4 text-[#FFC400]" />
             <span>Filters</span>

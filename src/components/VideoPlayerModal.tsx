@@ -425,7 +425,7 @@ export function VideoPlayerModal({
           <button
             type="button"
             onClick={handleClose}
-            className="h-10 px-3.5 rounded-xl border border-white/15 bg-black/60 hover:bg-black/85 text-white inline-flex items-center gap-2 text-sm font-medium cursor-pointer"
+            className="h-10 px-4 rounded-xl glass-btn text-white inline-flex items-center gap-2 text-sm font-medium cursor-pointer shadow-md"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Exit Player</span>
@@ -449,9 +449,9 @@ export function VideoPlayerModal({
                 <button
                   type="button"
                   onClick={() => setActiveServerIndex(-1)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === -1
-                      ? 'bg-[#FFC400] text-[#080B18]'
-                      : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${activeServerIndex === -1
+                      ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)]'
+                      : 'glass-btn text-slate-300 hover:text-white'
                     }`}
                 >
                   Direct Stream
@@ -465,9 +465,9 @@ export function VideoPlayerModal({
                     setActiveServerIndex(idx);
                     setIsPlaying(false);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === idx
-                      ? 'bg-[#FFC400] text-[#080B18]'
-                      : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${activeServerIndex === idx
+                      ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)]'
+                      : 'glass-btn text-slate-300 hover:text-white'
                     }`}
                 >
                   {server.name}
@@ -476,7 +476,7 @@ export function VideoPlayerModal({
             </div>
 
             {activeServerIndex >= 0 && embedServers[activeServerIndex] && (
-              <div className="flex items-center gap-1 shrink-0 pl-1 border-l border-white/10">
+              <div className="flex items-center gap-1.5 shrink-0 pl-1.5 border-l border-white/15">
                 <button
                   type="button"
                   onClick={() => {
@@ -484,7 +484,7 @@ export function VideoPlayerModal({
                     setCopiedServerUrl(true);
                     setTimeout(() => setCopiedServerUrl(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-[#FFC400]/20 text-slate-200 hover:text-[#FFDA63] transition-colors border border-white/10 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium glass-btn text-slate-200 hover:text-[#FFDA63] hover:border-[#FFC400]/40 transition-all cursor-pointer shadow-sm"
                   title="Copy direct server streaming link to clipboard"
                 >
                   {copiedServerUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -494,7 +494,7 @@ export function VideoPlayerModal({
                   href={embedServers[activeServerIndex].url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center p-1 rounded-lg text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 transition-colors border border-white/10"
+                  className="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white glass-btn transition-colors"
                   title="Open active server link in new browser tab"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />

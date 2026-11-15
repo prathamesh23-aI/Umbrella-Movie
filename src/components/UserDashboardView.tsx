@@ -165,7 +165,7 @@ export function UserDashboardView({
         </div>
 
         {/* Dedicated Dashboard Tab Selector */}
-        {canManageAds && <div className="flex items-center gap-1.5 p-1 rounded-xl border border-white/10 bg-[#111827] self-start md:self-auto">
+        {canManageAds && <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-nav-pill-group self-start md:self-auto">
           <button
             type="button"
             onClick={() => setActiveTab('library')}

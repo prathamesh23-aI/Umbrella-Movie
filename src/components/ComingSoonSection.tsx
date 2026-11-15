@@ -65,7 +65,7 @@ export function ComingSoonSection({
   return (
     <section
       aria-labelledby="coming-soon-heading"
-      className="relative rounded-3xl border border-[#FFC400]/25 bg-gradient-to-b from-[#131b2e] via-[#0d1322] to-[#080B18] p-6 sm:p-8 shadow-2xl overflow-hidden"
+      className="relative rounded-3xl border border-[#FFC400]/25 glass-server-box p-6 sm:p-8 shadow-2xl overflow-hidden"
     >
       {/* Decorative ambient gold glow */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#FFC400]/10 blur-3xl" />

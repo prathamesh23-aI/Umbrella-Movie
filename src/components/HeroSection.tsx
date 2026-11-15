@@ -114,7 +114,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onSelectMovie(current)}
-              className="inline-flex items-center gap-2 h-12 px-5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 backdrop-blur-md text-white font-medium text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-12 px-5 rounded-xl glass-btn text-white font-medium text-sm sm:text-base whitespace-nowrap shrink-0 cursor-pointer shadow-md"
             >
               <Info className="w-4 h-4" />
               <span>More Details</span>
@@ -123,7 +123,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => void toggleWatchlist(current.id, current.title)}
-              className="inline-flex items-center gap-2 h-12 px-4 rounded-xl border border-white/15 bg-[#111827]/75 hover:bg-[#111827] backdrop-blur-md text-white font-medium text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-12 px-4 rounded-xl glass-btn text-white font-medium text-sm whitespace-nowrap shrink-0 cursor-pointer shadow-md"
               aria-label={inWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
             >
               {inWatchlist ? (
@@ -172,7 +172,7 @@ export function HeroSection({
                 onClick={() => setIsPaused((paused) => !paused)}
                 aria-label={isPaused ? 'Resume featured titles' : 'Pause featured titles'}
                 aria-pressed={isPaused}
-                className="w-10 h-10 rounded-full border border-white/15 bg-[#111827]/75 hover:bg-[#111827] text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
               >
                 {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
               </button>
@@ -181,7 +181,7 @@ export function HeroSection({
                 onClick={() =>
                   setActiveIndex((prev) => (prev - 1 + items.length) % items.length)
                 }
-                className="w-10 h-10 rounded-full border border-white/15 bg-[#111827]/75 hover:bg-[#111827] text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
                 aria-label="Previous featured movie"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -189,7 +189,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev + 1) % items.length)}
-                className="w-10 h-10 rounded-full border border-white/15 bg-[#111827]/75 hover:bg-[#111827] text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
                 aria-label="Next featured movie"
               >
                 <ChevronRight className="w-5 h-5" />

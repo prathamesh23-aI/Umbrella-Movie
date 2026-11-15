@@ -305,7 +305,7 @@ export function MovieDetailView({
               </div>
 
             {movie.embedServers && movie.embedServers.length > 0 && (
-              <div className="rounded-xl border border-white/[0.08] bg-[#0c1020] p-4">
+              <div className="glass-server-box p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5 mb-3">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#FFC400]">
                     Select Playback Server
@@ -314,11 +314,11 @@ export function MovieDetailView({
                     {movie.embedServers.length} servers online
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {movie.embedServers.map((server, idx) => (
                     <div
                       key={`${server.name}-${idx}`}
-                      className="inline-flex items-center rounded-xl border border-white/10 bg-[#111827] overflow-hidden hover:border-[#FFC400] transition-colors"
+                      className="inline-flex items-center rounded-xl glass-btn overflow-hidden hover:border-[#FFC400] transition-all shadow-sm"
                     >
                       <button
                         type="button"
@@ -374,7 +374,7 @@ export function MovieDetailView({
               <span>Origin: <strong className="text-slate-200 font-medium">{movie.country}</strong></span>
             </div>
           </div>
-          <aside className="flex gap-4 rounded-2xl border border-white/[0.08] bg-[#111827]/75 p-4 lg:block lg:space-y-4 lg:p-5">
+          <aside className="flex gap-4 rounded-2xl glass-server-box p-4 lg:block lg:space-y-4 lg:p-5">
             <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:w-32 lg:w-full"><div className="aspect-[3/4]"><SmartImage src={movie.posterUrl} alt={`${movie.title} poster`} fallbackTitle={movie.title} className="h-full w-full object-cover" /></div></div>
             <div className="space-y-3 py-1">
               <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Viewing details</p><p className="mt-1 text-sm font-semibold text-white">{movie.releaseYear}{movie.runtimeMinutes > 0 ? ` · ${movie.runtimeMinutes} min` : ''}</p></div>
@@ -396,7 +396,7 @@ export function MovieDetailView({
               {movie.episodes.map((ep) => (
                 <div
                   key={ep.id}
-                  className="rounded-xl border border-white/[0.08] bg-[#111827] overflow-hidden flex flex-col justify-between"
+                  className="rounded-xl glass-card-surface overflow-hidden flex flex-col justify-between"
                 >
                   <div className="relative aspect-video bg-[#080B18]">
                     <SmartImage

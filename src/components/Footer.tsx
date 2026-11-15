@@ -190,7 +190,7 @@ export function Footer({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-[#111827] p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-2xl glass-dropdown p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-display text-xl font-bold text-white">
                 {topic === 'brand'

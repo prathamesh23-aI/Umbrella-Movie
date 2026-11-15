@@ -167,7 +167,7 @@ export function ComingSoonView({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-[#111827] text-slate-300 hover:text-white hover:border-white/20 text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl glass-btn text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Home</span>
@@ -205,7 +205,7 @@ export function ComingSoonView({
       {activeSpotlight && (
         <section
           aria-label="Upcoming Marquee Premiere"
-          className="relative rounded-3xl overflow-hidden border border-[#FFC400]/30 bg-[#0e1424] shadow-2xl min-h-[420px] flex flex-col justify-end p-6 sm:p-10"
+          className="relative rounded-3xl overflow-hidden border border-[#FFC400]/30 glass-server-box shadow-2xl min-h-[420px] flex flex-col justify-end p-6 sm:p-10"
         >
           {/* Backdrop Image */}
           <div className="absolute inset-0 z-0">
@@ -343,7 +343,7 @@ export function ComingSoonView({
       {/* Main Filter & Slate Navigation Zone */}
       <div className="space-y-6">
         {/* Tier 1: Slate Years & Formats */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#111827]/80 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 glass-server-box p-4 rounded-2xl">
           {/* Release Year Slates */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">

@@ -64,7 +64,7 @@ export function SwimlaneRow({
           <button
             type="button"
             onClick={() => scrollByAmount(-1)}
-            className="hidden sm:flex w-9 h-9 rounded-lg border border-white/10 bg-[#111827] hover:border-white/25 text-slate-200 items-center justify-center transition-colors cursor-pointer"
+            className="hidden sm:flex glass-arrow-btn items-center justify-center cursor-pointer"
             aria-label={`Scroll ${title} left`}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -72,7 +72,7 @@ export function SwimlaneRow({
           <button
             type="button"
             onClick={() => scrollByAmount(1)}
-            className="hidden sm:flex w-9 h-9 rounded-lg border border-white/10 bg-[#111827] hover:border-white/25 text-slate-200 items-center justify-center transition-colors cursor-pointer"
+            className="hidden sm:flex glass-arrow-btn items-center justify-center cursor-pointer"
             aria-label={`Scroll ${title} right`}
           >
             <ChevronRight className="w-4 h-4" />
