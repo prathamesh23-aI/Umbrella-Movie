@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BellRing,
@@ -55,6 +55,28 @@ export function MovieDetailView({
   >('buffering');
   const [reportDetails, setReportDetails] = useState('');
   const [reportSubmitting, setReportSubmitting] = useState(false);
+
+  const availableSeasons = useMemo(() => {
+    if (!movie?.episodes || movie.episodes.length === 0) return [];
+    const set = new Set(movie.episodes.map((ep) => ep.seasonNumber || 1));
+    return Array.from(set).sort((a, b) => a - b);
+  }, [movie?.episodes]);
+
+  const [selectedSeason, setSelectedSeason] = useState<number>(1);
+
+  useEffect(() => {
+    if (availableSeasons.length > 0) {
+      if (!availableSeasons.includes(selectedSeason)) {
+        setSelectedSeason(availableSeasons.includes(1) ? 1 : availableSeasons[0]);
+      }
+    }
+  }, [availableSeasons, selectedSeason]);
+
+  const displayedEpisodes = useMemo(() => {
+    if (!movie?.episodes) return [];
+    if (availableSeasons.length === 0) return movie.episodes;
+    return movie.episodes.filter((ep) => (ep.seasonNumber || 1) === selectedSeason);
+  }, [movie?.episodes, selectedSeason, availableSeasons]);
 
   useEffect(() => {
     let active = true;
@@ -353,12 +375,39 @@ export function MovieDetailView({
       {/* Episodes (if series) + Cast & Credits + Similar Movies */}
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 pt-12 space-y-14">
         {movie.episodes && movie.episodes.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="font-display text-2xl font-bold text-white">
-              Episodes · Season 1
-            </h2>
+          <section className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Episodes {availableSeasons.length > 0 ? `· Season ${selectedSeason}` : ''}
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  {displayedEpisodes.length} {displayedEpisodes.length === 1 ? 'Episode' : 'Episodes'} available
+                </p>
+              </div>
+
+              {availableSeasons.length > 1 && (
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                  {availableSeasons.map((seasonNum) => (
+                    <button
+                      key={seasonNum}
+                      type="button"
+                      onClick={() => setSelectedSeason(seasonNum)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                        selectedSeason === seasonNum
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-lg shadow-[#FFC400]/20 font-bold'
+                          : 'bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      Season {seasonNum}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {movie.episodes.map((ep) => (
+              {displayedEpisodes.map((ep) => (
                 <div
                   key={ep.id}
                   className="rounded-xl glass-card-surface overflow-hidden flex flex-col justify-between"
@@ -384,7 +433,7 @@ export function MovieDetailView({
                   <div className="p-4 space-y-1.5">
                     <div className="flex items-center justify-between text-xs text-slate-400 font-mono tabular-nums">
                       <span>
-                        S{ep.seasonNumber} · E{ep.episodeNumber}
+                        S{ep.seasonNumber || selectedSeason} · E{ep.episodeNumber}
                       </span>
                       <span>{ep.runtimeMinutes}m</span>
                     </div>

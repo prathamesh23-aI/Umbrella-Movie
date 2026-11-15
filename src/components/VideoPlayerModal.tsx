@@ -81,10 +81,12 @@ export function VideoPlayerModal({
   const introStart = episode ? episode.introStartSec : movie.introStartSec;
   const introEnd = episode ? episode.introEndSec : movie.introEndSec;
 
-  const embedServers = useMemo(
-    () => (episode ? episode.embedServers : movie.embedServers) || [],
-    [episode, movie]
-  );
+  const embedServers = useMemo(() => {
+    if (episode && Array.isArray(episode.embedServers) && episode.embedServers.length > 0) {
+      return episode.embedServers;
+    }
+    return movie.embedServers || [];
+  }, [episode, movie]);
   const [activeServerIndex, setActiveServerIndex] = useState<number>(() => {
     if (
       typeof initialServerIndex === 'number' &&
