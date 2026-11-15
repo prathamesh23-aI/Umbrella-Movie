@@ -4,6 +4,9 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Captions,
+  Check,
+  Copy,
+  ExternalLink,
   FastForward,
   Maximize,
   Minimize,
@@ -29,6 +32,7 @@ interface VideoPlayerModalProps {
   movie: MovieItem;
   episode?: Episode;
   initialPositionSec?: number;
+  initialServerIndex?: number;
   onClose: () => void;
   onSelectEpisode?: (episode: Episode) => void;
 }
@@ -49,6 +53,7 @@ export function VideoPlayerModal({
   movie,
   episode,
   initialPositionSec = 0,
+  initialServerIndex,
   onClose,
   onSelectEpisode,
 }: VideoPlayerModalProps) {
@@ -82,9 +87,17 @@ export function VideoPlayerModal({
     () => (episode ? episode.embedServers : movie.embedServers) || [],
     [episode, movie]
   );
-  const [activeServerIndex, setActiveServerIndex] = useState<number>(
-    embedServers.length > 0 ? 0 : -1
-  );
+  const [activeServerIndex, setActiveServerIndex] = useState<number>(() => {
+    if (
+      typeof initialServerIndex === 'number' &&
+      initialServerIndex >= 0 &&
+      initialServerIndex < embedServers.length
+    ) {
+      return initialServerIndex;
+    }
+    return embedServers.length > 0 ? 0 : -1;
+  });
+  const [copiedServerUrl, setCopiedServerUrl] = useState(false);
 
   const [selectedAsset, setSelectedAsset] = useState<MediaAsset>(mediaAssets[0]);
   const [hlsLevels, setHlsLevels] = useState<{ index: number; label: string }[]>([]);
@@ -430,35 +443,64 @@ export function VideoPlayerModal({
         </div>
 
         {embedServers.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto max-w-sm sm:max-w-md py-1">
-            {mediaAssets.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setActiveServerIndex(-1)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === -1
-                    ? 'bg-[#FFC400] text-[#080B18]'
-                    : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
-                  }`}
-              >
-                Direct Stream
-              </button>
+          <div className="flex items-center gap-2 overflow-x-auto max-w-sm sm:max-w-xl py-1">
+            <div className="flex items-center gap-1.5">
+              {mediaAssets.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setActiveServerIndex(-1)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === -1
+                      ? 'bg-[#FFC400] text-[#080B18]'
+                      : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
+                    }`}
+                >
+                  Direct Stream
+                </button>
+              )}
+              {embedServers.map((server, idx) => (
+                <button
+                  key={`${server.name}-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    setActiveServerIndex(idx);
+                    setIsPlaying(false);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === idx
+                      ? 'bg-[#FFC400] text-[#080B18]'
+                      : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
+                    }`}
+                >
+                  {server.name}
+                </button>
+              ))}
+            </div>
+
+            {activeServerIndex >= 0 && embedServers[activeServerIndex] && (
+              <div className="flex items-center gap-1 shrink-0 pl-1 border-l border-white/10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(embedServers[activeServerIndex].url);
+                    setCopiedServerUrl(true);
+                    setTimeout(() => setCopiedServerUrl(false), 2000);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-[#FFC400]/20 text-slate-200 hover:text-[#FFDA63] transition-colors border border-white/10 cursor-pointer"
+                  title="Copy direct server streaming link to clipboard"
+                >
+                  {copiedServerUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span className="hidden sm:inline">{copiedServerUrl ? 'Copied' : 'Copy Server Link'}</span>
+                </button>
+                <a
+                  href={embedServers[activeServerIndex].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center p-1 rounded-lg text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 transition-colors border border-white/10"
+                  title="Open active server link in new browser tab"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             )}
-            {embedServers.map((server, idx) => (
-              <button
-                key={`${server.name}-${idx}`}
-                type="button"
-                onClick={() => {
-                  setActiveServerIndex(idx);
-                  setIsPlaying(false);
-                }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${activeServerIndex === idx
-                    ? 'bg-[#FFC400] text-[#080B18]'
-                    : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
-                  }`}
-              >
-                {server.name}
-              </button>
-            ))}
           </div>
         )}
 

@@ -114,6 +114,7 @@ function UmbrellaAppShell() {
     movie: MovieItem;
     episode?: Episode;
     initialPositionSec?: number;
+    initialServerIndex?: number;
   } | null>(null);
 
   const loadCatalog = useCallback(async () => {
@@ -267,7 +268,12 @@ function UmbrellaAppShell() {
   );
 
   const handlePlayMovie = useCallback(
-    (movie: MovieItem, episode?: Episode, initialPos?: number) => {
+    (
+      movie: MovieItem,
+      episode?: Episode,
+      initialPos?: number,
+      initialServerIndex?: number
+    ) => {
       if (movie.slug === 'jailer-2' || movie.slug === 'ramayana-rise-of-a-legend') {
         openMovieDetail(movie);
         return;
@@ -284,6 +290,7 @@ function UmbrellaAppShell() {
           typeof initialPos === 'number'
             ? initialPos
             : savedProgress?.progress.positionSeconds ?? 0,
+        initialServerIndex: initialServerIndex ?? 0,
       });
     },
     [continueWatching, openMovieDetail]
@@ -433,7 +440,7 @@ function UmbrellaAppShell() {
               slug={selectedSlug}
               onBack={closeMovieDetail}
               onSelectMovie={openMovieDetail}
-              onPlay={(m, ep) => handlePlayMovie(m, ep)}
+              onPlay={(m, ep, sIdx) => handlePlayMovie(m, ep, undefined, sIdx)}
               onCatalogRefresh={() => void loadCatalog()}
               onOpenAdDashboard={openAdRevenueDashboard}
             />
@@ -707,6 +714,7 @@ function UmbrellaAppShell() {
           movie={playerState.movie}
           episode={playerState.episode}
           initialPositionSec={playerState.initialPositionSec}
+          initialServerIndex={playerState.initialServerIndex}
           onClose={() => setPlayerState(null)}
           onSelectEpisode={(ep) =>
             setPlayerState((prev) =>
