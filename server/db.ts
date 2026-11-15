@@ -458,8 +458,20 @@ function createInitialDatabase(): UmbrellaDatabase {
         "mediaAssets": [],
         "embedServers": [
             {
-                "name": "Official Trailer HD",
-                "url": "https://www.youtube-nocookie.com/embed/g3JUbgFBb3g?autoplay=1&rel=0"
+                "name": "Cineverse HD",
+                "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=857598"
+            },
+            {
+                "name": "GD mirror HD",
+                "url": "https://streams.iqsmartgames.com/embed/movie/tt16539454?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+                "name": "Filmu HD",
+                "url": "https://embed.filmu.in/movie/857598"
+            },
+            {
+                "name": "Vidbolt HD",
+                "url": "https://vidbolt.xyz/movie/857598"
             }
         ],
         "subtitles": []

@@ -294,7 +294,7 @@
       "language": "Telugu",
       "country": "India",
       "maturityRating": "TV-14",
-      "licenseLabel": "Mythri Movie Makers / TMDB Stream Ready",
+      "licenseLabel": "4 Verified HD Servers Online",
       "genres": [
         "Action",
         "Crime",
@@ -351,8 +351,20 @@
       "mediaAssets": [],
       "embedServers": [
         {
-          "name": "Official Trailer HD",
-          "url": "https://www.youtube-nocookie.com/embed/g3JUbgFBb3g?autoplay=1&rel=0"
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=857598"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt16539454?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/857598"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/857598"
         }
       ],
       "subtitles": []
@@ -1310,31 +1322,96 @@
       "slug": "a-minecraft-movie",
       "title": "A Minecraft Movie",
       "type": "movie",
-      "tagline": "2025 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
+      "tagline": "Be there and be square.",
+      "synopsis": "Four misfits find themselves suddenly pulled through a mysterious portal into the Overworld: a bizarre, cubic wonderland that thrives on imagination. To get back home, they must master this world with unexpected crafter Steve.",
       "releaseYear": 2025,
       "runtimeMinutes": 0,
       "imdbRating": 0,
       "popularityScore": 70,
-      "language": "Various",
-      "country": "International",
-      "maturityRating": "NR",
-      "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "PG",
+      "licenseLabel": "7 Verified HD Servers Online",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family",
+        "Fantasy"
+      ],
+      "director": "Jared Hess",
+      "cast": [
+        {
+          "id": "mc-1",
+          "name": "Jack Black",
+          "role": "Steve",
+          "department": "Cast"
+        },
+        {
+          "id": "mc-2",
+          "name": "Jason Momoa",
+          "role": "Garrett Garrison",
+          "department": "Cast"
+        },
+        {
+          "id": "mc-3",
+          "name": "Emma Myers",
+          "role": "Natalie",
+          "department": "Cast"
+        },
+        {
+          "id": "mc-4",
+          "name": "Danielle Brooks",
+          "role": "Dawn",
+          "department": "Cast"
+        },
+        {
+          "id": "mc-5",
+          "name": "Sebastian Hansen",
+          "role": "Henry",
+          "department": "Cast"
+        }
+      ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/2Nti3gYAX513wvhp8IiLL6ZDyOm.jpg",
       "trailerUrl": "",
       "isHeroFeatured": false,
-      "isTrending": false,
+      "isTrending": true,
       "isRecentlyAdded": true,
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
-      "embedServers": [],
+      "embedServers": [
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=950387"
+        },
+        {
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt3566834?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Nexus HD",
+          "url": "https://www.moviesnexus.fun/movie/950387?sv=multi-audio"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/950387"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt3566834"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/950387"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/950387"
+        }
+      ],
       "subtitles": [],
-      "releaseStatus": "upcoming"
+      "releaseStatus": "released"
     },
     {
       "id": "global-mov-chhaava",
