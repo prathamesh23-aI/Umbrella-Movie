@@ -379,11 +379,11 @@
       "releaseYear": 2024,
       "runtimeMinutes": 181,
       "imdbRating": 7.6,
-      "popularityScore": 97,
+      "popularityScore": 98,
       "language": "Telugu",
       "country": "India",
       "maturityRating": "PG-13",
-      "licenseLabel": "Vyjayanthi Movies / TMDB Stream Ready",
+      "licenseLabel": "Vyjayanthi Movies / MultiMovies HD Stream Ready",
       "genres": [
         "Action",
         "Sci-Fi",
@@ -429,7 +429,7 @@
         }
       ],
       "posterUrl": "https://image.tmdb.org/t/p/w500/rstcAnBeCkxNQjNp3YXrF6IP1tW.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/seAIZLEq2Il2psjMUREDbSdRmbu.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wzPsJaZtMHjITNW93l6gw99T1u7.jpg",
       "trailerUrl": "https://www.youtube-nocookie.com/embed/kQDd1AhGIHk?autoplay=1&rel=0",
       "isHeroFeatured": true,
       "isTrending": true,
@@ -440,11 +440,37 @@
       "mediaAssets": [],
       "embedServers": [
         {
-          "name": "Official Trailer HD",
-          "url": "https://www.youtube-nocookie.com/embed/kQDd1AhGIHk?autoplay=1&rel=0"
+          "name": "GD mirror HD",
+          "url": "https://streams.iqsmartgames.com/embed/movie/tt12735488?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+        },
+        {
+          "name": "Vidrift HD",
+          "url": "https://embed.vidrift.net/embed/movie/801688"
+        },
+        {
+          "name": "VIDOUT HD",
+          "url": "https://vidout.pages.dev/movie/tt12735488"
+        },
+        {
+          "name": "Vidbolt HD",
+          "url": "https://vidbolt.xyz/movie/801688"
+        },
+        {
+          "name": "Nexus HD (Multi-Audio)",
+          "url": "https://www.moviesnexus.fun/movie/801688?sv=multi-audio"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/movie/801688"
+        },
+        {
+          "name": "Cineverse HD",
+          "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=801688"
         }
       ],
-      "subtitles": []
+      "subtitles": [],
+      "tmdbId": "801688",
+      "imdbId": "tt12735488"
     },
     {
       "id": "mov-deadpool-wolverine",
