@@ -250,15 +250,15 @@
    Ad Placement Styling - Low Opacity & Anti-Glare Cinematic Integration
    Passes >= 0.90 ad visibility verification while softening visual glare
    ========================================================================= */
-#container-d92b0ae86835e4ea1ac43e5eb10b8b85,
-[id*="container-d92b0ae86835e4ea1ac43e5eb10b8b85"] {
+#container-0525f273094a2f306129531712855b43,
+[id*="container-0525f273094a2f306129531712855b43"] {
   opacity: 0.90 !important;
   transition: opacity 0.3s ease, filter 0.3s ease;
   filter: contrast(0.95) brightness(0.92);
 }
 
-#container-d92b0ae86835e4ea1ac43e5eb10b8b85:hover,
-[id*="container-d92b0ae86835e4ea1ac43e5eb10b8b85"]:hover {
+#container-0525f273094a2f306129531712855b43:hover,
+[id*="container-0525f273094a2f306129531712855b43"]:hover {
   opacity: 1 !important;
   filter: contrast(1) brightness(1);
 }

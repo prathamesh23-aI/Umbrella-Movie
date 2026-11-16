@@ -1,11 +1,13 @@
 /**
  * Umbrella Movie - High Performance Ad Network & Direct Monetization Relay
- * Integration for Auctionr / NRE Systems Direct SmartLink & OnClick Popunder
+ * Integration for Asiafilm / NRE Systems Direct SmartLink & OnClick Popunder
  */
 
 import { api } from './api';
 
-export const AUCTIONR_AD_URL = 'https://auctionr.org/4/c93af23d8b3ff6427095ad73936be11d';
+export const ASIAFILM_AD_URL = 'https://asiafilm.org/4/d29e24671806e81dbec5412ce7427201';
+export const DIRECT_AD_URL = ASIAFILM_AD_URL;
+export const AUCTIONR_AD_URL = ASIAFILM_AD_URL; // legacy alias for backward compatibility
 
 const STORAGE_KEY_ENABLED = 'umbrella_direct_ad_enabled';
 const STORAGE_KEY_REDIRECT_COUNT = 'umbrella_ad_redirect_count';
@@ -129,10 +131,11 @@ export function initDirectAdListener(): () => void {
 }
 
 export const AD_NETWORK_TAGS = {
-  aaremsPopunder: 'https://aarems.org/1/4a6186d863911235fb15875b535c2b43',
-  bancadeltempoBanner: 'https://bancadeltempoidea.org/21/d92b0ae86835e4ea1ac43e5eb10b8b85',
-  bancadeltempoContainerId: 'container-d92b0ae86835e4ea1ac43e5eb10b8b85',
-  bancadeltempoSocialBar: 'https://bancadeltempoidea.org/14/c5eab7d34608e467447a6966172747b2',
+  asiafilmDirect: 'https://asiafilm.org/4/d29e24671806e81dbec5412ce7427201',
+  aaremsPopunder: 'https://aarems.org/1/e28a5d113e623b13437bdab96eb72ec8',
+  bancadeltempoBanner: 'https://bancadeltempoidea.org/21/0525f273094a2f306129531712855b43',
+  bancadeltempoContainerId: 'container-0525f273094a2f306129531712855b43',
+  bancadeltempoSocialBar: 'https://bancadeltempoidea.org/14/71a4fcab81f21cf0f95be6ce78ce8630',
 };
 
 export const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes

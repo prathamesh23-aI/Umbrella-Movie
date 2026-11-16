@@ -6,8 +6,8 @@ interface NativeAdBannerProps {
   showCardWrapper?: boolean;
 }
 
-const CONTAINER_ID = 'container-d92b0ae86835e4ea1ac43e5eb10b8b85';
-const BANNER_SCRIPT_SRC = 'https://bancadeltempoidea.org/21/d92b0ae86835e4ea1ac43e5eb10b8b85';
+const CONTAINER_ID = 'container-0525f273094a2f306129531712855b43';
+const BANNER_SCRIPT_SRC = 'https://bancadeltempoidea.org/21/0525f273094a2f306129531712855b43';
 const REFRESH_INTERVAL_SECONDS = 300; // 5 minutes
 
 export function NativeAdBanner({ className = '', showCardWrapper = true }: NativeAdBannerProps) {

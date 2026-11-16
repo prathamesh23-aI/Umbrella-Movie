@@ -397,7 +397,7 @@ export const api = {
           headline: 'Special Partner Spotlight — High-Speed Streaming & Entertainment',
           body: 'Support Umbrella Movie free streaming by exploring exclusive offers from our official global advertising partner.',
           ctaLabel: 'Visit Official Partner Offer',
-          ctaUrl: 'https://auctionr.org/4/c93af23d8b3ff6427095ad73936be11d',
+          ctaUrl: 'https://asiafilm.org/4/d29e24671806e81dbec5412ce7427201',
           mediaUrl: '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png',
           skipAfterSeconds: 5,
           startDate: '2026-01-01',
