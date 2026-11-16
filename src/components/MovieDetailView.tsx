@@ -26,7 +26,6 @@ interface MovieDetailViewProps {
   onSelectMovie: (movie: MovieItem) => void;
   onPlay: (movie: MovieItem, episode?: Episode, initialServerIndex?: number) => void;
   onCatalogRefresh?: () => void;
-  onOpenAdDashboard?: () => void;
 }
 
 export function MovieDetailView({
@@ -35,7 +34,6 @@ export function MovieDetailView({
   onSelectMovie,
   onPlay,
   onCatalogRefresh,
-  onOpenAdDashboard,
 }: MovieDetailViewProps) {
   const { watchlistIds, toggleWatchlist, notify } = useAuth();
   const {
@@ -383,7 +381,6 @@ export function MovieDetailView({
             const found = similar.find((m) => m.slug === targetSlug);
             if (found) onSelectMovie(found);
           }}
-          onOpenAdDashboard={onOpenAdDashboard}
         />
 
         {movie.episodes && movie.episodes.length > 0 && (

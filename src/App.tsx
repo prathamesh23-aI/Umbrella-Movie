@@ -235,13 +235,6 @@ function UmbrellaAppShell() {
     [closeMovieDetail]
   );
 
-  const openAdRevenueDashboard = useCallback(() => {
-    closeMovieDetail();
-    setDashboardTab('advertising');
-    setActiveSection('dashboard');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [closeMovieDetail]);
-
   const selectCatalogGenre = useCallback((genre: string) => {
     closeMovieDetail();
     setActiveSection('movies');
@@ -467,7 +460,6 @@ function UmbrellaAppShell() {
               onSelectMovie={openMovieDetail}
               onPlay={(m, ep, sIdx) => handlePlayMovie(m, ep, undefined, sIdx)}
               onCatalogRefresh={() => void loadCatalog()}
-              onOpenAdDashboard={openAdRevenueDashboard}
             />
           )}
           </Suspense>
@@ -538,7 +530,6 @@ function UmbrellaAppShell() {
                   const target = catalog.allItems.find((m) => m.slug === slug);
                   if (target) openMovieDetail(target);
                 }}
-                onOpenAdDashboard={openAdRevenueDashboard}
               />
 
               {/* Dedicated Coming Soon Showcase Section on Homepage */}
@@ -752,7 +743,6 @@ function UmbrellaAppShell() {
 
       <Footer
         onNavigateHome={() => handleNavigate('home')}
-        onOpenAdDashboard={openAdRevenueDashboard}
         requestedTopic={requestedFooterTopic}
         onTopicHandled={() => setRequestedFooterTopic(null)}
       />

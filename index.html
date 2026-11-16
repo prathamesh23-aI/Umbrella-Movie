@@ -22,6 +22,61 @@
     <link rel="dns-prefetch" href="https://aarems.org" />
     <link rel="preconnect" href="https://bancadeltempoidea.org" crossorigin />
     <link rel="dns-prefetch" href="https://bancadeltempoidea.org" />
+
+    <!-- Strict Ad Redirection Gatekeeper: Limits external ad redirects/popups to AT MOST ONE per session -->
+    <script>
+      (function() {
+        try {
+          var countKey = 'umbrella_ad_redirect_count';
+          var getCount = function() {
+            return parseInt(sessionStorage.getItem(countKey) || '0', 10);
+          };
+          var markRedirect = function() {
+            var c = getCount();
+            sessionStorage.setItem(countKey, String(c + 1));
+          };
+
+          // 1. Intercept window.open
+          var originalOpen = window.open;
+          window.open = function(url, target, features) {
+            var urlStr = url ? String(url) : '';
+            var isExternal = urlStr.indexOf('http') === 0 && urlStr.indexOf(window.location.host) === -1;
+            if (isExternal) {
+              if (getCount() >= 1) {
+                console.warn('[AdGatekeeper] Maximum 1 ad redirect reached. Blocked window.open to:', urlStr);
+                return null;
+              }
+              markRedirect();
+            }
+            return originalOpen.apply(window, arguments);
+          };
+
+          // 2. Intercept capture-phase clicks on ad containers and third-party ad links
+          window.addEventListener('click', function(e) {
+            var target = e.target;
+            var anchor = target && target.closest ? target.closest('a') : null;
+            if (anchor && anchor.href) {
+              var href = anchor.href;
+              var isExternal = href.indexOf('http') === 0 && href.indexOf(window.location.host) === -1;
+              var isAdLink = anchor.closest('#container-d92b0ae86835e4ea1ac43e5eb10b8b85') ||
+                             anchor.closest('[data-ad-container="true"]') ||
+                             href.indexOf('auctionr.org') !== -1 ||
+                             href.indexOf('aarems.org') !== -1 ||
+                             href.indexOf('bancadeltempoidea.org') !== -1;
+              if (isExternal && isAdLink) {
+                if (getCount() >= 1) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  console.warn('[AdGatekeeper] Maximum 1 ad redirect reached. Blocked link click to:', href);
+                  return false;
+                }
+                markRedirect();
+              }
+            }
+          }, true);
+        } catch(e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#080B18] text-white antialiased selection:bg-[#FFC400] selection:text-[#080B18]">
     <div id="root"></div>

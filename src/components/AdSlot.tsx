@@ -17,7 +17,6 @@ interface AdSlotProps {
   placement: AdPlacement;
   format?: AdFormat;
   onSelectMovieSlug?: (slug: string) => void;
-  onOpenAdDashboard?: () => void;
   compact?: boolean;
 }
 
@@ -25,7 +24,6 @@ export function AdSlot({
   placement,
   format,
   onSelectMovieSlug,
-  onOpenAdDashboard,
   compact = false,
 }: AdSlotProps) {
   const {
@@ -349,16 +347,6 @@ export function AdSlot({
                 <span>{campaign.ctaLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
-
-              {onOpenAdDashboard && (
-                <button
-                  type="button"
-                  onClick={onOpenAdDashboard}
-                  className="h-10 px-3.5 rounded-xl border border-white/15 bg-[#080B18] hover:border-white/30 text-xs font-medium text-slate-200 cursor-pointer whitespace-nowrap"
-                >
-                  Ad Revenue Analytics
-                </button>
-              )}
             </div>
 
             <button

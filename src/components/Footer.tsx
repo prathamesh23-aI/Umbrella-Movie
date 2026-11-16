@@ -83,12 +83,10 @@ const BRAND_SWATCHES = [
 
 export function Footer({
   onNavigateHome,
-  onOpenAdDashboard,
   requestedTopic,
   onTopicHandled,
 }: {
   onNavigateHome: () => void;
-  onOpenAdDashboard?: () => void;
   requestedTopic?: FooterTopic;
   onTopicHandled?: () => void;
 }) {
@@ -116,15 +114,6 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
-            {onOpenAdDashboard && (
-              <button
-                type="button"
-                onClick={onOpenAdDashboard}
-                className="text-[#FFC400] hover:underline transition-colors cursor-pointer font-medium"
-              >
-                Ad Revenue & Campaigns
-              </button>
-            )}
             <button
               type="button"
               onClick={() => setConsentModalOpen(true)}

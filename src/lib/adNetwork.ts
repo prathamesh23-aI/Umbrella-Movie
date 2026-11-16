@@ -7,33 +7,42 @@ import { api } from './api';
 
 export const AUCTIONR_AD_URL = 'https://auctionr.org/4/c93af23d8b3ff6427095ad73936be11d';
 
-const STORAGE_KEY_LAST_TRIGGER = 'umbrella_direct_ad_last';
 const STORAGE_KEY_ENABLED = 'umbrella_direct_ad_enabled';
-const STORAGE_KEY_INTERVAL_MIN = 'umbrella_direct_ad_interval_min';
+const STORAGE_KEY_REDIRECT_COUNT = 'umbrella_ad_redirect_count';
 
-// Default frequency cap: 1 popunder per 10 minutes to maintain premium UX
-const DEFAULT_INTERVAL_MINUTES = 10;
+export function getAdRedirectCount(): number {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const sessionVal = sessionStorage.getItem(STORAGE_KEY_REDIRECT_COUNT);
+    return sessionVal ? parseInt(sessionVal, 10) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function incrementAdRedirectCount(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const current = getAdRedirectCount();
+    sessionStorage.setItem(STORAGE_KEY_REDIRECT_COUNT, String(current + 1));
+  } catch {
+    // ignore
+  }
+}
 
 export function getDirectAdSettings() {
   try {
     const enabled = window.localStorage.getItem(STORAGE_KEY_ENABLED) !== '0';
-    const intervalRaw = window.localStorage.getItem(STORAGE_KEY_INTERVAL_MIN);
-    const intervalMinutes = intervalRaw ? Math.max(1, parseInt(intervalRaw, 10)) : DEFAULT_INTERVAL_MINUTES;
-    const lastTriggeredRaw = window.localStorage.getItem(STORAGE_KEY_LAST_TRIGGER);
-    const lastTriggered = lastTriggeredRaw ? parseInt(lastTriggeredRaw, 10) : 0;
-    return { enabled, intervalMinutes, lastTriggered };
+    return { enabled, redirectCount: getAdRedirectCount() };
   } catch {
-    return { enabled: true, intervalMinutes: DEFAULT_INTERVAL_MINUTES, lastTriggered: 0 };
+    return { enabled: true, redirectCount: 0 };
   }
 }
 
-export function setDirectAdSettings(settings: { enabled?: boolean; intervalMinutes?: number }) {
+export function setDirectAdSettings(settings: { enabled?: boolean }) {
   try {
     if (settings.enabled !== undefined) {
       window.localStorage.setItem(STORAGE_KEY_ENABLED, settings.enabled ? '1' : '0');
-    }
-    if (settings.intervalMinutes !== undefined) {
-      window.localStorage.setItem(STORAGE_KEY_INTERVAL_MIN, String(settings.intervalMinutes));
     }
   } catch {
     // ignore
@@ -42,29 +51,26 @@ export function setDirectAdSettings(settings: { enabled?: boolean; intervalMinut
 
 /**
  * Triggers the Direct Link / Popunder ad in a safe, new tab.
- * Respects frequency capping so users are not spammed.
- * Returns true if the ad was opened, false if throttled.
+ * STRICT ENFORCEMENT: Never redirects or opens more than ONE time per session!
  */
 export function triggerDirectAd(options: { force?: boolean; source?: string } = {}): boolean {
   if (typeof window === 'undefined') return false;
 
-  const { enabled, intervalMinutes, lastTriggered } = getDirectAdSettings();
-  if (!enabled && !options.force) return false;
-
-  const now = Date.now();
-  const cooldownMs = intervalMinutes * 60 * 1000;
-
-  if (!options.force && now - lastTriggered < cooldownMs) {
+  // Rule: Do not redirect more than one time to another page
+  if (!options.force && getAdRedirectCount() >= 1) {
     return false;
   }
+
+  const { enabled } = getDirectAdSettings();
+  if (!enabled && !options.force) return false;
 
   try {
     const pop = window.open(AUCTIONR_AD_URL, '_blank', 'noopener,noreferrer');
     if (pop) {
-      window.localStorage.setItem(STORAGE_KEY_LAST_TRIGGER, String(now));
+      incrementAdRedirectCount();
       // Try to track ad impression event silently
       void api.recordAdEvent({
-        requestId: `popunder-${now}`,
+        requestId: `popunder-${Date.now()}`,
         eventType: 'impression',
       }).catch(() => {});
       return true;
@@ -80,14 +86,25 @@ let listenerAttached = false;
 
 /**
  * Attaches a delegated one-time click trigger so the first natural user interaction
- * triggers the frequency-capped popunder smoothly.
+ * triggers the popunder AT MOST ONCE per session, then immediately self-destructs.
  */
 export function initDirectAdListener(): () => void {
   if (typeof window === 'undefined' || listenerAttached) {
     return () => {};
   }
 
+  // If already redirected once this session, never attach
+  if (getAdRedirectCount() >= 1) {
+    return () => {};
+  }
+
   const handleClick = (e: MouseEvent) => {
+    if (getAdRedirectCount() >= 1) {
+      window.removeEventListener('click', handleClick);
+      listenerAttached = false;
+      return;
+    }
+
     // Ignore clicks on ad controls or administrative buttons
     const target = e.target as HTMLElement | null;
     if (target && target.closest('[data-no-popunder="true"]')) {
@@ -96,7 +113,9 @@ export function initDirectAdListener(): () => void {
 
     const opened = triggerDirectAd({ source: 'user_click' });
     if (opened) {
-      // Keep listener attached so after cooldown it can trigger again seamlessly
+      // Disarm immediately! Never trigger again this session.
+      window.removeEventListener('click', handleClick);
+      listenerAttached = false;
     }
   };
 
@@ -158,4 +177,3 @@ export function start5MinuteAdRefreshLoop(): () => void {
     window.clearInterval(intervalId);
   };
 }
-

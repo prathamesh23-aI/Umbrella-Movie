@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
-  BarChart3,
   Check,
   CheckCircle2,
   KeyRound,
@@ -19,11 +18,10 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import type { MovieItem } from '../types/umbrella';
-import { AdRevenueDashboard } from './AdRevenueDashboard';
 import { MovieCard } from './MovieCard';
 import { PopcornMascot } from './PopcornMascot';
 
-export type DashboardTab = 'library' | 'advertising';
+export type DashboardTab = 'library';
 
 interface UserDashboardViewProps {
   allMovies: MovieItem[];
@@ -50,7 +48,6 @@ export function UserDashboardView({
     refreshSession,
     notify,
   } = useAuth();
-  const canManageAds = user?.role === 'super_admin' || user?.role === 'admin';
 
   const {
     consentLevel,
@@ -64,20 +61,11 @@ export function UserDashboardView({
     diagnostics,
   } = useAdvertising();
 
-  const [activeTab, setActiveTab] = useState<DashboardTab>(initialTab);
   const [newProfileName, setNewProfileName] = useState('');
   const [newProfileKids, setNewProfileKids] = useState(false);
   const [currentPassword, setCurrentPassword] = useState('');
-
-  useEffect(() => {
-    if (!canManageAds && activeTab === 'advertising') setActiveTab('library');
-  }, [canManageAds, activeTab]);
   const [newPassword, setNewPassword] = useState('');
   const [savingPw, setSavingPw] = useState(false);
-
-  useEffect(() => {
-    setActiveTab(initialTab);
-  }, [initialTab]);
 
   const watchlistMovies = allMovies.filter((m) => watchlistIds.includes(m.id));
   const personalizedAdsEnabled = consentLevel === 'personalized';
@@ -136,67 +124,30 @@ export function UserDashboardView({
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-10">
-      {/* Header & Workspace Tab Switcher */}
+      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
         <div>
           <p className="text-xs font-semibold text-[#FFC400]">
-            {activeTab === 'advertising'
-              ? 'Advertising Revenue Management'
-              : 'Viewer Dashboard'}
+            Viewer Dashboard
           </p>
           <h1 className="font-display text-3xl font-bold text-white mt-1">
-            {activeTab === 'advertising'
-              ? 'Ad Revenue & Campaigns'
-              : activeProfile
-                ? `Welcome, ${activeProfile.name}`
-                : 'Account & Platform Dashboard'}
+            {activeProfile
+              ? `Welcome, ${activeProfile.name}`
+              : 'Account & Platform Dashboard'}
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            {activeTab === 'advertising'
-              ? 'Primary Monetization Engine · Privacy-Respecting Ad Delivery · Real-Time Analytics'
-              : user && activeProfile
-                ? `${user.displayName} · ${user.email} · ${
-                    activeProfile.isKids
-                      ? 'Kids Profile (PG max)'
-                      : 'Standard Profile (All Ratings)'
-                  }`
-                : 'Manage viewer profiles, watchlists, and advertising preferences'}
+            {user && activeProfile
+              ? `${user.displayName} · ${user.email} · ${
+                  activeProfile.isKids
+                    ? 'Kids Profile (PG max)'
+                    : 'Standard Profile (All Ratings)'
+                }`
+              : 'Manage viewer profiles, watchlists, and streaming preferences'}
           </p>
         </div>
-
-        {/* Dedicated Dashboard Tab Selector */}
-        {canManageAds && <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-nav-pill-group self-start md:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('library')}
-            className={`h-9 px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'library'
-                ? 'bg-[#FFC400] text-[#080B18]'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <UserIcon className="w-3.5 h-3.5" />
-            <span>Viewer Profile & Library</span>
-          </button>
-
-          {canManageAds && <button
-            type="button"
-            onClick={() => setActiveTab('advertising')}
-            className={`h-9 px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'advertising'
-                ? 'bg-[#FFC400] text-[#080B18]'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span>Ad Revenue & Campaigns</span>
-          </button>}
-        </div>}
       </div>
 
-      {canManageAds && activeTab === 'advertising' ? (
-        <AdRevenueDashboard />
-      ) : !user || !activeProfile ? (
+      {!user || !activeProfile ? (
         <div className="max-w-xl mx-auto py-16 px-4 text-center space-y-5">
           <PopcornMascot
             size="lg"
@@ -497,15 +448,6 @@ export function UserDashboardView({
                     </strong>
                   </span>
                 </div>
-
-                {canManageAds && <button
-                  type="button"
-                  onClick={() => setActiveTab('advertising')}
-                  className="text-xs font-semibold text-[#FFC400] hover:underline inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap self-start sm:self-auto"
-                >
-                  <BarChart3 className="w-3.5 h-3.5" />
-                  <span>View Full Revenue Analytics & Campaigns</span>
-                </button>}
               </div>
             </div>
 
