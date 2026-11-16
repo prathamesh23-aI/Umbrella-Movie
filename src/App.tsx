@@ -110,12 +110,24 @@ function UmbrellaAppShell() {
   const [catalogSort, setCatalogSort] = useState<'default' | 'rating' | 'recent'>('default');
   const [requestedFooterTopic, setRequestedFooterTopic] = useState<FooterTopic>(null);
   const [facetBrowse, setFacetBrowse] = useState(false);
+  const [catalogPageSize, setCatalogPageSize] = useState(48);
   const [playerState, setPlayerState] = useState<{
     movie: MovieItem;
     episode?: Episode;
     initialPositionSec?: number;
     initialServerIndex?: number;
   } | null>(null);
+
+  useEffect(() => {
+    setCatalogPageSize(48);
+  }, [
+    activeSection,
+    selectedGenreTab,
+    selectedLanguage,
+    selectedRegion,
+    selectedCollectionId,
+    catalogSort,
+  ]);
 
   const loadCatalog = useCallback(async () => {
     setLoading(true);
@@ -673,7 +685,7 @@ function UmbrellaAppShell() {
             ) : (
               <div className="space-y-8">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
-                  {filteredMoviesSection.map((movie) => (
+                  {filteredMoviesSection.slice(0, catalogPageSize).map((movie) => (
                     <MovieCard
                       key={movie.id}
                       movie={movie}
@@ -682,6 +694,29 @@ function UmbrellaAppShell() {
                     />
                   ))}
                 </div>
+
+                {filteredMoviesSection.length > catalogPageSize && (
+                  <div className="flex flex-col items-center justify-center pt-4 pb-8 space-y-3">
+                    <p className="text-xs text-slate-400">
+                      Showing{' '}
+                      <span className="font-semibold text-white">
+                        {Math.min(catalogPageSize, filteredMoviesSection.length)}
+                      </span>{' '}
+                      of{' '}
+                      <span className="font-semibold text-white">
+                        {filteredMoviesSection.length}
+                      </span>{' '}
+                      titles
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setCatalogPageSize((prev) => prev + 48)}
+                      className="px-8 py-3 rounded-xl bg-white/10 hover:bg-[#FFC400] text-white hover:text-[#080B18] font-bold text-sm transition-all cursor-pointer border border-white/10 shadow-lg active:scale-95"
+                    >
+                      Load More Titles
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

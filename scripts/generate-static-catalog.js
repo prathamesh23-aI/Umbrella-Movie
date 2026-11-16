@@ -54,21 +54,36 @@ const genres = Array.from(genreMap.entries())
   }))
   .sort((a, b) => b.count - a.count);
 
-const heroItems = movies.filter((m) => m.isHeroFeatured);
+const toCatalogCard = (m) => {
+  if (m.episodes && m.episodes.length > 0) {
+    const copy = { ...m };
+    copy.episodeCount = copy.episodes.length;
+    delete copy.episodes;
+    return copy;
+  }
+  return m;
+};
+
+const lightMovies = movies.map(toCatalogCard);
+const heroItems = movies.filter((m) => m.isHeroFeatured).map(toCatalogCard);
 const trending = [...movies]
   .filter((m) => m.isTrending)
   .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
-  .slice(0, 30);
+  .slice(0, 30)
+  .map(toCatalogCard);
 const popular = [...movies]
   .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
-  .slice(0, 30);
+  .slice(0, 30)
+  .map(toCatalogCard);
 const recentlyAdded = [...movies]
   .filter((m) => m.isRecentlyAdded)
   .sort((a, b) => (b.releaseYear || 0) - (a.releaseYear || 0))
-  .slice(0, 30);
+  .slice(0, 30)
+  .map(toCatalogCard);
 const topRated = [...movies]
   .sort((a, b) => (b.imdbRating || 0) - (a.imdbRating || 0))
-  .slice(0, 30);
+  .slice(0, 30)
+  .map(toCatalogCard);
 
 const catalog = {
   heroItems,
@@ -77,7 +92,7 @@ const catalog = {
   recentlyAdded,
   topRated,
   recommended: topRated,
-  allItems: movies,
+  allItems: lightMovies,
   genres,
   collections: db.collections || [],
   trendingSearches: db.trendingSearches || [],

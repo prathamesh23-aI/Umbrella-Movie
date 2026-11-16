@@ -1,4 +1,5 @@
 import path from 'node:path';
+import zlib from 'node:zlib';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
@@ -65,6 +66,28 @@ async function startServer() {
   }
   const app = express();
   app.disable('x-powered-by');
+
+  // High-performance gzip network compression relay
+  app.use((req, res, next) => {
+    const acceptEncoding = (req.headers['accept-encoding'] as string) || '';
+    if (!acceptEncoding.includes('gzip')) return next();
+
+    const originalSend = res.send.bind(res);
+    res.send = function (body: any) {
+      if (typeof body === 'string' || Buffer.isBuffer(body)) {
+        const buffer = Buffer.isBuffer(body) ? body : Buffer.from(body);
+        if (buffer.length > 1024) {
+          res.setHeader('Content-Encoding', 'gzip');
+          res.setHeader('Vary', 'Accept-Encoding');
+          res.removeHeader('Content-Length');
+          const compressed = zlib.gzipSync(buffer);
+          return originalSend(compressed);
+        }
+      }
+      return originalSend(body);
+    };
+    next();
+  });
   app.use(express.json({ limit: '12mb' }));
   app.use(cookieParser());
   app.use(attachOptionalAuth);
@@ -122,16 +145,10 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     res.send(lang === 'es' ? cuesEs : cuesEn);
   });
 
+  let defaultCatalogCache: CatalogResponse | null = null;
+
   // Catalog discovery, search, and multi-facet filtering
   app.get('/api/catalog', (req: AuthenticatedRequest, res) => {
-    const db = getDb();
-    const user = req.authUserId
-      ? db.users.find((u) => u.id === req.authUserId) ?? null
-      : null;
-    const activeProfile = user
-      ? db.profiles.find((p) => p.id === user.activeProfileId) ?? null
-      : null;
-
     const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
     const type = typeof req.query.type === 'string' ? req.query.type : '';
     const genre = typeof req.query.genre === 'string' ? req.query.genre : '';
@@ -140,6 +157,23 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       typeof req.query.minRating === 'string' ? Number(req.query.minRating) : 0;
     const language = typeof req.query.language === 'string' ? req.query.language : '';
     const sort = typeof req.query.sort === 'string' ? req.query.sort : 'popular';
+
+    const isDefaultRequest =
+      !q && !type && !genre && !year && !minRating && !language && (sort === 'popular' || !sort) && !req.authUserId;
+
+    if (isDefaultRequest && defaultCatalogCache) {
+      res.setHeader('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+      res.json(defaultCatalogCache);
+      return;
+    }
+
+    const db = getDb();
+    const user = req.authUserId
+      ? db.users.find((u) => u.id === req.authUserId) ?? null
+      : null;
+    const activeProfile = user
+      ? db.profiles.find((p) => p.id === user.activeProfileId) ?? null
+      : null;
 
     const profileVisible = db.movies.filter((m) => isAllowedForProfile(m, activeProfile));
 
@@ -253,25 +287,55 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       }
     }
 
+    const toCatalogCard = (m: MovieItem): MovieItem => {
+      if (m.episodes && m.episodes.length > 0) {
+        const copy = { ...m };
+        delete copy.episodes;
+        return copy;
+      }
+      return m;
+    };
+
+    const lightFiltered = filtered.map(toCatalogCard);
+    const lightHero = profileVisible.filter((m) => m.isHeroFeatured).map(toCatalogCard);
+    const lightTrending = profileVisible
+      .filter((m) => m.isTrending)
+      .sort((a, b) => b.popularityScore - a.popularityScore)
+      .slice(0, 30)
+      .map(toCatalogCard);
+    const lightPopular = [...profileVisible]
+      .sort((a, b) => b.popularityScore - a.popularityScore)
+      .slice(0, 30)
+      .map(toCatalogCard);
+    const lightRecentlyAdded = profileVisible
+      .filter((m) => m.isRecentlyAdded)
+      .sort((a, b) => b.releaseYear - a.releaseYear)
+      .slice(0, 30)
+      .map(toCatalogCard);
+    const lightTopRated = [...profileVisible]
+      .sort((a, b) => b.imdbRating - a.imdbRating)
+      .slice(0, 30)
+      .map(toCatalogCard);
+    const lightRecommended = recommended.slice(0, 30).map(toCatalogCard);
+
     const response: CatalogResponse = {
-      heroItems: profileVisible.filter((m) => m.isHeroFeatured),
-      trending: profileVisible
-        .filter((m) => m.isTrending)
-        .sort((a, b) => b.popularityScore - a.popularityScore),
-      popular: [...profileVisible].sort(
-        (a, b) => b.popularityScore - a.popularityScore
-      ),
-      recentlyAdded: profileVisible
-        .filter((m) => m.isRecentlyAdded)
-        .sort((a, b) => b.releaseYear - a.releaseYear),
-      topRated: [...profileVisible].sort((a, b) => b.imdbRating - a.imdbRating),
-      recommended,
-      allItems: filtered,
+      heroItems: lightHero,
+      trending: lightTrending,
+      popular: lightPopular,
+      recentlyAdded: lightRecentlyAdded,
+      topRated: lightTopRated,
+      recommended: lightRecommended,
+      allItems: lightFiltered,
       genres,
       collections: db.collections,
       trendingSearches: db.trendingSearches,
     };
 
+    if (isDefaultRequest) {
+      defaultCatalogCache = response;
+    }
+
+    res.setHeader('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
     res.json(response);
   });
 

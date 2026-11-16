@@ -17,6 +17,51 @@ import type {
 } from '../types/umbrella';
 
 let cachedCatalog: CatalogResponse | null = null;
+const movieDetailCache = new Map<string, { movie: MovieItem; similar: MovieItem[] }>();
+
+async function fetchAndCacheCatalog(qs: string): Promise<CatalogResponse> {
+  // 1. Try dynamic backend endpoint if available
+  try {
+    const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
+    if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
+      cachedCatalog = data;
+      if (!qs && typeof window !== 'undefined') {
+        try {
+          sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(data));
+        } catch {
+          // quota exceeded, keep in memory
+        }
+      }
+      return data;
+    }
+  } catch {
+    // Backend not running on this domain, fall back to static catalog
+  }
+
+  // 2. Try static /api/catalog.json (for Cloudflare Pages / Workers static deployments)
+  try {
+    const staticRes = await fetch('/api/catalog.json');
+    if (staticRes.ok) {
+      const staticData = (await staticRes.json()) as CatalogResponse;
+      if (staticData && Array.isArray(staticData.allItems)) {
+        cachedCatalog = staticData;
+        if (!qs && typeof window !== 'undefined') {
+          try {
+            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(staticData));
+          } catch {
+            // quota exceeded, keep in memory
+          }
+        }
+        return staticData;
+      }
+    }
+  } catch (e) {
+    console.warn('Failed to load static catalog:', e);
+  }
+
+  if (cachedCatalog) return cachedCatalog;
+  throw new Error('Unable to load movie catalog.');
+}
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -69,41 +114,47 @@ export const api = {
     if (params.sort) search.set('sort', params.sort);
     const qs = search.toString();
 
-    // 1. Try dynamic backend endpoint if available
-    try {
-      const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
-      if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
-        cachedCatalog = data;
-        return data;
-      }
-    } catch {
-      // Backend not running on this domain, fall back to static catalog
+    // Fast memory cache hit (0ms)
+    if (!qs && cachedCatalog) {
+      setTimeout(() => {
+        void fetchAndCacheCatalog(qs);
+      }, 50);
+      return cachedCatalog;
     }
 
-    // 2. Try static /api/catalog.json (for Cloudflare Pages / Workers static deployments)
-    try {
-      const staticRes = await fetch('/api/catalog.json');
-      if (staticRes.ok) {
-        const staticData = (await staticRes.json()) as CatalogResponse;
-        if (staticData && Array.isArray(staticData.allItems)) {
-          cachedCatalog = staticData;
-          return staticData;
+    // Fast sessionStorage cache hit (0ms)
+    if (!qs && typeof window !== 'undefined') {
+      try {
+        const stored = sessionStorage.getItem('umbrella_catalog_v2');
+        if (stored) {
+          const parsed = JSON.parse(stored) as CatalogResponse;
+          if (parsed && Array.isArray(parsed.allItems) && parsed.allItems.length > 0) {
+            cachedCatalog = parsed;
+            setTimeout(() => {
+              void fetchAndCacheCatalog(qs);
+            }, 50);
+            return parsed;
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch (e) {
-      console.warn('Failed to load static catalog:', e);
     }
 
-    if (cachedCatalog) return cachedCatalog;
-    throw new Error('Unable to load movie catalog.');
+    return fetchAndCacheCatalog(qs);
   },
 
   async getMovieDetail(slug: string): Promise<{ movie: MovieItem; similar: MovieItem[] }> {
+    if (movieDetailCache.has(slug)) {
+      return movieDetailCache.get(slug)!;
+    }
+
     try {
       const res = await requestJson<{ movie: MovieItem; similar: MovieItem[] }>(
         `/api/movies/${encodeURIComponent(slug)}`
       );
       if (res && res.movie) {
+        movieDetailCache.set(slug, res);
         return res;
       }
     } catch {
@@ -128,7 +179,9 @@ export const api = {
       .slice(0, 6)
       .map((entry) => entry.candidate);
 
-    return { movie, similar };
+    const result = { movie, similar };
+    movieDetailCache.set(slug, result);
+    return result;
   },
 
   async getMe(): Promise<AuthMeResponse> {
