@@ -1,3 +1,0 @@
-# Cloudflare Pages SPA Routing rule
-# Ensures client-side routing and page reloads resolve to index.html with 200 OK
-/*    /index.html   200
