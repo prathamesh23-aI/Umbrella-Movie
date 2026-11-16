@@ -148668,45 +148668,88 @@
       "slug": "indias-got-latent",
       "title": "India's Got Latent",
       "type": "series",
-      "tagline": "Stream India's Got Latent in full HD with multi-server playback on Umbrella Movie.",
+      "tagline": "Samay Raina and guest judges hilariously critique the untapped, undeniably entertaining “latent” talents.",
       "synopsis": "Samay Raina and the guest judges hilariously critique the untapped, undeniably entertaining “latent” talents of aspiring performers, testing their self-awareness with a unique scoring system.",
       "releaseYear": 2024,
-      "runtimeMinutes": 35,
-      "imdbRating": 8.4,
-      "popularityScore": 95,
+      "runtimeMinutes": 55,
+      "imdbRating": 8.8,
+      "popularityScore": 99,
       "language": "Hindi",
       "country": "India",
       "maturityRating": "TV-MA",
-      "licenseLabel": "Premium Digital Broadcast",
+      "licenseLabel": "Samay Raina YouTube / MultiMovies HD",
       "genres": [
-        "Action",
-        "Anime",
-        "Animation",
-        "Adventure",
-        "Fantasy",
         "Comedy",
-        "Drama",
-        "Thriller",
-        "Crime"
+        "Reality-TV",
+        "Entertainment",
+        "Talk Show"
       ],
       "director": "Samay Raina",
       "cast": [
         {
-          "id": "c-0",
+          "id": "igl-c1",
           "name": "Samay Raina",
-          "role": "Self, Host, Judge",
+          "role": "Host & Head Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c2",
+          "name": "Tanmay Bhat",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c3",
+          "name": "Raftaar",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c4",
+          "name": "Raghu Ram",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c5",
+          "name": "Alia Bhatt",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c6",
+          "name": "Nawazuddin Siddiqui",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c7",
+          "name": "Ashneer Grover",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c8",
+          "name": "Bhuvan Bam",
+          "role": "Guest Judge",
+          "department": "Cast"
+        },
+        {
+          "id": "igl-c9",
+          "name": "Varun Dhawan",
+          "role": "Guest Judge",
           "department": "Cast"
         }
       ],
       "posterUrl": "https://image.tmdb.org/t/p/original/3qS74RxSO4K9TaxSSHPHc1vCGFW.jpg",
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/3qS74RxSO4K9TaxSSHPHc1vCGFW.jpg",
-      "trailerUrl": "",
+      "trailerUrl": "https://www.youtube-nocookie.com/embed/JEyNGVVCJj0?autoplay=1&rel=0",
       "isHeroFeatured": true,
       "isTrending": true,
       "isRecentlyAdded": true,
       "releaseStatus": "released",
       "introStartSec": 0,
-      "introEndSec": 15,
+      "introEndSec": 20,
       "mediaAssets": [],
       "embedServers": [
         {
@@ -148730,22 +148773,27 @@
           "url": "https://vidout.pages.dev/tv/262838/s1/e1"
         },
         {
-          "name": "Filmu HD",
-          "url": "https://embed.filmu.in/tv/262838/1/1"
-        },
-        {
           "name": "Vidbolt HD",
           "url": "https://vidbolt.xyz/tv/262838/1/1"
+        },
+        {
+          "name": "Filmu HD",
+          "url": "https://embed.filmu.in/tv/262838/1/1"
         }
       ],
+      "subtitles": [],
       "episodes": [
         {
-          "id": "ep-s1-e1",
+          "id": "ep-igl-s01e01",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 1,
-          "title": "Episode 1",
-          "synopsis": "Episode 1 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 1",
+          "synopsis": "India's Got Latent Season 1 Episode 1 - Bonus Episode 1. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 44,
+          "thumbnailUrl": "https://i.ytimg.com/vi/JEyNGVVCJj0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLDOJOGHONjRQ3GjmK56IlandiOBHw",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148769,22 +148817,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e1"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/1"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/1"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/1"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e2",
+          "id": "ep-igl-s01e02",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 2,
-          "title": "Episode 2",
-          "synopsis": "Episode 2 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 2",
+          "synopsis": "India's Got Latent Season 1 Episode 2 - Bonus Episode 2. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 66,
+          "thumbnailUrl": "https://i.ytimg.com/vi/L8eat5WVIYA/maxresdefault.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148808,22 +148861,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e2"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/2"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/2"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/2"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e3",
+          "id": "ep-igl-s01e03",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 3,
-          "title": "Episode 3",
-          "synopsis": "Episode 3 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 3",
+          "synopsis": "India's Got Latent Season 1 Episode 3 - Bonus Episode 3. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 65,
+          "thumbnailUrl": "https://i.ytimg.com/vi/pt2ZHmnDWVw/sddefault.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148847,22 +148905,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e3"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/3"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/3"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/3"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e4",
+          "id": "ep-igl-s01e04",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 4,
-          "title": "Episode 4",
-          "synopsis": "Episode 4 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 4",
+          "synopsis": "India's Got Latent Season 1 Episode 4 - Bonus Episode 4. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 65,
+          "thumbnailUrl": "https://i.ytimg.com/vi/ILu4LcipWI0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLB04t1XsrSNiKwczDvy7squJN33HA",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148886,22 +148949,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e4"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/4"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/4"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/4"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e5",
+          "id": "ep-igl-s01e05",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 5,
-          "title": "Episode 5",
-          "synopsis": "Episode 5 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Raghu Ram Deleted Scene",
+          "synopsis": "India's Got Latent Season 1 Episode 5 - Raghu Ram Deleted Scene. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 67,
+          "thumbnailUrl": "https://i.ytimg.com/vi/uFfyfMCRvws/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLANq7m6MwdwTdSviYNtFI_1AsEb1w",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148925,22 +148993,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e5"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/5"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/5"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/5"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e6",
+          "id": "ep-igl-s01e06",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 6,
-          "title": "Episode 6",
-          "synopsis": "Episode 6 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 5",
+          "synopsis": "India's Got Latent Season 1 Episode 6 - Bonus Episode 5. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 65,
+          "thumbnailUrl": "https://i.ytimg.com/vi/e-RumdWul4k/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLAz6_xjv67i7kvT8FUco2stn4PapQ",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -148964,22 +149037,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e6"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/6"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/6"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/6"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e7",
+          "id": "ep-igl-s01e07",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 7,
-          "title": "Episode 7",
-          "synopsis": "Episode 7 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Bonus Episode 6",
+          "synopsis": "India's Got Latent Season 1 Episode 7 - Bonus Episode 6. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 62,
+          "thumbnailUrl": "https://i.ytimg.com/vi/fYDbaiNcWeI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLDpaLuJjbIoq-iT4Ju_RZGtQWE17g",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -149003,22 +149081,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e7"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/7"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/7"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/7"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e8",
+          "id": "ep-igl-s01e08",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 8,
-          "title": "Episode 8",
-          "synopsis": "Episode 8 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Discarded EP 1",
+          "synopsis": "India's Got Latent Season 1 Episode 8 - Discarded EP 1. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 55,
+          "thumbnailUrl": "https://i.ytimg.com/vi/FxSN5JzytO8/maxresdefault.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -149042,22 +149125,27 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e8"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/8"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/8"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/8"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e9",
+          "id": "ep-igl-s01e09",
+          "seriesId": "upd-indias-got-latent",
           "seasonNumber": 1,
           "episodeNumber": 9,
           "title": "Episode 9",
-          "synopsis": "Episode 9 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "synopsis": "India's Got Latent Season 1 Episode 9 - Episode 9. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 64,
+          "thumbnailUrl": "https://c.ndtvimg.com/2025-02/h56e8lco_indias-got-latent_625x300_10_February_25.jpeg?im=FeatureCrop,algorithm=dnn,width=1200,height=738",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
@@ -149081,134 +149169,677 @@
               "url": "https://vidout.pages.dev/tv/262838/s1/e9"
             },
             {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/9"
-            },
-            {
               "name": "Vidbolt HD",
               "url": "https://vidbolt.xyz/tv/262838/1/9"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/1/9"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e10",
-          "seasonNumber": 1,
+          "id": "ep-igl-s02e01",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 1,
+          "title": "Episode 1 : Ft. Alia Bhatt, Sharvari Wagh & Aashish Solanki",
+          "synopsis": "India's Got Latent Season 2 Episode 1 - Episode 1 : Ft. Alia Bhatt, Sharvari Wagh & Aashish Solanki. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 61,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/ra5zQKLPrp7vrHGlC8QXQlgfbhW.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=1"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/1"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/1"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e1"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/1"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/1"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e02",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 2,
+          "title": "Episode 2 : Ft. Chandan Prabhakar, Kiku Sharda & Harssh Limbachiyaa",
+          "synopsis": "India's Got Latent Season 2 Episode 2 - Episode 2 : Ft. Chandan Prabhakar, Kiku Sharda & Harssh Limbachiyaa. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 61,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/znMKKvtBsgnUGtfsPDQ6WP99FcT.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=2"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/2?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/2"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/2"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e2"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/2"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/2"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e03",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 3,
+          "title": "Ft. Vishal Dadlani, Raghu Ram, Tanmay Bhat & Yashraj",
+          "synopsis": "India's Got Latent Season 2 Episode 3 - Ft. Vishal Dadlani, Raghu Ram, Tanmay Bhat & Yashraj. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 54,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/tvgof4GuYHTiYXx51lzgbr3cDQn.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=3"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/3?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/3"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/3"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e3"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/3"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/3"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e04",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 4,
+          "title": "Bonus Episode 1",
+          "synopsis": "India's Got Latent Season 2 Episode 4 - Bonus Episode 1. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 55,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/wC7frShPQxJoZ8QwuhpXC1kRkgg.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=4"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/4?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/4"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/4"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e4"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/4"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/4"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e05",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 5,
+          "title": "Episode 5: Ft. Orry, Archana Puran Singh, Sharon Verma & Nishant Suri",
+          "synopsis": "India's Got Latent Season 2 Episode 5 - Episode 5: Ft. Orry, Archana Puran Singh, Sharon Verma & Nishant Suri. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 54,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/kAEfpmOlTmG9JDialhvT863O3HB.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=5"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/5?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/5"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/5"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e5"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/5"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/5"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e07",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 7,
+          "title": "Episode 6: Ft. Rakhi Sawant, Ashneer Grover & Kushagra Srivastava",
+          "synopsis": "India's Got Latent Season 2 Episode 7 - Episode 6: Ft. Rakhi Sawant, Ashneer Grover & Kushagra Srivastava. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 53,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/cGW744OcSPnd2GtrYWNY8aE7MFI.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=7"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/7?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/7"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/7"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e7"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/7"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/7"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e08",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 8,
+          "title": "Episode 7 : Ft. Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal",
+          "synopsis": "India's Got Latent Season 2 Episode 8 - Episode 7 : Ft. Nawazuddin Siddiqui, Bhuvan Bam, Mukesh Chhabra, Kaustubh Agarwal. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 50,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/4ek1Ulb3OLDDSOlqqOJ1iQSecsJ.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=8"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/8?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/8"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/8"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e8"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/8"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/8"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e09",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
+          "episodeNumber": 9,
+          "title": "Episode 9 : Ft. MC Stan, Tanmay Bhat, Madhur Virli, Arpit Bala",
+          "synopsis": "India's Got Latent Season 2 Episode 9 - Episode 9 : Ft. MC Stan, Tanmay Bhat, Madhur Virli, Arpit Bala. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 50,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/rkMv0bfDXPZ8DXCxj33SxitlCuN.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=9"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/9?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/2/9"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/9"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s2/e9"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/2/9"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/9"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s02e10",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 2,
           "episodeNumber": 10,
-          "title": "Episode 10",
-          "synopsis": "Episode 10 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "title": "Ft. Raftaar, Balraj Ghai, Sail Kale",
+          "synopsis": "India's Got Latent Season 2 Episode 10 - Ft. Raftaar, Balraj Ghai, Sail Kale. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 50,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/r9mJJGHMJ2PodtnMPovhQyuxiaB.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=1&e=10"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=2&e=10"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/262838/1/10?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/2/10?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/262838/1/10"
+              "url": "https://www.moviesnexus.fun/tv/262838/2/10"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/262838/1/10"
+              "url": "https://embed.vidrift.net/embed/tv/262838/2/10"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/262838/s1/e10"
-            },
-            {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/10"
+              "url": "https://vidout.pages.dev/tv/262838/s2/e10"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/262838/1/10"
+              "url": "https://vidbolt.xyz/tv/262838/2/10"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/2/10"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e11",
-          "seasonNumber": 1,
-          "episodeNumber": 11,
-          "title": "Episode 11",
-          "synopsis": "Episode 11 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "id": "ep-igl-s00e01",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 1,
+          "title": "Bonus EP1 ft. Raghav Juyal, Munawar, Niharika NM, Rohan Joshi",
+          "synopsis": "India's Got Latent Season 0 Episode 1 - Bonus EP1 ft. Raghav Juyal, Munawar, Niharika NM, Rohan Joshi. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 39,
+          "thumbnailUrl": "https://i.ytimg.com/vi/q8amKPDt_iY/maxresdefault.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=1&e=11"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=1"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/262838/1/11?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/262838/1/11"
+              "url": "https://www.moviesnexus.fun/tv/262838/0/1"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/262838/1/11"
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/1"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/262838/s1/e11"
-            },
-            {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/11"
+              "url": "https://vidout.pages.dev/tv/262838/s0/e1"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/262838/1/11"
+              "url": "https://vidbolt.xyz/tv/262838/0/1"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/1"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "ep-s1-e12",
-          "seasonNumber": 1,
-          "episodeNumber": 12,
-          "title": "Episode 12",
-          "synopsis": "Episode 12 of India's Got Latent.",
-          "runtimeMinutes": 35,
+          "id": "ep-igl-s00e02",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 2,
+          "title": "S2 Bonus EP 02",
+          "synopsis": "India's Got Latent Season 0 Episode 2 - S2 Bonus EP 02. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 36,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/2zPgZBEPrFh4fWSghDUYzP4By7x.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=1&e=12"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=2"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/262838/1/12?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/2?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/262838/1/12"
+              "url": "https://www.moviesnexus.fun/tv/262838/0/2"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/262838/1/12"
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/2"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/262838/s1/e12"
-            },
-            {
-              "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/262838/1/12"
+              "url": "https://vidout.pages.dev/tv/262838/s0/e2"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/262838/1/12"
+              "url": "https://vidbolt.xyz/tv/262838/0/2"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/2"
             }
-          ]
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s00e03",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 3,
+          "title": "Netflix Exclusive Episode Ft.  Varun Dhawan, Medha Shankr, Nishant Tanwar & Sharon Verma",
+          "synopsis": "India's Got Latent Season 0 Episode 3 - Netflix Exclusive Episode Ft.  Varun Dhawan, Medha Shankr, Nishant Tanwar & Sharon Verma. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 52,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/61QeNm6XFGF5R68mqw17xSNtyVw.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=3"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/3?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/0/3"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/3"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s0/e3"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/0/3"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/3"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s00e04",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 4,
+          "title": "S2 Bonus EP3 ft. Deepak Kalal, Ravi Gupta and Agu Stanley",
+          "synopsis": "India's Got Latent Season 0 Episode 4 - S2 Bonus EP3 ft. Deepak Kalal, Ravi Gupta and Agu Stanley. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 54,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/dwpKziVkqzXSDBoY3MiX7IIq9u7.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=4"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/4?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/0/4"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/4"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s0/e4"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/0/4"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/4"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s00e05",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 5,
+          "title": "S2 Bonus EP 4 ft. Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood",
+          "synopsis": "India's Got Latent Season 0 Episode 5 - S2 Bonus EP 4 ft. Ayushmann Khurrana, Suhani Shah, Kullu, Rajat Sood. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 37,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/rON4MZNYiZkaMsKAtc7aXozZG91.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=5"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/5?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/0/5"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/5"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s0/e5"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/0/5"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/5"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "ep-igl-s00e06",
+          "seriesId": "upd-indias-got-latent",
+          "seasonNumber": 0,
+          "episodeNumber": 6,
+          "title": "Netflix Exclusive Episode ft. Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai",
+          "synopsis": "India's Got Latent Season 0 Episode 6 - Netflix Exclusive Episode ft. Huma Qureshi, Krushna Abhishek, Aashish Solanki, Balraj Ghai. Samay Raina and guest judges test latent talents.",
+          "runtimeMinutes": 38,
+          "thumbnailUrl": "https://image.tmdb.org/t/p/w1280/k1kO8SUWu8eI5RFf47tWACrjWAS.jpg",
+          "introStartSec": 0,
+          "introEndSec": 30,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=262838&s=0&e=6"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/262838/0/6?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/262838/0/6"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/262838/0/6"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/262838/s0/e6"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/262838/0/6"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/262838/0/6"
+            }
+          ],
+          "subtitles": []
         }
       ],
-      "subtitles": [],
       "tmdbId": "262838"
     },
     {
