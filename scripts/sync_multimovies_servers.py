@@ -213,7 +213,10 @@ def main():
     with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = json.load(f)
 
-    movies_to_process = [m for m in db.get("movies", []) if not m.get("embedServers") or len(m["embedServers"]) == 0]
+    movies_to_process = [
+        m for m in db.get("movies", [])
+        if not m.get("embedServers") or len(m["embedServers"]) == 0 or all("youtube" in s.get("url", "").lower() for s in m.get("embedServers", []))
+    ]
     print(f"Total movies in database: {len(db.get('movies', []))}")
     print(f"Movies without embed servers to process: {len(movies_to_process)}")
 
