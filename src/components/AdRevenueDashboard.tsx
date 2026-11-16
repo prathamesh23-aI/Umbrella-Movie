@@ -20,6 +20,7 @@ import { api } from '../lib/api';
 import {
   AUCTIONR_AD_URL,
   getDirectAdSettings,
+  refreshAllAdPlacements,
   setDirectAdSettings,
   triggerDirectAd,
 } from '../lib/adNetwork';
@@ -395,54 +396,89 @@ export function AdRevenueDashboard() {
         )}
       </section>
 
-      {/* Auctionr Direct SmartLink & OnClick Popunder Configuration */}
-      <section className="rounded-2xl border border-[#FFC400]/30 bg-gradient-to-r from-[#111827] via-[#111827]/95 to-[#1c2438] p-5 sm:p-6 space-y-4 shadow-xl">
+      {/* Ad Network Relay & Active Tags Configuration */}
+      <section className="rounded-2xl border border-[#FFC400]/30 bg-gradient-to-r from-[#111827] via-[#111827]/95 to-[#1c2438] p-5 sm:p-6 space-y-5 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFC400]/20 text-[#FFC400] border border-[#FFC400]/40">
-                Active Ad Network Relay
+                Active Ad Network Tags & Relay
               </span>
-              <span className="text-xs text-slate-400">Auctionr / NRE Systems</span>
+              <span className="text-xs text-slate-400">Low Opacity (0.90) · 5-Min Auto-Refresh</span>
             </div>
             <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
-              <span>Direct SmartLink & OnClick Popunder Ads</span>
+              <span>Configured Monetization Units & Auto-Refresh Loop</span>
             </h3>
             <p className="text-xs text-slate-300 max-w-2xl">
-              Configured target ad URL:{' '}
-              <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FFC400] font-mono text-[11px] select-all break-all">
-                {AUCTIONR_AD_URL}
-              </code>
+              All ad scripts and banner containers are tuned with low-glare opacity and refresh every 5 minutes to continuously maximize impressions.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
+              onClick={() => {
+                refreshAllAdPlacements();
+                notify('Manual 5-minute ad refresh triggered across all active placements!', 'success');
+              }}
+              className="h-9 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-[#FFC400]" />
+              <span>Refresh Ads Now</span>
+            </button>
+            <button
+              type="button"
               onClick={handleTestPopunder}
               className="h-9 px-4 rounded-xl border border-[#FFC400]/40 bg-[#FFC400]/10 hover:bg-[#FFC400]/20 text-[#FFC400] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Test Ad Trigger</span>
+              <span>Test Direct Ad</span>
             </button>
-            <button
-              type="button"
-              onClick={() => handleToggleDirectAd(!directAdSettings.enabled)}
-              className={`h-9 px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
-                directAdSettings.enabled
-                  ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
-                  : 'bg-white/10 hover:bg-white/20 text-slate-300'
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{directAdSettings.enabled ? 'Popunder Enabled' : 'Popunder Paused'}</span>
-            </button>
+          </div>
+        </div>
+
+        {/* 4 Active Placements Summary Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-white font-semibold">Native Banner Widget</span>
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono truncate">#container-d92b0ae86835...</p>
+            <p className="text-[11px] text-[#FFC400]">Auto-refreshes every 5 mins · Opacity 0.90</p>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-white font-semibold">Social Bar Push Ad</span>
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono truncate">bancadeltempoidea.org/14/...</p>
+            <p className="text-[11px] text-[#FFC400]">In-Page Alerts · Opacity 0.90</p>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-white font-semibold">Popunder / OnClick Ad</span>
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono truncate">aarems.org/1/4a6186d8...</p>
+            <p className="text-[11px] text-[#FFC400]">Cloudflare Async Bypassed</p>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-white font-semibold">Auctionr SmartLink</span>
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono truncate">auctionr.org/4/c93af23d...</p>
+            <p className="text-[11px] text-[#FFC400]">Frequency Cap: {directAdSettings.intervalMinutes}m</p>
           </div>
         </div>
 
         <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
           <div className="flex items-center gap-3">
-            <span className="text-slate-400">Frequency Capping (Anti-Spam UX):</span>
+            <span className="text-slate-400">Direct Ad Frequency Capping:</span>
             <div className="flex items-center gap-1 p-0.5 rounded-lg border border-white/10 bg-[#080B18]">
               {[5, 10, 15, 30].map((mins) => (
                 <button
@@ -459,15 +495,12 @@ export function AdRevenueDashboard() {
                 </button>
               ))}
             </div>
-            <span className="text-[11px] text-slate-500 hidden sm:inline">
-              (Limits popunder to at most once per {directAdSettings.intervalMinutes} minutes per visitor)
-            </span>
           </div>
 
           <div className="text-[11px] text-slate-400 flex items-center gap-2">
-            <span>DNS Pre-warmed</span>
+            <span className="text-emerald-400 font-medium">Auto-Refresh: Every 5 Mins Active</span>
             <span aria-hidden="true">·</span>
-            <span>Zero Page Delay</span>
+            <span>All Impressions Tracked</span>
           </div>
         </div>
       </section>

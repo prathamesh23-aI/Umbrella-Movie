@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
+import { NativeAdBanner } from './components/NativeAdBanner';
 import { Footer, type FooterTopic } from './components/Footer';
 import { GenreAndCollectionsSection } from './components/GenreAndCollectionsSection';
 import { HeroSection } from './components/HeroSection';
@@ -18,7 +19,7 @@ import {
   useNotifications,
 } from './context/NotificationContext';
 import { api } from './lib/api';
-import { initDirectAdListener } from './lib/adNetwork';
+import { initDirectAdListener, start5MinuteAdRefreshLoop } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
 const ComingSoonView = lazy(() =>
@@ -167,10 +168,14 @@ function UmbrellaAppShell() {
     };
   }, []);
 
-  // Initialize frequency-capped Popunder / Direct Monetization Listener
+  // Initialize frequency-capped Popunder and 5-minute Auto-Refresh Monetization loop
   useEffect(() => {
-    const cleanup = initDirectAdListener();
-    return cleanup;
+    const cleanupDirectAd = initDirectAdListener();
+    const cleanup5MinLoop = start5MinuteAdRefreshLoop();
+    return () => {
+      cleanupDirectAd();
+      cleanup5MinLoop();
+    };
   }, []);
 
   // Sync browser hash navigation for shareable detail pages and coming soon section
@@ -542,6 +547,9 @@ function UmbrellaAppShell() {
                 onSelectMovie={openMovieDetail}
                 onExploreAllComingSoon={() => handleNavigate('coming-soon')}
               />
+
+              {/* Native Banner Ad Container with 5-Minute Auto-Refresh (bancadeltempoidea.org) */}
+              <NativeAdBanner />
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
