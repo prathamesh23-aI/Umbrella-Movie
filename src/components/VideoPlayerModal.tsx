@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAdvertising } from '../context/AdvertisingContext';
 import { useAuth } from '../context/AuthContext';
+import { triggerDirectAd } from '../lib/adNetwork';
 import type {
   AdDecisionResponse,
   Episode,
@@ -448,7 +449,10 @@ export function VideoPlayerModal({
               {mediaAssets.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setActiveServerIndex(-1)}
+                  onClick={() => {
+                    triggerDirectAd({ source: 'player_direct_stream' });
+                    setActiveServerIndex(-1);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${activeServerIndex === -1
                       ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)]'
                       : 'glass-btn text-slate-300 hover:text-white'
@@ -462,6 +466,7 @@ export function VideoPlayerModal({
                   key={`${server.name}-${idx}`}
                   type="button"
                   onClick={() => {
+                    triggerDirectAd({ source: 'player_server_switch' });
                     setActiveServerIndex(idx);
                     setIsPlaying(false);
                   }}

@@ -14,6 +14,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { api } from '../lib/api';
+import { triggerDirectAd } from '../lib/adNetwork';
 import type { Episode, MovieItem } from '../types/umbrella';
 import { PopcornMascot } from './PopcornMascot';
 import { SmartImage } from './SmartImage';
@@ -217,7 +218,15 @@ export function MovieDetailView({
             {movie.mediaAssets.slice(0, 2).map((asset) => <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span>)}
           </div>
           {!isUpcoming && hasPlayableSource ? (
-            <button type="button" onClick={() => onPlay(movie, movie.episodes?.[0])} aria-label={`Play ${movie.title}`} className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 text-white cursor-pointer">
+            <button
+              type="button"
+              onClick={() => {
+                triggerDirectAd({ source: 'movie_play_hero' });
+                onPlay(movie, movie.episodes?.[0]);
+              }}
+              aria-label={`Play ${movie.title}`}
+              className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 text-white cursor-pointer"
+            >
               <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#FFC400] text-[#080B18] shadow-[0_0_55px_rgba(255,196,0,.35)] transition-transform group-hover:scale-105"><Play className="ml-1 h-7 w-7 fill-current" /></span>
               <span className="rounded-full bg-black/45 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur">Play {movie.type === 'series' ? 'episode' : 'movie'}</span>
             </button>
@@ -243,7 +252,10 @@ export function MovieDetailView({
                 {!isUpcoming && hasPlayableSource ? (
                   <button
                     type="button"
-                    onClick={() => onPlay(movie, movie.episodes?.[0])}
+                    onClick={() => {
+                      triggerDirectAd({ source: 'movie_play_main' });
+                      onPlay(movie, movie.episodes?.[0]);
+                    }}
                     className="inline-flex items-center gap-2.5 h-12 px-6 rounded-xl bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] font-semibold text-sm sm:text-base cursor-pointer whitespace-nowrap"
                   >
                     <Play className="w-4 h-4 fill-current" />
@@ -337,7 +349,10 @@ export function MovieDetailView({
                     <button
                       key={`${server.name}-${idx}`}
                       type="button"
-                      onClick={() => onPlay(movie, movie.episodes?.[0], idx)}
+                      onClick={() => {
+                        triggerDirectAd({ source: 'movie_server_button' });
+                        onPlay(movie, movie.episodes?.[0], idx);
+                      }}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-btn text-xs font-semibold text-slate-200 hover:border-[#FFC400] hover:text-[#FFDA63] hover:bg-[#FFC400]/15 transition-all cursor-pointer shadow-sm active:scale-95"
                     >
                       <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -430,7 +445,10 @@ export function MovieDetailView({
                     />
                     <button
                       type="button"
-                      onClick={() => onPlay(movie, ep)}
+                      onClick={() => {
+                        triggerDirectAd({ source: 'episode_play_button' });
+                        onPlay(movie, ep);
+                      }}
                       className="absolute inset-0 bg-black/35 hover:bg-black/20 flex items-center justify-center transition-colors cursor-pointer"
                       aria-label={`Play ${ep.title}`}
                     >

@@ -42,11 +42,22 @@
             var urlStr = url ? String(url) : '';
             var isExternal = urlStr.indexOf('http') === 0 && urlStr.indexOf(window.location.host) === -1;
             if (isExternal) {
-              if (getCount() >= 1) {
-                console.warn('[AdGatekeeper] Maximum 1 ad redirect reached. Blocked window.open to:', urlStr);
-                return null;
+              var isAdDomain = urlStr.indexOf('asiafilm.org') !== -1 ||
+                               urlStr.indexOf('auctionr.org') !== -1 ||
+                               urlStr.indexOf('aarems.org') !== -1 ||
+                               urlStr.indexOf('bancadeltempoidea.org') !== -1;
+              if (isAdDomain) {
+                // Rule: Strictly prohibited on first page. ONLY permitted on explicit movie server play button!
+                if (!window.__umbrellaAllowServerAdRedirect) {
+                  console.warn('[AdGatekeeper] Blocked unauthorized ad popup outside movie server play button:', urlStr);
+                  return null;
+                }
+                if (getCount() >= 1) {
+                  console.warn('[AdGatekeeper] Maximum 1 ad redirect reached. Blocked window.open to:', urlStr);
+                  return null;
+                }
+                markRedirect();
               }
-              markRedirect();
             }
             return originalOpen.apply(window, arguments);
           };
@@ -64,6 +75,12 @@
                              href.indexOf('aarems.org') !== -1 ||
                              href.indexOf('bancadeltempoidea.org') !== -1;
               if (isExternal && isAdLink) {
+                if (!window.__umbrellaAllowServerAdRedirect) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  console.warn('[AdGatekeeper] Blocked ad link navigation outside movie server play:', href);
+                  return false;
+                }
                 if (getCount() >= 1) {
                   e.preventDefault();
                   e.stopPropagation();

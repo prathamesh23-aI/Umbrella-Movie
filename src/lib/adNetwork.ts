@@ -53,7 +53,8 @@ export function setDirectAdSettings(settings: { enabled?: boolean }) {
 
 /**
  * Triggers the Direct Link / Popunder ad in a safe, new tab.
- * STRICT ENFORCEMENT: Never redirects or opens more than ONE time per session!
+ * STRICT ENFORCEMENT: Only allowed on movie server play buttons, never on the first page,
+ * and NEVER redirects or opens more than ONE time per session!
  */
 export function triggerDirectAd(options: { force?: boolean; source?: string } = {}): boolean {
   if (typeof window === 'undefined') return false;
@@ -67,7 +68,11 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
   if (!enabled && !options.force) return false;
 
   try {
-    const pop = window.open(AUCTIONR_AD_URL, '_blank', 'noopener,noreferrer');
+    // Grant authorization for the movie server play redirect
+    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = true;
+    const pop = window.open(ASIAFILM_AD_URL, '_blank', 'noopener,noreferrer');
+    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+
     if (pop) {
       incrementAdRedirectCount();
       // Try to track ad impression event silently
@@ -79,55 +84,19 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
     }
   } catch (err) {
     console.warn('[AdNetwork] Popup was blocked or restricted:', err);
+    if (typeof window !== 'undefined') {
+      (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+    }
   }
 
   return false;
 }
 
-let listenerAttached = false;
-
 /**
- * Attaches a delegated one-time click trigger so the first natural user interaction
- * triggers the popunder AT MOST ONCE per session, then immediately self-destructs.
+ * Disarmed on the first page: Ad redirection must only happen on movie server play buttons.
  */
 export function initDirectAdListener(): () => void {
-  if (typeof window === 'undefined' || listenerAttached) {
-    return () => {};
-  }
-
-  // If already redirected once this session, never attach
-  if (getAdRedirectCount() >= 1) {
-    return () => {};
-  }
-
-  const handleClick = (e: MouseEvent) => {
-    if (getAdRedirectCount() >= 1) {
-      window.removeEventListener('click', handleClick);
-      listenerAttached = false;
-      return;
-    }
-
-    // Ignore clicks on ad controls or administrative buttons
-    const target = e.target as HTMLElement | null;
-    if (target && target.closest('[data-no-popunder="true"]')) {
-      return;
-    }
-
-    const opened = triggerDirectAd({ source: 'user_click' });
-    if (opened) {
-      // Disarm immediately! Never trigger again this session.
-      window.removeEventListener('click', handleClick);
-      listenerAttached = false;
-    }
-  };
-
-  window.addEventListener('click', handleClick, { passive: true });
-  listenerAttached = true;
-
-  return () => {
-    window.removeEventListener('click', handleClick);
-    listenerAttached = false;
-  };
+  return () => {};
 }
 
 export const AD_NETWORK_TAGS = {

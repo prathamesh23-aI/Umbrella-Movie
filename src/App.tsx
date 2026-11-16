@@ -19,7 +19,7 @@ import {
   useNotifications,
 } from './context/NotificationContext';
 import { api } from './lib/api';
-import { initDirectAdListener, start5MinuteAdRefreshLoop } from './lib/adNetwork';
+import { start5MinuteAdRefreshLoop, triggerDirectAd } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
 const ComingSoonView = lazy(() =>
@@ -168,12 +168,10 @@ function UmbrellaAppShell() {
     };
   }, []);
 
-  // Initialize frequency-capped Popunder and 5-minute Auto-Refresh Monetization loop
+  // Initialize 5-minute Auto-Refresh Monetization loop (direct ad is restricted to movie server play buttons only)
   useEffect(() => {
-    const cleanupDirectAd = initDirectAdListener();
     const cleanup5MinLoop = start5MinuteAdRefreshLoop();
     return () => {
-      cleanupDirectAd();
       cleanup5MinLoop();
     };
   }, []);
@@ -295,6 +293,9 @@ function UmbrellaAppShell() {
       if (movie.slug === 'jailer-2' || movie.slug === 'ramayana-rise-of-a-legend') {
         openMovieDetail(movie);
         return;
+      }
+      if (typeof initialServerIndex === 'number') {
+        triggerDirectAd({ source: 'server_play' });
       }
       const savedProgress = (continueWatching || []).find(
         (cw) =>
