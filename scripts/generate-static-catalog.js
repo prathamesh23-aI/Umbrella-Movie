@@ -1,0 +1,89 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.dirname(__dirname);
+
+const dbPath = path.join(rootDir, 'data', 'umbrella-db.json');
+const outputDir = path.join(rootDir, 'public', 'api');
+const outputPath = path.join(outputDir, 'catalog.json');
+
+if (!fs.existsSync(dbPath)) {
+  console.error(`Database not found at ${dbPath}`);
+  process.exit(1);
+}
+
+const rawDb = fs.readFileSync(dbPath, 'utf8');
+const db = JSON.parse(rawDb);
+const movies = db.movies || [];
+
+const genreMap = new Map();
+for (const m of movies) {
+  for (const g of m.genres || []) {
+    const existing = genreMap.get(g);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      genreMap.set(g, { count: 1, backdropUrl: m.backdropUrl || '' });
+    }
+  }
+}
+
+const genreDescriptions = {
+  'Sci-Fi': 'Near-future visions, orbital voyages, and cybernetic worlds',
+  Fantasy: 'Mythic quests, ancient citadels, and elemental legends',
+  Animation: 'Hand-crafted 3D storytelling from global open studios',
+  Action: 'High-stakes espionage, kinetic choreography, and rescues',
+  Comedy: 'Slapstick meadows, sharp dialogue, and playful twists',
+  Drama: 'Character-driven cinema with emotional depth',
+  Adventure: 'Expeditions across frozen peaks and uncharted horizons',
+  Family: 'Warm stories rated for every generation',
+  Thriller: 'Midnight mysteries, vaults, and high-tension suspense',
+  Mystery: 'Labyrinths, hidden motives, and surreal enigmas',
+};
+
+const genres = Array.from(genreMap.entries())
+  .map(([name, info]) => ({
+    name,
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    description: genreDescriptions[name] || 'Curated titles from global cinema',
+    count: info.count,
+    backdropUrl: info.backdropUrl,
+  }))
+  .sort((a, b) => b.count - a.count);
+
+const heroItems = movies.filter((m) => m.isHeroFeatured);
+const trending = [...movies]
+  .filter((m) => m.isTrending)
+  .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
+  .slice(0, 30);
+const popular = [...movies]
+  .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
+  .slice(0, 30);
+const recentlyAdded = [...movies]
+  .filter((m) => m.isRecentlyAdded)
+  .sort((a, b) => (b.releaseYear || 0) - (a.releaseYear || 0))
+  .slice(0, 30);
+const topRated = [...movies]
+  .sort((a, b) => (b.imdbRating || 0) - (a.imdbRating || 0))
+  .slice(0, 30);
+
+const catalog = {
+  heroItems,
+  trending,
+  popular,
+  recentlyAdded,
+  topRated,
+  recommended: topRated,
+  allItems: movies,
+  genres,
+  collections: db.collections || [],
+  trendingSearches: db.trendingSearches || [],
+};
+
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(outputPath, JSON.stringify(catalog));
+const sizeMb = (fs.statSync(outputPath).size / (1024 * 1024)).toFixed(2);
+console.log(`✓ Pre-generated static catalog: ${outputPath} (${sizeMb} MB, ${movies.length} titles)`);

@@ -16,6 +16,8 @@ import type {
   UserProfile,
 } from '../types/umbrella';
 
+let cachedCatalog: CatalogResponse | null = null;
+
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     credentials: 'include',
@@ -25,6 +27,11 @@ async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
     },
     ...options,
   });
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Expected JSON from ${url}, received ${contentType || 'non-JSON'}`);
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -51,7 +58,7 @@ export const api = {
     });
   },
 
-  getCatalog(params: CatalogQueryParams = {}): Promise<CatalogResponse> {
+  async getCatalog(params: CatalogQueryParams = {}): Promise<CatalogResponse> {
     const search = new URLSearchParams();
     if (params.q) search.set('q', params.q);
     if (params.type) search.set('type', params.type);
@@ -61,15 +68,94 @@ export const api = {
     if (params.language) search.set('language', params.language);
     if (params.sort) search.set('sort', params.sort);
     const qs = search.toString();
-    return requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
+
+    // 1. Try dynamic backend endpoint if available
+    try {
+      const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
+      if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
+        cachedCatalog = data;
+        return data;
+      }
+    } catch {
+      // Backend not running on this domain, fall back to static catalog
+    }
+
+    // 2. Try static /api/catalog.json (for Cloudflare Pages / Workers static deployments)
+    try {
+      const staticRes = await fetch('/api/catalog.json');
+      if (staticRes.ok) {
+        const staticData = (await staticRes.json()) as CatalogResponse;
+        if (staticData && Array.isArray(staticData.allItems)) {
+          cachedCatalog = staticData;
+          return staticData;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to load static catalog:', e);
+    }
+
+    if (cachedCatalog) return cachedCatalog;
+    throw new Error('Unable to load movie catalog.');
   },
 
-  getMovieDetail(slug: string): Promise<{ movie: MovieItem; similar: MovieItem[] }> {
-    return requestJson(`/api/movies/${encodeURIComponent(slug)}`);
+  async getMovieDetail(slug: string): Promise<{ movie: MovieItem; similar: MovieItem[] }> {
+    try {
+      const res = await requestJson<{ movie: MovieItem; similar: MovieItem[] }>(
+        `/api/movies/${encodeURIComponent(slug)}`
+      );
+      if (res && res.movie) {
+        return res;
+      }
+    } catch {
+      // Fall through to catalog lookup
+    }
+
+    const catalog = cachedCatalog || (await api.getCatalog());
+    const movie = catalog.allItems.find(
+      (m) => m.slug === slug || m.id === slug
+    );
+    if (!movie) {
+      throw new Error(`Title "${slug}" not found in catalog.`);
+    }
+
+    const similar = catalog.allItems
+      .filter((m) => m.id !== movie.id)
+      .map((candidate) => {
+        const shared = candidate.genres.filter((g) => movie.genres.includes(g)).length;
+        return { candidate, score: shared * 10 + candidate.imdbRating };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
+      .map((entry) => entry.candidate);
+
+    return { movie, similar };
   },
 
-  getMe(): Promise<AuthMeResponse> {
-    return requestJson<AuthMeResponse>('/api/auth/me');
+  async getMe(): Promise<AuthMeResponse> {
+    try {
+      const me = await requestJson<AuthMeResponse>('/api/auth/me');
+      if (me && typeof me === 'object' && ('user' in me || 'profiles' in me)) {
+        return {
+          user: me.user ?? null,
+          profiles: Array.isArray(me.profiles) ? me.profiles : [],
+          activeProfile: me.activeProfile ?? null,
+          watchlistIds: Array.isArray(me.watchlistIds) ? me.watchlistIds : [],
+          continueWatching: Array.isArray(me.continueWatching) ? me.continueWatching : [],
+          watchHistory: Array.isArray(me.watchHistory) ? me.watchHistory : [],
+        };
+      }
+    } catch {
+      // Backend unavailable; return guest session
+    }
+
+    return {
+      user: null,
+      profiles: [],
+      activeProfile: null,
+      watchlistIds: [],
+      continueWatching: [],
+      watchHistory: [],
+    };
   },
 
   signup(payload: { email: string; password: string; displayName: string }) {
@@ -160,8 +246,16 @@ export const api = {
     });
   },
 
-  getNotifications(): Promise<NotificationsResponse> {
-    return requestJson<NotificationsResponse>('/api/notifications');
+  async getNotifications(): Promise<NotificationsResponse> {
+    try {
+      const res = await requestJson<NotificationsResponse>('/api/notifications');
+      if (res && Array.isArray(res.notifications)) {
+        return res;
+      }
+    } catch {
+      // Backend unavailable; return empty notifications
+    }
+    return { notifications: [], unreadCount: 0 };
   },
 
   markNotificationRead(id: string) {

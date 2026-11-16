@@ -137,7 +137,7 @@ function UmbrellaAppShell() {
   }, [loadCatalog, activeProfile?.id]);
 
   useEffect(() => {
-    if (catalog) {
+    if (catalog && Array.isArray(catalog.allItems)) {
       syncCatalogWatchlistReleases(catalog.allItems);
     }
   }, [catalog, syncCatalogWatchlistReleases]);
@@ -278,7 +278,7 @@ function UmbrellaAppShell() {
         openMovieDetail(movie);
         return;
       }
-      const savedProgress = continueWatching.find(
+      const savedProgress = (continueWatching || []).find(
         (cw) =>
           cw.movie.id === movie.id &&
           (!episode || cw.episode?.id === episode.id)
@@ -309,19 +309,19 @@ function UmbrellaAppShell() {
   }, []);
 
   const upcomingMovies = useMemo(() => {
-    if (!catalog) return [];
+    if (!catalog || !Array.isArray(catalog.allItems)) return [];
     return catalog.allItems.filter(
       (m) => m.releaseStatus === 'upcoming' && !isPlayable(m)
     );
   }, [catalog, isPlayable]);
 
   const playableMovies = useMemo(() => {
-    if (!catalog) return [];
+    if (!catalog || !Array.isArray(catalog.allItems)) return [];
     return catalog.allItems.filter((m) => isPlayable(m));
   }, [catalog, isPlayable]);
 
   const filteredMoviesSection = useMemo(() => {
-    if (!catalog) return [];
+    if (!catalog || !Array.isArray(catalog.allItems)) return [];
     let list = catalog.allItems;
     if (activeSection === 'movies' && !facetBrowse) {
       list = list.filter((m) => m.type === 'movie');
