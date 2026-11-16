@@ -260,6 +260,7 @@ export interface AdCampaign {
   body: string;
   ctaLabel: string;
   ctaMovieSlug?: string;
+  ctaUrl?: string;
   mediaUrl: string;
   videoUrl?: string;
   skipAfterSeconds: number;

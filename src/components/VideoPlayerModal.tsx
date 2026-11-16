@@ -611,6 +611,10 @@ export function VideoPlayerModal({
                     type="button"
                     onClick={() => {
                       void trackClick(activeVideoAd.decision.requestId);
+                      const targetUrl = activeVideoAd.decision.campaign?.ctaUrl;
+                      if (targetUrl) {
+                        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                      }
                       notify(
                         `Sponsor visited: ${activeVideoAd.decision.campaign?.advertiser}. Resuming stream...`,
                         'success'

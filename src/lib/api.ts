@@ -355,7 +355,7 @@ export const api = {
     );
   },
 
-  decideAd(
+  async decideAd(
     params: {
       placement: AdPlacement;
       format?: AdFormat;
@@ -373,9 +373,39 @@ export const api = {
     search.set('device', params.device);
     search.set('consent', params.consent);
     if (params.simulateAdBlock) search.set('simulateAdBlock', '1');
-    return requestJson<AdDecisionResponse>(`/api/ads/decide?${search.toString()}`, {
-      signal,
-    });
+
+    try {
+      return await requestJson<AdDecisionResponse>(`/api/ads/decide?${search.toString()}`, {
+        signal,
+      });
+    } catch {
+      // Fallback for edge / static hosting (Cloudflare Workers / Pages)
+      return {
+        requestId: `req-fallback-${Date.now()}`,
+        providerStatus: params.simulateAdBlock ? 'blocked' : 'ok',
+        effectiveCpmUsd: 24.5,
+        campaign: {
+          id: 'camp-auctionr-partner',
+          title: 'Global Cinema Sponsor & Partner Network',
+          advertiser: 'Cinema Network Partner',
+          format: params.format || 'sponsored_placement',
+          placements: [params.placement],
+          targetCountries: ['ALL'],
+          targetDevices: 'all',
+          cpmUsd: 24.5,
+          cpcUsd: 1.15,
+          headline: 'Special Partner Spotlight — High-Speed Streaming & Entertainment',
+          body: 'Support Umbrella Movie free streaming by exploring exclusive offers from our official global advertising partner.',
+          ctaLabel: 'Visit Official Partner Offer',
+          ctaUrl: 'https://auctionr.org/4/c93af23d8b3ff6427095ad73936be11d',
+          mediaUrl: '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png',
+          skipAfterSeconds: 5,
+          startDate: '2026-01-01',
+          endDate: '2027-12-31',
+          status: 'active',
+        },
+      };
+    }
   },
 
   recordAdEvent(payload: {

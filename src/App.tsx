@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
+import { AdSlot } from './components/AdSlot';
 import { Footer, type FooterTopic } from './components/Footer';
 import { GenreAndCollectionsSection } from './components/GenreAndCollectionsSection';
 import { HeroSection } from './components/HeroSection';
@@ -17,6 +18,7 @@ import {
   useNotifications,
 } from './context/NotificationContext';
 import { api } from './lib/api';
+import { initDirectAdListener } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
 const ComingSoonView = lazy(() =>
@@ -163,6 +165,12 @@ function UmbrellaAppShell() {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
     };
+  }, []);
+
+  // Initialize frequency-capped Popunder / Direct Monetization Listener
+  useEffect(() => {
+    const cleanup = initDirectAdListener();
+    return cleanup;
   }, []);
 
   // Sync browser hash navigation for shareable detail pages and coming soon section
@@ -515,6 +523,17 @@ function UmbrellaAppShell() {
                 items={playableMovies.map((movie) => ({ movie }))}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+              />
+
+              {/* Sponsored Cinema Partner Ad Banner */}
+              <AdSlot
+                placement="between_sections"
+                format="display_banner"
+                onSelectMovieSlug={(slug) => {
+                  const target = catalog.allItems.find((m) => m.slug === slug);
+                  if (target) openMovieDetail(target);
+                }}
+                onOpenAdDashboard={openAdRevenueDashboard}
               />
 
               {/* Dedicated Coming Soon Showcase Section on Homepage */}

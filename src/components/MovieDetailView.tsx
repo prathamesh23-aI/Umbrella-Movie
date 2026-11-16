@@ -18,6 +18,7 @@ import type { Episode, MovieItem } from '../types/umbrella';
 import { PopcornMascot } from './PopcornMascot';
 import { SmartImage } from './SmartImage';
 import { SwimlaneRow } from './SwimlaneRow';
+import { AdSlot } from './AdSlot';
 
 interface MovieDetailViewProps {
   slug: string;
@@ -374,6 +375,17 @@ export function MovieDetailView({
 
       {/* Episodes (if series) + Cast & Credits + Similar Movies */}
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 pt-12 space-y-14">
+        {/* Sponsored Cinema Partner Ad Slot */}
+        <AdSlot
+          placement="movie_details"
+          format="display_banner"
+          onSelectMovieSlug={(targetSlug) => {
+            const found = similar.find((m) => m.slug === targetSlug);
+            if (found) onSelectMovie(found);
+          }}
+          onOpenAdDashboard={onOpenAdDashboard}
+        />
+
         {movie.episodes && movie.episodes.length > 0 && (
           <section className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">

@@ -211,7 +211,9 @@ export function AdSlot({
 
   const handleCtaClick = () => {
     void trackClick(decision.requestId);
-    if (campaign.ctaMovieSlug && onSelectMovieSlug) {
+    if (campaign.ctaUrl) {
+      window.open(campaign.ctaUrl, '_blank', 'noopener,noreferrer');
+    } else if (campaign.ctaMovieSlug && onSelectMovieSlug) {
       onSelectMovieSlug(campaign.ctaMovieSlug);
     }
   };

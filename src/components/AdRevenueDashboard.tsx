@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
   CheckCircle2,
+  ExternalLink,
   Globe,
   Pause,
   Play,
@@ -16,6 +17,12 @@ import {
 } from '../context/AdvertisingContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import {
+  AUCTIONR_AD_URL,
+  getDirectAdSettings,
+  setDirectAdSettings,
+  triggerDirectAd,
+} from '../lib/adNetwork';
 import type {
   AdAnalyticsResponse,
   AdDeviceTarget,
@@ -70,6 +77,30 @@ export function AdRevenueDashboard() {
   const [cpcUsd, setCpcUsd] = useState('0.65');
   const [headline, setHeadline] = useState('');
   const [ctaLabel, setCtaLabel] = useState('Explore Featured Title');
+
+  // Direct Link / Popunder Ad Settings
+  const [directAdSettings, setDirectAdSettingsState] = useState(() => getDirectAdSettings());
+
+  const handleToggleDirectAd = (enabled: boolean) => {
+    setDirectAdSettings({ enabled });
+    setDirectAdSettingsState((prev) => ({ ...prev, enabled }));
+    notify(enabled ? 'Auctionr Popunder / Direct Monetization activated.' : 'Auctionr Popunder paused.', 'info');
+  };
+
+  const handleUpdateInterval = (minutes: number) => {
+    setDirectAdSettings({ intervalMinutes: minutes });
+    setDirectAdSettingsState((prev) => ({ ...prev, intervalMinutes: minutes }));
+    notify(`Frequency cap set to 1 ad per ${minutes} minutes.`, 'success');
+  };
+
+  const handleTestPopunder = () => {
+    const opened = triggerDirectAd({ force: true, source: 'dashboard_test' });
+    if (opened) {
+      notify('Auctionr ad tab opened successfully!', 'success');
+    } else {
+      notify('Pop-up was blocked by browser. Please allow popups to test.', 'error');
+    }
+  };
 
   const loadAnalytics = useCallback(async () => {
     setLoading(true);
@@ -362,6 +393,83 @@ export function AdRevenueDashboard() {
             </button>
           </div>
         )}
+      </section>
+
+      {/* Auctionr Direct SmartLink & OnClick Popunder Configuration */}
+      <section className="rounded-2xl border border-[#FFC400]/30 bg-gradient-to-r from-[#111827] via-[#111827]/95 to-[#1c2438] p-5 sm:p-6 space-y-4 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFC400]/20 text-[#FFC400] border border-[#FFC400]/40">
+                Active Ad Network Relay
+              </span>
+              <span className="text-xs text-slate-400">Auctionr / NRE Systems</span>
+            </div>
+            <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
+              <span>Direct SmartLink & OnClick Popunder Ads</span>
+            </h3>
+            <p className="text-xs text-slate-300 max-w-2xl">
+              Configured target ad URL:{' '}
+              <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FFC400] font-mono text-[11px] select-all break-all">
+                {AUCTIONR_AD_URL}
+              </code>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleTestPopunder}
+              className="h-9 px-4 rounded-xl border border-[#FFC400]/40 bg-[#FFC400]/10 hover:bg-[#FFC400]/20 text-[#FFC400] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Test Ad Trigger</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleToggleDirectAd(!directAdSettings.enabled)}
+              className={`h-9 px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
+                directAdSettings.enabled
+                  ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
+                  : 'bg-white/10 hover:bg-white/20 text-slate-300'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>{directAdSettings.enabled ? 'Popunder Enabled' : 'Popunder Paused'}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+          <div className="flex items-center gap-3">
+            <span className="text-slate-400">Frequency Capping (Anti-Spam UX):</span>
+            <div className="flex items-center gap-1 p-0.5 rounded-lg border border-white/10 bg-[#080B18]">
+              {[5, 10, 15, 30].map((mins) => (
+                <button
+                  key={mins}
+                  type="button"
+                  onClick={() => handleUpdateInterval(mins)}
+                  className={`h-7 px-2.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                    directAdSettings.intervalMinutes === mins
+                      ? 'bg-[#FFC400] text-[#080B18]'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {mins}m
+                </button>
+              ))}
+            </div>
+            <span className="text-[11px] text-slate-500 hidden sm:inline">
+              (Limits popunder to at most once per {directAdSettings.intervalMinutes} minutes per visitor)
+            </span>
+          </div>
+
+          <div className="text-[11px] text-slate-400 flex items-center gap-2">
+            <span>DNS Pre-warmed</span>
+            <span aria-hidden="true">·</span>
+            <span>Zero Page Delay</span>
+          </div>
+        </div>
       </section>
 
       {/* Executive Revenue KPI Grid */}

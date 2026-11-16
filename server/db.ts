@@ -1540,6 +1540,26 @@ function createInitialDatabase(): UmbrellaDatabase {
 function createInitialAdCampaigns(): AdCampaign[] {
   return [
     {
+      id: 'camp-auctionr-partner',
+      title: 'Global Cinema Sponsor & Partner Network',
+      advertiser: 'Cinema Network Partner',
+      format: 'sponsored_placement',
+      placements: ['homepage', 'movie_details', 'movie_catalog', 'between_sections'],
+      targetCountries: ['ALL'],
+      targetDevices: 'all',
+      cpmUsd: 24.5,
+      cpcUsd: 1.15,
+      headline: 'Special Partner Spotlight — High-Speed Streaming & Entertainment',
+      body: 'Support Umbrella Movie free streaming by exploring exclusive offers from our official global advertising partner.',
+      ctaLabel: 'Visit Official Partner Offer',
+      ctaUrl: 'https://auctionr.org/4/c93af23d8b3ff6427095ad73936be11d',
+      mediaUrl: ART.heroTears,
+      skipAfterSeconds: 5,
+      startDate: '2026-01-01',
+      endDate: '2027-12-31',
+      status: 'active',
+    },
+    {
       id: 'camp-lumina-oled',
       title: 'Lumina Vision 4K Cinema OLED Showcase',
       advertiser: 'Lumina Acoustics & Display',
@@ -1692,6 +1712,17 @@ export function getDb(): UmbrellaDatabase {
         if (!Array.isArray(parsed.adCampaigns) || parsed.adCampaigns.length === 0) {
           parsed.adCampaigns = createInitialAdCampaigns();
           dirty = true;
+        } else {
+          for (const initialCamp of createInitialAdCampaigns()) {
+            const existingIdx = parsed.adCampaigns.findIndex((c) => c.id === initialCamp.id);
+            if (existingIdx === -1) {
+              parsed.adCampaigns.unshift(initialCamp);
+              dirty = true;
+            } else if (!parsed.adCampaigns[existingIdx].ctaUrl && initialCamp.ctaUrl) {
+              parsed.adCampaigns[existingIdx].ctaUrl = initialCamp.ctaUrl;
+              dirty = true;
+            }
+          }
         }
         if (!Array.isArray(parsed.adEvents) || parsed.adEvents.length === 0) {
           parsed.adEvents = createInitialAdEvents(parsed.adCampaigns);
