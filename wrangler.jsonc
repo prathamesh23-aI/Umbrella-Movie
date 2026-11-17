@@ -1,12 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "umbrella-movie",
-  "compatibility_date": "2026-11-13",
+  "main": "./worker.js",
+  "compatibility_date": "2024-11-01",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "single-page-application",
     "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "CLOUDINARY_CLOUD_NAME": "ii0ylwbp",
+    "CLOUDINARY_API_KEY": "177638984551783",
+    "VITE_CLOUDINARY_CLOUD_NAME": "ii0ylwbp"
   }
 }
