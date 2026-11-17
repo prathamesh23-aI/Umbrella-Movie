@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Film } from 'lucide-react';
+import { getOptimizedImageUrl } from '../lib/cloudinary';
 
 interface SmartImageProps {
   src: string;
   alt: string;
   fallbackTitle?: string;
   className?: string;
+  width?: number;
+  height?: number;
+  optimize?: boolean;
 }
 
 export function SmartImage({
@@ -13,8 +17,28 @@ export function SmartImage({
   alt,
   fallbackTitle,
   className = '',
+  width,
+  height,
+  optimize = true,
 }: SmartImageProps) {
+  const initialSrc = optimize && src ? getOptimizedImageUrl(src, { width, height }) : src;
+  const [currentSrc, setCurrentSrc] = useState(initialSrc);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const nextSrc = optimize && src ? getOptimizedImageUrl(src, { width, height }) : src;
+    setCurrentSrc(nextSrc);
+    setFailed(false);
+  }, [src, optimize, width, height]);
+
+  const handleError = () => {
+    // If the Cloudinary optimized fetch URL fails, gracefully fall back to the original source URL
+    if (currentSrc !== src && src) {
+      setCurrentSrc(src);
+    } else {
+      setFailed(true);
+    }
+  };
 
   if (failed || !src) {
     return (
@@ -35,11 +59,11 @@ export function SmartImage({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
     />
   );

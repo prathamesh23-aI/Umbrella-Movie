@@ -20,6 +20,11 @@ import {
   saveDb,
   toPublicUser,
 } from './server/db.ts';
+import {
+  uploadToCloudinary,
+  isCloudinaryConfigured,
+  cloudinaryCloudName,
+} from './server/cloudinary.ts';
 import type {
   AdAnalyticsResponse,
   AdCampaign,
@@ -993,6 +998,36 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
         read: false,
       } satisfies NotificationItem,
     });
+  });
+
+  // Cloudinary media status & upload endpoints
+  app.get('/api/cloudinary/config', (_req, res) => {
+    res.json({
+      cloudName: cloudinaryCloudName,
+      isConfigured: isCloudinaryConfigured,
+    });
+  });
+
+  app.post('/api/upload/image', async (req, res) => {
+    const file = req.body?.image || req.body?.file;
+    if (!file || typeof file !== 'string') {
+      res.status(400).json({ error: 'Please provide a valid image base64 data URI or image URL.' });
+      return;
+    }
+    if (!isCloudinaryConfigured) {
+      res.status(503).json({
+        error: 'Cloudinary API Secret is not set. Add CLOUDINARY_API_SECRET in your .env file to enable server-side uploads.',
+      });
+      return;
+    }
+    try {
+      const result = await uploadToCloudinary(file, {
+        folder: typeof req.body?.folder === 'string' ? req.body.folder : 'umbrella-movie/posters',
+      });
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ error: error instanceof Error ? error.message : 'Image upload failed.' });
+    }
   });
 
   // Add a new movie to the catalog and broadcast a new_arrival notification
