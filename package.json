@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "node scripts/generate-static-catalog.js && vite build",
-    "build:cf": "bun install --no-save && npm run build",
+    "build": "(bun install || npm install) && node scripts/generate-static-catalog.js && npx vite build",
+    "build:cf": "(bun install || npm install) && node scripts/generate-static-catalog.js && npx vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -38,6 +38,7 @@
     "@tailwindcss/oxide-linux-x64-gnu": "4.3.5"
   },
   "trustedDependencies": [
+    "esbuild",
     "rolldown",
     "lightningcss",
     "@tailwindcss/node",

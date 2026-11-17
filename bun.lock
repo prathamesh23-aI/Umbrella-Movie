@@ -39,6 +39,7 @@
   },
   "trustedDependencies": [
     "@tailwindcss/oxide",
+    "esbuild",
     "lightningcss",
     "@tailwindcss/node",
     "rolldown",
