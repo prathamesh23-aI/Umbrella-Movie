@@ -10,6 +10,17 @@ const dbPath = path.join(rootDir, 'data', 'umbrella-db.json');
 const outputDir = path.join(rootDir, 'public', 'api');
 const outputPath = path.join(outputDir, 'catalog.json');
 
+// Purge any stale _redirects that Cloudflare might restore from its build cache
+const staleRedirects = [
+  path.join(rootDir, 'public', '_redirects'),
+  path.join(rootDir, 'dist', '_redirects'),
+];
+for (const p of staleRedirects) {
+  if (fs.existsSync(p)) {
+    try { fs.unlinkSync(p); } catch {}
+  }
+}
+
 if (!fs.existsSync(dbPath)) {
   console.error(`Database not found at ${dbPath}`);
   process.exit(1);
