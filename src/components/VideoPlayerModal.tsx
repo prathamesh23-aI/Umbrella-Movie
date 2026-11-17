@@ -26,14 +26,17 @@ import type {
   MovieItem,
 } from '../types/umbrella';
 import { PopcornMascot } from './PopcornMascot';
+import { SmartImage } from './SmartImage';
 
 interface VideoPlayerModalProps {
   movie: MovieItem;
   episode?: Episode;
   initialPositionSec?: number;
   initialServerIndex?: number;
+  nextMovie?: MovieItem;
   onClose: () => void;
   onSelectEpisode?: (episode: Episode) => void;
+  onPlayNextMovie?: (movie: MovieItem) => void;
 }
 
 function formatTime(seconds: number): string {
@@ -53,10 +56,12 @@ export function VideoPlayerModal({
   episode,
   initialPositionSec = 0,
   initialServerIndex,
+  nextMovie,
   onClose,
   onSelectEpisode,
+  onPlayNextMovie,
 }: VideoPlayerModalProps) {
-  const { user, syncProgress, notify } = useAuth();
+  const { user, syncProgress, notify, updatePreferences } = useAuth();
   const {
     requestAdPlacement,
     trackImpression,
@@ -78,9 +83,6 @@ export function VideoPlayerModal({
     () => (episode ? episode.subtitles : movie.subtitles),
     [episode, movie]
   );
-
-  const introStart = episode ? episode.introStartSec : movie.introStartSec;
-  const introEnd = episode ? episode.introEndSec : movie.introEndSec;
 
   const embedServers = useMemo(() => {
     if (episode && Array.isArray(episode.embedServers) && episode.embedServers.length > 0) {
@@ -121,6 +123,19 @@ export function VideoPlayerModal({
   const [controlsVisible, setControlsVisible] = useState(true);
   const [nextCountdown, setNextCountdown] = useState<number | null>(null);
   const [streamError, setStreamError] = useState('');
+
+  const [autoPlayNext, setAutoPlayNext] = useState<boolean>(() => {
+    return user?.preferences.autoplayNext ?? true;
+  });
+
+  const toggleAutoPlayNext = useCallback(() => {
+    setAutoPlayNext((prev) => {
+      const next = !prev;
+      void updatePreferences({ autoplayNext: next });
+      notify(`Auto-Next is now ${next ? 'Enabled' : 'Disabled'}`, 'info');
+      return next;
+    });
+  }, [notify, updatePreferences]);
 
   // Video Pre-Roll & Mid-Roll Ad State
   const [activeVideoAd, setActiveVideoAd] = useState<{
@@ -389,24 +404,26 @@ export function VideoPlayerModal({
     };
   }, [activeVideoAd, handleClose, toggleFullscreen, togglePlay]);
 
-  // Next episode countdown timer
+  // Next episode or movie countdown timer
   useEffect(() => {
     if (nextCountdown === null) return;
-    if (nextCountdown <= 0 && nextEpisode && onSelectEpisode) {
-      onSelectEpisode(nextEpisode);
+    if (nextCountdown <= 0) {
+      setNextCountdown(null);
+      if (nextEpisode && onSelectEpisode) {
+        onSelectEpisode(nextEpisode);
+        return;
+      }
+      if (nextMovie && onPlayNextMovie) {
+        onPlayNextMovie(nextMovie);
+        return;
+      }
       return;
     }
     const timer = window.setTimeout(() => {
       setNextCountdown((prev) => (prev !== null ? prev - 1 : null));
     }, 1000);
     return () => window.clearTimeout(timer);
-  }, [nextCountdown, nextEpisode, onSelectEpisode]);
-
-  const showSkipIntro =
-    !activeVideoAd &&
-    introEnd > introStart &&
-    currentTime >= introStart &&
-    currentTime <= introEnd;
+  }, [nextCountdown, nextEpisode, nextMovie, onSelectEpisode, onPlayNextMovie]);
 
   return (
     <div
@@ -417,25 +434,26 @@ export function VideoPlayerModal({
     >
       {/* Top Overlay Header */}
       <div
-        className={`absolute top-0 inset-x-0 z-20 p-4 sm:p-6 bg-gradient-to-b from-black/85 to-transparent flex items-center justify-between transition-opacity duration-200 ${controlsVisible || !isPlaying || activeVideoAd
+        className={`absolute top-0 inset-x-0 z-20 p-4 sm:p-6 bg-gradient-to-b from-black/90 via-black/75 to-transparent flex flex-wrap items-center justify-between gap-3 transition-opacity duration-200 ${
+          controlsVisible || !isPlaying || activeVideoAd
             ? 'opacity-100'
             : 'opacity-0 pointer-events-none'
-          }`}
+        }`}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={handleClose}
-            className="h-10 px-4 rounded-xl glass-btn text-white inline-flex items-center gap-2 text-sm font-medium cursor-pointer shadow-md"
+            className="h-10 px-4 rounded-xl glass-btn text-white inline-flex items-center gap-2 text-sm font-medium cursor-pointer shadow-md shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Exit Player</span>
           </button>
-          <div>
-            <h2 className="font-display text-base sm:text-lg font-bold text-white">
+          <div className="min-w-0">
+            <h2 className="font-display text-base sm:text-lg font-bold text-white truncate max-w-[200px] sm:max-w-xs md:max-w-md">
               {movie.title}
             </h2>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-300 truncate">
               {episode
                 ? `S${episode.seasonNumber} E${episode.episodeNumber} · ${episode.title}`
                 : `${movie.releaseYear} · ${movie.licenseLabel}`}
@@ -443,9 +461,9 @@ export function VideoPlayerModal({
           </div>
         </div>
 
-        {embedServers.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto max-w-sm sm:max-w-xl py-1">
-            <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          {embedServers.length > 0 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto max-w-xs sm:max-w-md py-1">
               {mediaAssets.length > 0 && (
                 <button
                   type="button"
@@ -453,10 +471,11 @@ export function VideoPlayerModal({
                     triggerDirectAd({ source: 'player_direct_stream' });
                     setActiveServerIndex(-1);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${activeServerIndex === -1
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
+                    activeServerIndex === -1
                       ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)]'
                       : 'glass-btn text-slate-300 hover:text-white'
-                    }`}
+                  }`}
                 >
                   Direct Stream
                 </button>
@@ -470,22 +489,72 @@ export function VideoPlayerModal({
                     setActiveServerIndex(idx);
                     setIsPlaying(false);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${activeServerIndex === idx
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
+                    activeServerIndex === idx
                       ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)]'
                       : 'glass-btn text-slate-300 hover:text-white'
-                    }`}
+                  }`}
                 >
                   {server.name}
                 </button>
               ))}
             </div>
-          </div>
-        )}
+          )}
 
-        <div className="hidden sm:flex items-center gap-4 text-xs text-slate-300">
-          <span>Space: Play/Pause</span>
-          <span>F: Fullscreen</span>
-          <span>M: Mute</span>
+          {/* Auto-Next Preference Toggle Button */}
+          <button
+            type="button"
+            onClick={toggleAutoPlayNext}
+            className={`h-9 px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
+              autoPlayNext
+                ? 'border-[#FFC400]/60 bg-[#FFC400]/15 text-[#FFC400] shadow-[0_0_10px_rgba(255,196,0,0.2)]'
+                : 'border-white/15 bg-white/5 text-slate-400 hover:text-slate-200'
+            }`}
+            title={
+              autoPlayNext
+                ? 'Auto-Next is active (will automatically queue/play next title)'
+                : 'Click to enable Auto-Next'
+            }
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                autoPlayNext ? 'bg-[#FFC400] animate-pulse' : 'bg-slate-500'
+              }`}
+            />
+            <span className="hidden sm:inline">Auto-Next</span>
+            <span>{autoPlayNext ? 'ON' : 'OFF'}</span>
+          </button>
+
+          {/* Top Bar Quick Action: Next Episode or Next Movie */}
+          {nextEpisode && onSelectEpisode ? (
+            <button
+              type="button"
+              onClick={() => {
+                triggerDirectAd({ source: 'player_server_switch' });
+                onSelectEpisode(nextEpisode);
+              }}
+              className="h-9 px-3.5 rounded-xl bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] text-xs font-bold inline-flex items-center gap-1.5 shadow-md cursor-pointer whitespace-nowrap transition-transform active:scale-95"
+              title={`Play Next Episode: S${nextEpisode.seasonNumber} E${nextEpisode.episodeNumber} · ${nextEpisode.title}`}
+            >
+              <SkipForward className="w-3.5 h-3.5 fill-current" />
+              <span>Next Ep (S{nextEpisode.seasonNumber}:E{nextEpisode.episodeNumber})</span>
+            </button>
+          ) : nextMovie && onPlayNextMovie ? (
+            <button
+              type="button"
+              onClick={() => {
+                triggerDirectAd({ source: 'player_server_switch' });
+                onPlayNextMovie(nextMovie);
+              }}
+              className="h-9 px-3.5 rounded-xl bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] text-xs font-bold inline-flex items-center gap-1.5 shadow-md cursor-pointer whitespace-nowrap transition-transform active:scale-95"
+              title={`Play Next Movie: ${nextMovie.title}`}
+            >
+              <SkipForward className="w-3.5 h-3.5 fill-current" />
+              <span className="hidden sm:inline">Next Movie:</span>
+              <span className="sm:hidden">Next:</span>
+              <span>{nextMovie.title.length > 15 ? nextMovie.title.slice(0, 13) + '…' : nextMovie.title}</span>
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -531,12 +600,12 @@ export function VideoPlayerModal({
             }}
             onEnded={() => {
               flushProgress();
-              if (
-                nextEpisode &&
-                onSelectEpisode &&
-                (user?.preferences.autoplayNext ?? true)
-              ) {
-                setNextCountdown(5);
+              if (autoPlayNext) {
+                if (nextEpisode && onSelectEpisode) {
+                  setNextCountdown(5);
+                } else if (nextMovie && onPlayNextMovie) {
+                  setNextCountdown(5);
+                }
               }
             }}
             onError={() =>
@@ -677,43 +746,115 @@ export function VideoPlayerModal({
           </div>
         )}
 
-        {/* Skip Intro Button */}
-        {showSkipIntro && (
-          <button
-            type="button"
-            onClick={() => {
-              if (videoRef.current) {
-                videoRef.current.currentTime = introEnd + 0.5;
+        {/* Floating Up Next Quick Pill for Embed Server Mode */}
+        {activeServerIndex >= 0 && !activeVideoAd && (nextEpisode || nextMovie) && (
+          <div className="absolute right-4 bottom-6 z-20 pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => {
+                triggerDirectAd({ source: 'player_server_switch' });
+                if (nextEpisode && onSelectEpisode) {
+                  onSelectEpisode(nextEpisode);
+                } else if (nextMovie && onPlayNextMovie) {
+                  onPlayNextMovie(nextMovie);
+                }
+              }}
+              className="group h-11 px-4 rounded-xl border border-[#FFC400]/50 bg-[#080B18]/90 hover:bg-[#FFC400] text-white hover:text-[#080B18] backdrop-blur-md shadow-2xl inline-flex items-center gap-2.5 transition-all cursor-pointer"
+              title={
+                nextEpisode
+                  ? `Next Episode: S${nextEpisode.seasonNumber} E${nextEpisode.episodeNumber} · ${nextEpisode.title}`
+                  : `Next Movie: ${nextMovie?.title}`
               }
-            }}
-            className="absolute right-6 bottom-28 z-20 h-11 px-5 rounded-xl border border-white/25 bg-black/80 hover:bg-[#FFC400] hover:text-[#080B18] text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-          >
-            <FastForward className="w-4 h-4" />
-            <span>Skip Intro</span>
-          </button>
+            >
+              <SkipForward className="w-4 h-4 text-[#FFC400] group-hover:text-[#080B18] transition-colors fill-current" />
+              <div className="text-left text-xs">
+                <p className="text-[10px] uppercase font-bold tracking-wider text-[#FFC400] group-hover:text-[#080B18]">
+                  {nextEpisode ? 'Next Episode' : 'Next Movie'}
+                </p>
+                <p className="font-semibold truncate max-w-[140px] sm:max-w-[200px]">
+                  {nextEpisode
+                    ? `S${nextEpisode.seasonNumber} E${nextEpisode.episodeNumber} · ${nextEpisode.title}`
+                    : nextMovie?.title}
+                </p>
+              </div>
+            </button>
+          </div>
         )}
 
-        {/* Next Episode Prompt */}
-        {nextCountdown !== null && nextEpisode && onSelectEpisode && !activeVideoAd && (
-          <div className="absolute right-6 bottom-28 z-20 rounded-2xl border border-white/15 bg-[#111827]/95 p-5 max-w-xs space-y-3 shadow-2xl">
-            <p className="text-xs font-semibold text-[#FFC400] font-mono tabular-nums">
-              Next Episode in {nextCountdown}s
-            </p>
-            <h4 className="font-display text-base font-bold text-white">
-              {nextEpisode.title}
-            </h4>
-            <div className="flex items-center gap-2">
+        {/* Next Episode / Next Movie Auto-Countdown Prompt */}
+        {nextCountdown !== null && !activeVideoAd && (
+          <div className="absolute right-4 sm:right-6 bottom-24 sm:bottom-28 z-30 rounded-2xl border border-[#FFC400]/30 bg-[#0c1021]/95 backdrop-blur-xl p-4 sm:p-5 max-w-sm w-full space-y-3.5 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFC400] animate-ping" />
+                <p className="text-xs font-bold text-[#FFC400] font-mono tabular-nums tracking-wide">
+                  {nextEpisode ? 'UP NEXT EPISODE' : 'UP NEXT MOVIE'} IN {nextCountdown}s
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => onSelectEpisode(nextEpisode)}
-                className="h-9 px-4 rounded-lg bg-[#FFC400] text-[#080B18] text-xs font-semibold cursor-pointer"
+                onClick={() => setNextCountdown(null)}
+                className="text-xs text-slate-400 hover:text-white px-2 py-0.5 rounded cursor-pointer"
               >
-                Play Now
+                Dismiss
+              </button>
+            </div>
+
+            {nextEpisode ? (
+              <div className="flex items-center gap-3">
+                <div className="w-14 h-12 rounded-lg bg-[#1a2238] flex items-center justify-center shrink-0 border border-white/10">
+                  <Play className="w-5 h-5 text-[#FFC400] fill-current" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold text-[#FFC400]">
+                    Season {nextEpisode.seasonNumber} · Episode {nextEpisode.episodeNumber}
+                  </p>
+                  <h4 className="font-display text-sm font-bold text-white truncate">
+                    {nextEpisode.title}
+                  </h4>
+                </div>
+              </div>
+            ) : nextMovie ? (
+              <div className="flex items-center gap-3">
+                <SmartImage
+                  src={nextMovie.posterUrl}
+                  alt={nextMovie.title}
+                  className="w-12 h-16 rounded-lg object-cover shrink-0 border border-white/10 shadow-md"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold text-[#FFC400]">
+                    {nextMovie.releaseYear} · {nextMovie.genres.slice(0, 2).join(', ')}
+                  </p>
+                  <h4 className="font-display text-sm font-bold text-white truncate">
+                    {nextMovie.title}
+                  </h4>
+                  <p className="text-[11px] text-slate-400">
+                    ★ {nextMovie.imdbRating?.toFixed(1) || '8.5'} Rating
+                  </p>
+                </div>
+              </div>
+            ) : null}
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setNextCountdown(null);
+                  if (nextEpisode && onSelectEpisode) {
+                    onSelectEpisode(nextEpisode);
+                  } else if (nextMovie && onPlayNextMovie) {
+                    onPlayNextMovie(nextMovie);
+                  }
+                }}
+                className="flex-1 h-9 px-4 rounded-xl bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-lg transition-transform active:scale-95"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Play Now</span>
               </button>
               <button
                 type="button"
                 onClick={() => setNextCountdown(null)}
-                className="h-9 px-3 rounded-lg border border-white/15 text-xs text-slate-300 cursor-pointer"
+                className="h-9 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
@@ -813,16 +954,25 @@ export function VideoPlayerModal({
                 />
               </div>
 
-              {nextEpisode && onSelectEpisode && (
+              {nextEpisode && onSelectEpisode ? (
                 <button
                   type="button"
                   onClick={() => onSelectEpisode(nextEpisode)}
-                  className="h-9 px-3 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-xs font-medium text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  className="h-9 px-3 rounded-lg border border-[#FFC400]/40 bg-[#FFC400]/10 hover:bg-[#FFC400] hover:text-[#080B18] text-xs font-semibold text-[#FFC400] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <SkipForward className="w-3.5 h-3.5 text-[#FFC400]" />
+                  <SkipForward className="w-3.5 h-3.5 fill-current" />
                   <span>Next Episode</span>
                 </button>
-              )}
+              ) : nextMovie && onPlayNextMovie ? (
+                <button
+                  type="button"
+                  onClick={() => onPlayNextMovie(nextMovie)}
+                  className="h-9 px-3 rounded-lg border border-[#FFC400]/40 bg-[#FFC400]/10 hover:bg-[#FFC400] hover:text-[#080B18] text-xs font-semibold text-[#FFC400] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <SkipForward className="w-3.5 h-3.5 fill-current" />
+                  <span>Next Movie</span>
+                </button>
+              ) : null}
             </div>
 
             <div className="relative flex items-center gap-2">

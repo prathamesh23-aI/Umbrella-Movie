@@ -339,6 +339,35 @@ function UmbrellaAppShell() {
     return catalog.allItems.filter((m) => isPlayable(m));
   }, [catalog, isPlayable]);
 
+  const handlePlayNextMovie = useCallback(
+    (nextM: MovieItem) => {
+      handlePlayMovie(nextM, undefined, 0, 0);
+    },
+    [handlePlayMovie]
+  );
+
+  const nextMovie = useMemo(() => {
+    if (!playerState?.movie || !catalog?.allItems) return undefined;
+    const current = playerState.movie;
+    const pool = playableMovies.length > 0 ? playableMovies : catalog.allItems;
+    const candidates = pool
+      .filter(
+        (m) =>
+          m.id !== current.id &&
+          m.slug !== 'jailer-2' &&
+          m.slug !== 'ramayana-rise-of-a-legend'
+      )
+      .map((candidate) => {
+        const sharedGenres =
+          candidate.genres?.filter((g) => current.genres?.includes(g)).length || 0;
+        const sameType = candidate.type === current.type ? 5 : 0;
+        const score = sharedGenres * 10 + sameType + (candidate.imdbRating || 0);
+        return { candidate, score };
+      })
+      .sort((a, b) => b.score - a.score);
+    return candidates[0]?.candidate;
+  }, [playerState?.movie, catalog?.allItems, playableMovies]);
+
   const filteredMoviesSection = useMemo(() => {
     if (!catalog || !Array.isArray(catalog.allItems)) return [];
     let list = catalog.allItems;
@@ -768,12 +797,14 @@ function UmbrellaAppShell() {
           episode={playerState.episode}
           initialPositionSec={playerState.initialPositionSec}
           initialServerIndex={playerState.initialServerIndex}
+          nextMovie={nextMovie}
           onClose={() => setPlayerState(null)}
           onSelectEpisode={(ep) =>
             setPlayerState((prev) =>
               prev ? { ...prev, episode: ep, initialPositionSec: 0 } : null
             )
           }
+          onPlayNextMovie={handlePlayNextMovie}
         />
         </Suspense>
       )}
