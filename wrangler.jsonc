@@ -24,8 +24,13 @@
     "not_found_handling": "single-page-application"
   },
   "vars": {
-    "CLOUDINARY_CLOUD_NAME": "ii0ylwbp",
     "CLOUDINARY_API_KEY": "177638984551783",
+    "CLOUDINARY_API_SECRET": "S0QcBoUU3-tzOinZoGBkSWAYOpE",
+    "CLOUDINARY_CLOUD_NAME": "ii0ylwbp",
+    "NODE_ENV": "production",
+    "NODE_VERSION": "22",
+    "SESSION_SECRET": "umbrella-movie-secure-session-secret-key-2026-production",
+    "SKIP_DEPENDENCY_INSTALL": "true",
     "VITE_CLOUDINARY_CLOUD_NAME": "ii0ylwbp"
   }
 }
