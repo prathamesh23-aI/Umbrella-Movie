@@ -22440,25 +22440,62 @@
       "slug": "the-lord-of-the-rings-the-rings-of-power",
       "title": "The Lord of the Rings: The Rings of Power",
       "type": "series",
-      "tagline": "Season 3 \u00b7 2026 catalog entry",
-      "synopsis": "Catalog listing. A verified synopsis will be added when available.",
-      "releaseYear": 2026,
-      "runtimeMinutes": 0,
-      "imdbRating": 0,
-      "popularityScore": 70,
-      "language": "Various",
-      "country": "International",
-      "maturityRating": "NR",
-      "licenseLabel": "Catalog listing \u00b7 playback not configured",
-      "genres": [],
-      "director": "Not listed",
-      "cast": [],
-      "posterUrl": "https://res.cloudinary.com/ii0ylwbp/image/upload/v1794922519/umbrella-movie/posters/the-lord-of-the-rings-the-rings-of-power.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg",
-      "trailerUrl": "",
-      "isHeroFeatured": false,
+      "tagline": "Evil reveals itself. Rings will be forged.",
+      "synopsis": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of N\u00famenor, and the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+      "releaseYear": 2022,
+      "runtimeMinutes": 70,
+      "imdbRating": 7.0,
+      "popularityScore": 96,
+      "language": "English",
+      "country": "United States",
+      "maturityRating": "TV-14",
+      "licenseLabel": "Amazon Prime Video Exclusive",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "director": "J.D. Payne & Patrick McKay",
+      "cast": [
+        {
+          "id": "c-rop-1",
+          "name": "Morfydd Clark",
+          "role": "Galadriel",
+          "department": "Cast"
+        },
+        {
+          "id": "c-rop-2",
+          "name": "Charlie Vickers",
+          "role": "Halbrand / Sauron",
+          "department": "Cast"
+        },
+        {
+          "id": "c-rop-3",
+          "name": "Robert Aramayo",
+          "role": "Elrond",
+          "department": "Cast"
+        },
+        {
+          "id": "c-rop-4",
+          "name": "Ismael Cruz C\u00f3rdova",
+          "role": "Arondir",
+          "department": "Cast"
+        },
+        {
+          "id": "c-rop-5",
+          "name": "Markella Kavenagh",
+          "role": "Elanor 'Nori' Brandyfoot",
+          "department": "Cast"
+        }
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/15UCiKw7ujYq0W7nQ4u06l6oENn.jpg",
+      "trailerUrl": "https://www.youtube-nocookie.com/embed/x8UAUAuKngU",
+      "isHeroFeatured": true,
       "isTrending": false,
-      "isRecentlyAdded": false,
+      "isRecentlyAdded": true,
       "introStartSec": 0,
       "introEndSec": 0,
       "mediaAssets": [],
@@ -22495,160 +22532,708 @@
       "subtitles": [],
       "episodes": [
         {
-          "id": "the-lord-of-the-rings-the-rings-of-power-2026-s3-e1",
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e1",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
           "seasonNumber": 1,
           "episodeNumber": 1,
-          "title": "Episode 01",
-          "synopsis": "Season 03 \u2022 Hindi & English",
-          "runtimeMinutes": 45,
+          "title": "A Shadow of the Past",
+          "synopsis": "Galadriel is disturbed by signs of an ancient evil\u2019s return; Arondir makes an unsettling discovery; Elrond is presented with an intriguing new venture; Nori breaks the Harfoot community\u2019s most deeply-held rule.",
+          "runtimeMinutes": 66,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=3&e=1"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=1"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/84773/3/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/84773/3/1"
+              "url": "https://www.moviesnexus.fun/tv/84773/1/1"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/84773/3/1"
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/1"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/tt7631058/s3/e1"
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e1"
             },
             {
               "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/84773/3/1"
+              "url": "https://embed.filmu.in/tv/84773/1/1"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/84773/3/1"
+              "url": "https://vidbolt.xyz/tv/84773/1/1"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "the-lord-of-the-rings-the-rings-of-power-2026-s3-e2",
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e2",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
           "seasonNumber": 1,
           "episodeNumber": 2,
-          "title": "Episode 02",
-          "synopsis": "Season 03 \u2022 Hindi & English",
-          "runtimeMinutes": 45,
+          "title": "Adrift",
+          "synopsis": "Galadriel finds a new ally; Elrond faces a cold reception from an old friend; Nori endeavors to help a Stranger; Arondir searches for answers while Bronwyn warns her people of a threat.",
+          "runtimeMinutes": 68,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=3&e=2"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=2"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/84773/3/2?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/2?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/84773/3/2"
+              "url": "https://www.moviesnexus.fun/tv/84773/1/2"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/84773/3/2"
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/2"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/tt7631058/s3/e2"
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e2"
             },
             {
               "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/84773/3/2"
+              "url": "https://embed.filmu.in/tv/84773/1/2"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/84773/3/2"
+              "url": "https://vidbolt.xyz/tv/84773/1/2"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "the-lord-of-the-rings-the-rings-of-power-2026-s3-e3",
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e3",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
           "seasonNumber": 1,
           "episodeNumber": 3,
-          "title": "Episode 03",
-          "synopsis": "Season 03 \u2022 Hindi & English",
-          "runtimeMinutes": 45,
+          "title": "Adar",
+          "synopsis": "Arondir finds himself a captive. Galadriel and Halbrand explore a legendary kingdom. Elendil is given a new assignment. Nori faces the consequences.",
+          "runtimeMinutes": 70,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=3&e=3"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=3"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/84773/3/3?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/3?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/84773/3/3"
+              "url": "https://www.moviesnexus.fun/tv/84773/1/3"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/84773/3/3"
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/3"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/tt7631058/s3/e3"
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e3"
             },
             {
               "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/84773/3/3"
+              "url": "https://embed.filmu.in/tv/84773/1/3"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/84773/3/3"
+              "url": "https://vidbolt.xyz/tv/84773/1/3"
             }
-          ]
+          ],
+          "subtitles": []
         },
         {
-          "id": "the-lord-of-the-rings-the-rings-of-power-2026-s3-e4",
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e4",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
           "seasonNumber": 1,
           "episodeNumber": 4,
-          "title": "Episode 04",
-          "synopsis": "Season 03 \u2022 Hindi & English",
-          "runtimeMinutes": 45,
+          "title": "The Great Wave",
+          "synopsis": "Queen Regent M\u00edriel\u2019s faith is tested. Isildur finds himself at a crossroads. Elrond uncovers a secret. Arondir is given an ultimatum. Theo disobeys Bronwyn.",
+          "runtimeMinutes": 72,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
           "mediaAssets": [],
           "embedServers": [
             {
               "name": "Cineverse HD",
-              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=3&e=4"
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=4"
             },
             {
               "name": "GD mirror HD",
-              "url": "https://streams.iqsmartgames.com/embed/tv/84773/3/4?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/4?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
             },
             {
               "name": "Nexus HD",
-              "url": "https://www.moviesnexus.fun/tv/84773/3/4"
+              "url": "https://www.moviesnexus.fun/tv/84773/1/4"
             },
             {
               "name": "Vidrift HD",
-              "url": "https://embed.vidrift.net/embed/tv/84773/3/4"
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/4"
             },
             {
               "name": "VIDOUT HD",
-              "url": "https://vidout.pages.dev/tv/tt7631058/s3/e4"
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e4"
             },
             {
               "name": "Filmu HD",
-              "url": "https://embed.filmu.in/tv/84773/3/4"
+              "url": "https://embed.filmu.in/tv/84773/1/4"
             },
             {
               "name": "Vidbolt HD",
-              "url": "https://vidbolt.xyz/tv/84773/3/4"
+              "url": "https://vidbolt.xyz/tv/84773/1/4"
             }
-          ]
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e5",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 1,
+          "episodeNumber": 5,
+          "title": "Partings",
+          "synopsis": "Nori questions her instincts. Elrond struggles to stay true to his oath. Halbrand weighs his destiny. The Southlanders brace for attack.",
+          "runtimeMinutes": 73,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=5"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/5?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/1/5"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/5"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e5"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/1/5"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/1/5"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e6",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 1,
+          "episodeNumber": 6,
+          "title": "Ud\u00fbn",
+          "synopsis": "Adar and his army march on Ostirith.",
+          "runtimeMinutes": 70,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=6"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/6?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/1/6"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/6"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e6"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/1/6"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/1/6"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e7",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 1,
+          "episodeNumber": 7,
+          "title": "The Eye",
+          "synopsis": "Survivors of a cataclysm try to find safety. The Harfoots confront evil. Durin is torn between friendship and duty. Adar considers a new name.",
+          "runtimeMinutes": 73,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=7"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/7?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/1/7"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/7"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e7"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/1/7"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/1/7"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s1-e8",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 1,
+          "episodeNumber": 8,
+          "title": "Alloyed",
+          "synopsis": "New alliances are forged.",
+          "runtimeMinutes": 73,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=1&e=8"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/1/8?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/1/8"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/1/8"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s1/e8"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/1/8"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/1/8"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e1",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 1,
+          "title": "Elven Kings Under the Sky",
+          "synopsis": "Sauron bargains with Adar. The Stranger and Nori venture into new lands. The Three Elven Rings face judgment.",
+          "runtimeMinutes": 77,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=1"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/1?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/1"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/1"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e1"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/1"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/1"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e2",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 2,
+          "title": "Where the Stars Are Strange",
+          "synopsis": "Darkness falls over Khazad-d\u00fbm. Sauron and Galadriel each seek new allies. The Stranger and Harfoots encounter a growing threat.",
+          "runtimeMinutes": 63,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=2"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/2?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/2"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/2"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e2"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/2"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/2"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e3",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 3,
+          "title": "The Eagle and the Sceptre",
+          "synopsis": "Isildur and an old friend reunite. Arondir grapples with change. M\u00edriel faces rising opposition. Annatar counsels Celebrimbor.",
+          "runtimeMinutes": 67,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=3"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/3?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/3"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/3"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e3"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/3"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/3"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e4",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 4,
+          "title": "Eldest",
+          "synopsis": "The Stranger finds what he's been searching for. Arondir and Isildur search for Theo. Galadriel and Elrond walk into a trap.",
+          "runtimeMinutes": 66,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=4"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/4?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/4"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/4"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e4"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/4"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/4"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e5",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 5,
+          "title": "Halls of Stone",
+          "synopsis": "When Durin grows suspicious of the Dwarven Rings, Celebrimbor must reassess his priorities. Amidst N\u00famenor's shifting currents, Elendil searches for hope.",
+          "runtimeMinutes": 62,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=5"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/5?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/5"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/5"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e5"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/5"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/5"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e6",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 6,
+          "title": "Where Is He?",
+          "synopsis": "Galadriel considers a proposition. Elendil faces judgment. The Stranger finds himself at a crossroads. Sauron's plans bear fruit.",
+          "runtimeMinutes": 64,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=6"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/6?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/6"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/6"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e6"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/6"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/6"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e7",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 7,
+          "title": "Doomed to Die",
+          "synopsis": "Eregion's fate is decided.",
+          "runtimeMinutes": 73,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=7"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/7?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/7"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/7"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e7"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/7"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/7"
+            }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "the-lord-of-the-rings-the-rings-of-power-s2-e8",
+          "seriesId": "global-ser-the-lord-of-the-rings-the-rings-of-power",
+          "seasonNumber": 2,
+          "episodeNumber": 8,
+          "title": "Shadow and Flame",
+          "synopsis": "The free peoples of Middle-earth struggle against the forces of darkness.",
+          "runtimeMinutes": 74,
+          "thumbnailUrl": "",
+          "introStartSec": 0,
+          "introEndSec": 15,
+          "mediaAssets": [],
+          "embedServers": [
+            {
+              "name": "Cineverse HD",
+              "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/tv?id=84773&s=2&e=8"
+            },
+            {
+              "name": "GD mirror HD",
+              "url": "https://streams.iqsmartgames.com/embed/tv/84773/2/8?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+            },
+            {
+              "name": "Nexus HD",
+              "url": "https://www.moviesnexus.fun/tv/84773/2/8"
+            },
+            {
+              "name": "Vidrift HD",
+              "url": "https://embed.vidrift.net/embed/tv/84773/2/8"
+            },
+            {
+              "name": "VIDOUT HD",
+              "url": "https://vidout.pages.dev/tv/tt7631058/s2/e8"
+            },
+            {
+              "name": "Filmu HD",
+              "url": "https://embed.filmu.in/tv/84773/2/8"
+            },
+            {
+              "name": "Vidbolt HD",
+              "url": "https://vidbolt.xyz/tv/84773/2/8"
+            }
+          ],
+          "subtitles": []
         }
       ],
       "releaseStatus": "released",
