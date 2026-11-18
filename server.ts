@@ -306,7 +306,19 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       ...m,
       episodeCount: m.episodes ? m.episodes.length : 0,
     }));
-    const lightHero = profileVisible.filter((m) => m.isHeroFeatured).map(toCatalogCard);
+    const lightHero = profileVisible
+      .filter((m) => m.isHeroFeatured)
+      .sort((a, b) => {
+        if (a.heroRank && b.heroRank) return a.heroRank - b.heroRank;
+        if (a.heroRank) return -1;
+        if (b.heroRank) return 1;
+        if (a.recentUpdateRank && b.recentUpdateRank) return a.recentUpdateRank - b.recentUpdateRank;
+        if (a.recentUpdateRank) return -1;
+        if (b.recentUpdateRank) return 1;
+        return (b.popularityScore || 0) - (a.popularityScore || 0);
+      })
+      .slice(0, 16)
+      .map(toCatalogCard);
     const lightTrending = profileVisible
       .filter((m) => m.isTrending)
       .sort((a, b) => b.popularityScore - a.popularityScore)
@@ -318,8 +330,17 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       .map(toCatalogCard);
     const lightRecentlyAdded = profileVisible
       .filter((m) => m.isRecentlyAdded)
-      .sort((a, b) => b.releaseYear - a.releaseYear)
-      .slice(0, 30)
+      .sort((a, b) => {
+        const aRank = a.heroRank || a.recentUpdateRank || 9999;
+        const bRank = b.heroRank || b.recentUpdateRank || 9999;
+        if (aRank !== bRank) return aRank - bRank;
+        const aServers = a.embedServers && a.embedServers.length > 0 ? 1 : 0;
+        const bServers = b.embedServers && b.embedServers.length > 0 ? 1 : 0;
+        if (bServers !== aServers) return bServers - aServers;
+        if ((b.releaseYear || 0) !== (a.releaseYear || 0)) return (b.releaseYear || 0) - (a.releaseYear || 0);
+        return (b.popularityScore || 0) - (a.popularityScore || 0);
+      })
+      .slice(0, 36)
       .map(toCatalogCard);
     const lightTopRated = [...profileVisible]
       .sort((a, b) => b.imdbRating - a.imdbRating)
