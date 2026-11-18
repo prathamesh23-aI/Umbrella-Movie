@@ -32,6 +32,7 @@ export function SearchOverlay({
   onPlayMovie,
 }: SearchOverlayProps) {
   const [query, setQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'movie' | 'series'>('all');
   const [genre, setGenre] = useState(initialGenre);
   const [year, setYear] = useState<number>(0);
   const [minRating, setMinRating] = useState<number>(0);
@@ -61,6 +62,7 @@ export function SearchOverlay({
       try {
         const res = await api.getCatalog({
           q: query.trim() || undefined,
+          type: typeFilter !== 'all' ? typeFilter : undefined,
           genre: genre !== 'All' ? genre : undefined,
           year: year || undefined,
           minRating: minRating || undefined,
@@ -69,7 +71,8 @@ export function SearchOverlay({
           sort,
         });
         if (active) {
-          setResults(res.allItems);
+          const list = typeFilter !== 'all' ? res.allItems.filter((m) => m.type === typeFilter) : res.allItems;
+          setResults(list);
         }
       } catch (err) {
         console.error('Search failed:', err);
@@ -82,7 +85,7 @@ export function SearchOverlay({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [open, query, genre, year, minRating, language, letter, sort]);
+  }, [open, query, typeFilter, genre, year, minRating, language, letter, sort]);
 
   useEffect(() => {
     if (!open) return;
@@ -230,6 +233,17 @@ export function SearchOverlay({
             <SlidersHorizontal className="w-4 h-4 text-[#FFC400]" />
             <span>Filters</span>
           </div>
+
+          <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value as 'all' | 'movie' | 'series')}
+            aria-label="Filter by format"
+            className="h-9 px-3 rounded-lg border border-white/10 bg-[#080B18] text-xs sm:text-sm text-white focus:border-[#FFC400] focus:outline-none"
+          >
+            <option value="all">All Formats</option>
+            <option value="movie">🎬 Movies</option>
+            <option value="series">📺 Web Series</option>
+          </select>
 
           <select
             value={genre}

@@ -118,6 +118,7 @@ function UmbrellaAppShell() {
   const [selectedGenreTab, setSelectedGenreTab] = useState('All');
   const [selectedLanguage, setSelectedLanguage] = useState('All');
   const [selectedRegion, setSelectedRegion] = useState('All');
+  const [selectedTypeFilter, setSelectedTypeFilter] = useState<'all' | 'movie' | 'series'>('all');
   const [selectedCollectionId, setSelectedCollectionId] = useState<string | null>(null);
   const [catalogSort, setCatalogSort] = useState<
     'default' | 'popular' | 'rating' | 'newest' | 'oldest' | 'title' | 'recent'
@@ -136,6 +137,7 @@ function UmbrellaAppShell() {
     setCatalogPageSize(48);
   }, [
     activeSection,
+    selectedTypeFilter,
     selectedGenreTab,
     selectedLanguage,
     selectedRegion,
@@ -230,6 +232,13 @@ function UmbrellaAppShell() {
       if (section === 'dashboard') {
         setDashboardTab('library');
       }
+      if (section === 'movies') {
+        setSelectedTypeFilter('movie');
+      } else if (section === 'series') {
+        setSelectedTypeFilter('series');
+      } else {
+        setSelectedTypeFilter('all');
+      }
       if (section === 'coming-soon') {
         window.location.hash = '#coming-soon';
       } else if (window.location.hash === '#coming-soon') {
@@ -253,6 +262,7 @@ function UmbrellaAppShell() {
     setActiveSection('movies');
     setCatalogQuery('');
     setSelectedLetter('All');
+    setSelectedTypeFilter('all');
     setSelectedGenreTab(genre);
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -267,6 +277,7 @@ function UmbrellaAppShell() {
     setActiveSection('movies');
     setCatalogQuery('');
     setSelectedLetter('All');
+    setSelectedTypeFilter('all');
     setSelectedGenreTab('All');
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -281,6 +292,7 @@ function UmbrellaAppShell() {
     setActiveSection('movies');
     setCatalogQuery('');
     setSelectedLetter('All');
+    setSelectedTypeFilter('all');
     setSelectedGenreTab('All');
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -467,7 +479,13 @@ function UmbrellaAppShell() {
   const filteredMoviesSection = useMemo(() => {
     if (!catalog || !Array.isArray(catalog.allItems)) return [];
     let list = catalog.allItems;
-    if (activeSection === 'movies' && !facetBrowse) {
+
+    // Content Type Filter (All / Movies / Web Series)
+    if (selectedTypeFilter === 'movie') {
+      list = list.filter((m) => m.type === 'movie');
+    } else if (selectedTypeFilter === 'series') {
+      list = list.filter((m) => m.type === 'series');
+    } else if (activeSection === 'movies' && !facetBrowse) {
       list = list.filter((m) => m.type === 'movie');
     } else if (activeSection === 'series' && !facetBrowse) {
       list = list.filter((m) => m.type === 'series');
@@ -562,6 +580,7 @@ function UmbrellaAppShell() {
   }, [
     catalog,
     activeSection,
+    selectedTypeFilter,
     selectedGenreTab,
     selectedLanguage,
     selectedRegion,
@@ -685,7 +704,7 @@ function UmbrellaAppShell() {
               onSelectMovie={openMovieDetail}
             />
 
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 -mt-6 sm:-mt-12 relative z-20 pb-20 space-y-12">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6 relative z-10 pb-20 space-y-12">
               {/* Row 1: Netflix Iconic Top 10 Row */}
               {top10Row.length > 0 && (
                 <SwimlaneRow
@@ -871,6 +890,10 @@ function UmbrellaAppShell() {
                     ? catalog.collections.find((collection) => collection.id === selectedCollectionId)?.title || 'Collection'
                     : selectedGenreTab !== 'All'
                     ? `${selectedGenreTab} Titles`
+                    : selectedTypeFilter === 'movie'
+                    ? 'Movies'
+                    : selectedTypeFilter === 'series'
+                    ? 'Web Series & TV Shows'
                     : activeSection === 'movies'
                     ? 'Movies'
                     : activeSection === 'series'
@@ -883,6 +906,11 @@ function UmbrellaAppShell() {
                 </h1>
                 <p className="text-xs text-slate-400 mt-1.5 flex flex-wrap items-center gap-2">
                   <span>Showing <strong className="text-white font-medium">{filteredMoviesSection.length}</strong> titles</span>
+                  {selectedTypeFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-[#FFC400]/20 text-[#FFC400] font-semibold text-[11px]">
+                      Format: {selectedTypeFilter === 'movie' ? '🎬 Movies' : '📺 Web Series'}
+                    </span>
+                  )}
                   {selectedLetter !== 'All' && (
                     <span className="px-2 py-0.5 rounded-md bg-[#FFC400]/20 text-[#FFC400] font-semibold text-[11px]">
                       Index: {selectedLetter}
@@ -975,6 +1003,32 @@ function UmbrellaAppShell() {
             {/* Interactive Filter & Sort Controls */}
             {activeSection !== 'watchlist' && (
               <div className="p-4 sm:p-5 rounded-2xl bg-[#111827]/50 border border-white/[0.08] space-y-3.5">
+                {/* Content Type / Format Filter */}
+                <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-white/[0.08]">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFC400] min-w-16">
+                    Format
+                  </span>
+                  {[
+                    { key: 'all', label: 'All Titles' },
+                    { key: 'movie', label: '🎬 Movies' },
+                    { key: 'series', label: '📺 Web Series' },
+                  ].map((typeOption) => (
+                    <button
+                      key={typeOption.key}
+                      type="button"
+                      onClick={() => setSelectedTypeFilter(typeOption.key as 'all' | 'movie' | 'series')}
+                      aria-pressed={selectedTypeFilter === typeOption.key}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        selectedTypeFilter === typeOption.key
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold scale-[1.02]'
+                          : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white hover:border-white/30'
+                      }`}
+                    >
+                      {typeOption.label}
+                    </button>
+                  ))}
+                </div>
+
                 {/* Genre Filter */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
@@ -1071,6 +1125,7 @@ function UmbrellaAppShell() {
                   ))}
 
                   {(catalogQuery ||
+                    selectedTypeFilter !== 'all' ||
                     selectedLetter !== 'All' ||
                     selectedGenreTab !== 'All' ||
                     selectedLanguage !== 'All' ||
@@ -1081,6 +1136,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => {
                         setCatalogQuery('');
+                        setSelectedTypeFilter('all');
                         setSelectedLetter('All');
                         setSelectedGenreTab('All');
                         setSelectedLanguage('All');
@@ -1129,6 +1185,7 @@ function UmbrellaAppShell() {
                     type="button"
                     onClick={() => {
                       setCatalogQuery('');
+                      setSelectedTypeFilter('all');
                       setSelectedLetter('All');
                       setSelectedGenreTab('All');
                       setSelectedLanguage('All');

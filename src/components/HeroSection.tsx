@@ -59,7 +59,7 @@ export function HeroSection({
       </div>
 
       {/* Hero Content (Netflix Billboard Style) */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-12 sm:pb-16 pt-32">
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-10 sm:pb-14 pt-28 sm:pt-36 flex flex-col justify-end">
         <div className="max-w-2xl space-y-4">
           {/* Top Pill / Badge */}
           <div className="flex items-center gap-2.5">
@@ -139,62 +139,76 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Right Edge: Maturity Rating + Sound / Pause Control */}
-        <div className="absolute right-4 sm:right-8 bottom-16 hidden sm:flex items-center gap-3 z-10">
-          <button
-            type="button"
-            onClick={() => setIsPaused((paused) => !paused)}
-            className="w-10 h-10 rounded-full border border-white/40 hover:border-white bg-black/50 text-white flex items-center justify-center backdrop-blur-md transition active:scale-95 cursor-pointer"
-            aria-label={isPaused ? 'Resume featured billboard' : 'Pause featured billboard'}
-          >
-            {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-          </button>
-          <div className="border-l-2 border-white/60 bg-black/40 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-white tracking-wider">
-            {current.maturityRating || '16+'}
-          </div>
-        </div>
-
-        {/* Slide Indicators */}
-        {items.length > 1 && (
-          <div className="mt-8 flex items-center justify-between">
+        {/* Bottom Slide Controls Bar (Arrow Buttons in Bottom Right Corner) */}
+        <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 z-30">
+          {/* Left: Slide Indicators */}
+          {items.length > 1 ? (
             <div className="flex items-center gap-1.5">
-              {items.slice(0, 8).map((item, idx) => (
+              {items.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  aria-label={`Slide ${idx + 1}`}
-                  className={`h-1 rounded-full transition-all cursor-pointer ${
+                  aria-label={`Show featured title ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     idx === activeIndex
-                      ? 'w-8 bg-[#E50914]'
-                      : 'w-3 bg-white/30 hover:bg-white/50'
+                      ? 'w-8 sm:w-10 bg-[#E50914]'
+                      : 'w-3 sm:w-4 bg-white/30 hover:bg-white/60'
                   }`}
                 />
               ))}
             </div>
+          ) : <div />}
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIndex((prev) => (prev - 1 + items.length) % items.length)
-                }
-                className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center transition cursor-pointer"
-                aria-label="Previous"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveIndex((prev) => (prev + 1) % items.length)}
-                className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center transition cursor-pointer"
-                aria-label="Next"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+          {/* Bottom Right Corner: Navigation Arrows, Pause & Maturity */}
+          <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev - 1 + items.length) % items.length)
+                  }
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/30 hover:border-white bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer backdrop-blur-md shadow-lg"
+                  aria-label="Previous Featured Slide"
+                  title="Previous Slide"
+                >
+                  <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev + 1) % items.length)
+                  }
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/30 hover:border-white bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer backdrop-blur-md shadow-lg"
+                  aria-label="Next Featured Slide"
+                  title="Next Slide"
+                >
+                  <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((paused) => !paused)}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/30 hover:border-white bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer backdrop-blur-md shadow-lg"
+                  aria-label={isPaused ? 'Resume auto-sliding' : 'Pause auto-sliding'}
+                  title={isPaused ? 'Resume Carousel' : 'Pause Carousel'}
+                >
+                  {isPaused ? (
+                    <Play className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-white ml-0.5" />
+                  ) : (
+                    <Pause className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-white" />
+                  )}
+                </button>
+              </>
+            )}
+
+            <div className="border-l-2 border-[#E50914] bg-black/60 backdrop-blur-md px-3.5 py-2 text-xs font-bold text-white tracking-wider rounded-r shadow-lg select-none">
+              {current.maturityRating || '16+'}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
