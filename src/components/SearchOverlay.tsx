@@ -16,6 +16,13 @@ interface SearchOverlayProps {
 
 const RECENT_KEY = 'umbrella_recent_searches';
 
+const ALPHABET_INDEX = [
+  'All',
+  '#',
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+];
+
 export function SearchOverlay({
   open,
   initialGenre = 'All',
@@ -29,6 +36,7 @@ export function SearchOverlay({
   const [year, setYear] = useState<number>(0);
   const [minRating, setMinRating] = useState<number>(0);
   const [language, setLanguage] = useState('All');
+  const [letter, setLetter] = useState('All');
   const [sort, setSort] = useState<'popular' | 'rating' | 'newest' | 'oldest' | 'title'>('popular');
   const [results, setResults] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -57,6 +65,7 @@ export function SearchOverlay({
           year: year || undefined,
           minRating: minRating || undefined,
           language: language !== 'All' ? language : undefined,
+          letter: letter !== 'All' ? letter : undefined,
           sort,
         });
         if (active) {
@@ -73,7 +82,7 @@ export function SearchOverlay({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [open, query, genre, year, minRating, language, sort]);
+  }, [open, query, genre, year, minRating, language, letter, sort]);
 
   useEffect(() => {
     if (!open) return;
@@ -299,7 +308,7 @@ export function SearchOverlay({
             <option value="title">Sort: Title (A - Z)</option>
           </select>
 
-          {(query || genre !== 'All' || year > 0 || minRating > 0 || language !== 'All') && (
+          {(query || genre !== 'All' || year > 0 || minRating > 0 || language !== 'All' || letter !== 'All') && (
             <button
               type="button"
               onClick={() => {
@@ -308,10 +317,45 @@ export function SearchOverlay({
                 setYear(0);
                 setMinRating(0);
                 setLanguage('All');
+                setLetter('All');
               }}
-              className="h-9 px-3 rounded-lg text-xs font-medium text-[#FFC400] hover:underline cursor-pointer"
+              className="h-9 px-3 rounded-lg text-xs font-semibold text-[#FFC400] hover:underline cursor-pointer"
             >
-              Reset
+              Reset Filters
+            </button>
+          )}
+        </div>
+
+        {/* A–Z Alphabet Index Navigation Bar */}
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 p-3 rounded-2xl bg-[#080B18]/70 border border-white/10 shadow-md">
+          <span className="mr-2 text-xs font-bold uppercase tracking-wider text-[#FFC400] flex items-center gap-1.5 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFC400]" />
+            A–Z Index:
+          </span>
+          <div className="flex flex-wrap items-center gap-1">
+            {ALPHABET_INDEX.map((char) => (
+              <button
+                key={char}
+                type="button"
+                onClick={() => setLetter(char)}
+                aria-pressed={letter === char}
+                className={`min-w-6 h-6 sm:min-w-7 sm:h-7 px-1.5 rounded-md text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer ${
+                  letter === char
+                    ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-black scale-105'
+                    : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/[0.05]'
+                }`}
+              >
+                {char}
+              </button>
+            ))}
+          </div>
+          {letter !== 'All' && (
+            <button
+              type="button"
+              onClick={() => setLetter('All')}
+              className="ml-auto text-xs text-[#FFC400] hover:text-[#FFDA63] font-semibold underline px-2 py-0.5 cursor-pointer whitespace-nowrap"
+            >
+              Clear Letter ({letter})
             </button>
           )}
         </div>

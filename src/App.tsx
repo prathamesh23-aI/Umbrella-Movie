@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
 import { NativeAdBanner } from './components/NativeAdBanner';
 import { Footer, type FooterTopic } from './components/Footer';
@@ -18,9 +18,16 @@ import {
   NotificationProvider,
   useNotifications,
 } from './context/NotificationContext';
-import { api } from './lib/api';
+import { api, computeWordRelevance, matchesAlphabetLetter } from './lib/api';
 import { start5MinuteAdRefreshLoop, triggerDirectAd } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
+
+const ALPHABET_INDEX = [
+  'All',
+  '#',
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+];
 
 const ComingSoonView = lazy(() =>
   import('./components/ComingSoonView').then((module) => ({ default: module.ComingSoonView }))
@@ -106,6 +113,8 @@ function UmbrellaAppShell() {
   });
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitialGenre, setSearchInitialGenre] = useState('All');
+  const [catalogQuery, setCatalogQuery] = useState('');
+  const [selectedLetter, setSelectedLetter] = useState('All');
   const [selectedGenreTab, setSelectedGenreTab] = useState('All');
   const [selectedLanguage, setSelectedLanguage] = useState('All');
   const [selectedRegion, setSelectedRegion] = useState('All');
@@ -132,6 +141,8 @@ function UmbrellaAppShell() {
     selectedRegion,
     selectedCollectionId,
     catalogSort,
+    catalogQuery,
+    selectedLetter,
   ]);
 
   const loadCatalog = useCallback(async () => {
@@ -224,6 +235,8 @@ function UmbrellaAppShell() {
       } else if (window.location.hash === '#coming-soon') {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
+      setCatalogQuery('');
+      setSelectedLetter('All');
       setSelectedGenreTab('All');
       setSelectedLanguage('All');
       setSelectedRegion('All');
@@ -238,6 +251,8 @@ function UmbrellaAppShell() {
   const selectCatalogGenre = useCallback((genre: string) => {
     closeMovieDetail();
     setActiveSection('movies');
+    setCatalogQuery('');
+    setSelectedLetter('All');
     setSelectedGenreTab(genre);
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -250,6 +265,8 @@ function UmbrellaAppShell() {
   const selectCatalogCollection = useCallback((collectionId: string) => {
     closeMovieDetail();
     setActiveSection('movies');
+    setCatalogQuery('');
+    setSelectedLetter('All');
     setSelectedGenreTab('All');
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -262,6 +279,8 @@ function UmbrellaAppShell() {
   const selectCatalogCategory = useCallback((category: 'top_rated' | 'recent') => {
     closeMovieDetail();
     setActiveSection('movies');
+    setCatalogQuery('');
+    setSelectedLetter('All');
     setSelectedGenreTab('All');
     setSelectedLanguage('All');
     setSelectedRegion('All');
@@ -401,6 +420,11 @@ function UmbrellaAppShell() {
       list = list.filter((m) => watchlistIds.includes(m.id));
     }
 
+    // A-Z Alphabetical Index Filter
+    if (selectedLetter !== 'All') {
+      list = list.filter((m) => matchesAlphabetLetter(m.title, selectedLetter));
+    }
+
     if (selectedGenreTab !== 'All') {
       list = list.filter((m) => Array.isArray(m.genres) && m.genres.includes(selectedGenreTab));
     }
@@ -413,6 +437,21 @@ function UmbrellaAppShell() {
     if (selectedCollectionId) {
       const collection = catalog.collections.find((item) => item.id === selectedCollectionId);
       list = collection ? list.filter((movie) => collection.movieIds.includes(movie.id)) : [];
+    }
+
+    // Word-level token relevance search (e.g. "Avengers" or "Doomsday")
+    const hasQuery = Boolean(catalogQuery && catalogQuery.trim());
+    let scoredList: { movie: MovieItem; score: number }[] = [];
+
+    if (hasQuery) {
+      const q = catalogQuery.trim();
+      for (const m of list) {
+        const score = computeWordRelevance(m, q);
+        if (score > 0) {
+          scoredList.push({ movie: m, score });
+        }
+      }
+      list = scoredList.map((entry) => entry.movie);
     }
 
     const sorted = [...list];
@@ -449,6 +488,13 @@ function UmbrellaAppShell() {
           (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
       );
+    } else if (hasQuery) {
+      // Relevance sorting when query is present
+      const scoreMap = new Map(scoredList.map((e) => [e.movie.id, e.score]));
+      sorted.sort((a, b) => (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0));
+    } else if (selectedLetter !== 'All') {
+      // When browsing A-Z index and sort is default, sort alphabetically
+      sorted.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
     }
     return sorted;
   }, [
@@ -459,6 +505,8 @@ function UmbrellaAppShell() {
     selectedRegion,
     selectedCollectionId,
     catalogSort,
+    catalogQuery,
+    selectedLetter,
     facetBrowse,
     watchlistIds,
     upcomingMovies,
@@ -695,8 +743,18 @@ function UmbrellaAppShell() {
                     ? 'My Watchlist'
                     : 'Explore Titles'}
                 </h1>
-                <p className="text-xs text-slate-400 mt-1.5 flex items-center gap-2">
+                <p className="text-xs text-slate-400 mt-1.5 flex flex-wrap items-center gap-2">
                   <span>Showing <strong className="text-white font-medium">{filteredMoviesSection.length}</strong> titles</span>
+                  {selectedLetter !== 'All' && (
+                    <span className="px-2 py-0.5 rounded-md bg-[#FFC400]/20 text-[#FFC400] font-semibold text-[11px]">
+                      Index: {selectedLetter}
+                    </span>
+                  )}
+                  {catalogQuery && (
+                    <span className="px-2 py-0.5 rounded-md bg-white/10 text-white font-medium text-[11px]">
+                      Word: "{catalogQuery}"
+                    </span>
+                  )}
                   {catalogSort !== 'default' && (
                     <span className="text-[#FFC400]">
                       · Sorted by{' '}
@@ -716,127 +774,190 @@ function UmbrellaAppShell() {
                 </p>
               </div>
 
-              {/* Interactive Filter & Sort Controls */}
+              {/* In-Catalog Live Keyword / Title Search */}
               {activeSection !== 'watchlist' && (
-                <div className="space-y-3.5 max-w-2xl">
-                  {/* Genre Filter */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
-                      Genre
-                    </span>
-                    {['All', ...catalog.genres.map((g) => g.name)].map((genreName) => (
-                      <button
-                        key={genreName}
-                        type="button"
-                        onClick={() => setSelectedGenreTab(genreName)}
-                        aria-pressed={selectedGenreTab === genreName}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          selectedGenreTab === genreName
-                            ? 'bg-[#FFC400] text-[#080B18] shadow-sm'
-                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
-                        }`}
-                      >
-                        {genreName}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Language Filter */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
-                      Language
-                    </span>
-                    {availableLanguages.map((language) => (
-                      <button
-                        key={language}
-                        type="button"
-                        onClick={() => setSelectedLanguage(language)}
-                        aria-pressed={selectedLanguage === language}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          selectedLanguage === language
-                            ? 'bg-[#FFC400] text-[#080B18] shadow-sm'
-                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
-                        }`}
-                      >
-                        {language === 'All' ? 'All Languages' : language}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Region Filter */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
-                      Region
-                    </span>
-                    {availableRegions.map((region) => (
-                      <button
-                        key={region}
-                        type="button"
-                        onClick={() => setSelectedRegion(region)}
-                        aria-pressed={selectedRegion === region}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          selectedRegion === region
-                            ? 'bg-[#FFC400] text-[#080B18] shadow-sm'
-                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
-                        }`}
-                      >
-                        {region === 'All' ? 'All Regions' : region}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Sort Controls */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.08]">
-                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFC400] min-w-16">
-                      Sort By
-                    </span>
-                    {[
-                      { key: 'default', label: 'Default' },
-                      { key: 'rating', label: '★ Top Rated' },
-                      { key: 'popular', label: '🔥 Most Popular' },
-                      { key: 'newest', label: '📅 Year (Newest)' },
-                      { key: 'oldest', label: '⏳ Year (Oldest)' },
-                      { key: 'title', label: '🔤 Title (A - Z)' },
-                      { key: 'recent', label: '✨ Recently Added' },
-                    ].map((sortOption) => (
-                      <button
-                        key={sortOption.key}
-                        type="button"
-                        onClick={() => setCatalogSort(sortOption.key as any)}
-                        aria-pressed={catalogSort === sortOption.key}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          catalogSort === sortOption.key
-                            ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
-                            : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
-                        }`}
-                      >
-                        {sortOption.label}
-                      </button>
-                    ))}
-
-                    {(selectedGenreTab !== 'All' ||
-                      selectedLanguage !== 'All' ||
-                      selectedRegion !== 'All' ||
-                      catalogSort !== 'default' ||
-                      selectedCollectionId) && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedGenreTab('All');
-                          setSelectedLanguage('All');
-                          setSelectedRegion('All');
-                          setSelectedCollectionId(null);
-                          setCatalogSort('default');
-                        }}
-                        className="ml-auto text-xs font-semibold text-[#FFC400] hover:text-[#FFDA63] underline px-2 py-1 cursor-pointer"
-                      >
-                        Reset All Filters
-                      </button>
-                    )}
-                  </div>
+                <div className="relative w-full lg:max-w-md">
+                  <Search className="w-4 h-4 text-[#FFC400] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={catalogQuery}
+                    onChange={(e) => setCatalogQuery(e.target.value)}
+                    placeholder="Search by title or word (e.g. Avengers, Doomsday)..."
+                    className="w-full h-11 pl-10 pr-9 rounded-xl glass-input text-white text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#FFC400]"
+                  />
+                  {catalogQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setCatalogQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               )}
             </div>
+
+            {/* A–Z Index Navigation Bar (Page Number Style) */}
+            {activeSection !== 'watchlist' && (
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 p-3 sm:p-4 rounded-2xl bg-[#111827]/80 border border-white/10 shadow-lg">
+                <span className="mr-2 text-xs font-bold uppercase tracking-wider text-[#FFC400] flex items-center gap-1.5 shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-[#FFC400] animate-pulse" />
+                  A–Z Index:
+                </span>
+                <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                  {ALPHABET_INDEX.map((char) => (
+                    <button
+                      key={char}
+                      type="button"
+                      onClick={() => setSelectedLetter(char)}
+                      aria-pressed={selectedLetter === char}
+                      className={`min-w-7 h-7 sm:min-w-8 sm:h-8 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
+                        selectedLetter === char
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)] scale-105'
+                          : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/[0.06]'
+                      }`}
+                    >
+                      {char}
+                    </button>
+                  ))}
+                </div>
+                {selectedLetter !== 'All' && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLetter('All')}
+                    className="ml-auto text-xs text-[#FFC400] hover:text-[#FFDA63] font-semibold underline px-2 py-1 cursor-pointer whitespace-nowrap"
+                  >
+                    Clear Letter ({selectedLetter})
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Interactive Filter & Sort Controls */}
+            {activeSection !== 'watchlist' && (
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#111827]/50 border border-white/[0.08] space-y-3.5">
+                {/* Genre Filter */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                    Genre
+                  </span>
+                  {['All', ...catalog.genres.map((g) => g.name)].map((genreName) => (
+                    <button
+                      key={genreName}
+                      type="button"
+                      onClick={() => setSelectedGenreTab(genreName)}
+                      aria-pressed={selectedGenreTab === genreName}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selectedGenreTab === genreName
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
+                          : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {genreName}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Language Filter */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                    Language
+                  </span>
+                  {availableLanguages.map((language) => (
+                    <button
+                      key={language}
+                      type="button"
+                      onClick={() => setSelectedLanguage(language)}
+                      aria-pressed={selectedLanguage === language}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selectedLanguage === language
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
+                          : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {language === 'All' ? 'All Languages' : language}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Region Filter */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                    Region
+                  </span>
+                  {availableRegions.map((region) => (
+                    <button
+                      key={region}
+                      type="button"
+                      onClick={() => setSelectedRegion(region)}
+                      aria-pressed={selectedRegion === region}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selectedRegion === region
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
+                          : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {region === 'All' ? 'All Regions' : region}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Sort Controls */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.08]">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFC400] min-w-16">
+                    Sort By
+                  </span>
+                  {[
+                    { key: 'default', label: 'Default' },
+                    { key: 'rating', label: '★ Top Rated' },
+                    { key: 'popular', label: '🔥 Most Popular' },
+                    { key: 'newest', label: '📅 Year (Newest)' },
+                    { key: 'oldest', label: '⏳ Year (Oldest)' },
+                    { key: 'title', label: '🔤 Title (A - Z)' },
+                    { key: 'recent', label: '✨ Recently Added' },
+                  ].map((sortOption) => (
+                    <button
+                      key={sortOption.key}
+                      type="button"
+                      onClick={() => setCatalogSort(sortOption.key as any)}
+                      aria-pressed={catalogSort === sortOption.key}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        catalogSort === sortOption.key
+                          ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
+                          : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {sortOption.label}
+                    </button>
+                  ))}
+
+                  {(catalogQuery ||
+                    selectedLetter !== 'All' ||
+                    selectedGenreTab !== 'All' ||
+                    selectedLanguage !== 'All' ||
+                    selectedRegion !== 'All' ||
+                    catalogSort !== 'default' ||
+                    selectedCollectionId) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCatalogQuery('');
+                        setSelectedLetter('All');
+                        setSelectedGenreTab('All');
+                        setSelectedLanguage('All');
+                        setSelectedRegion('All');
+                        setSelectedCollectionId(null);
+                        setCatalogSort('default');
+                      }}
+                      className="ml-auto text-xs font-semibold text-[#FFC400] hover:text-[#FFDA63] underline px-2 py-1 cursor-pointer whitespace-nowrap"
+                    >
+                      Reset All Filters
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
             {activeSection === 'genres' && selectedGenreTab === 'All' && (
               <GenreAndCollectionsSection
@@ -869,6 +990,8 @@ function UmbrellaAppShell() {
                   <button
                     type="button"
                     onClick={() => {
+                      setCatalogQuery('');
+                      setSelectedLetter('All');
                       setSelectedGenreTab('All');
                       setSelectedLanguage('All');
                       setSelectedRegion('All');

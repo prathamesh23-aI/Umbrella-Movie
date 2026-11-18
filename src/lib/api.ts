@@ -92,7 +92,124 @@ export interface CatalogQueryParams {
   year?: number;
   minRating?: number;
   language?: string;
-  sort?: 'popular' | 'rating' | 'newest' | 'oldest' | 'title';
+  letter?: string;
+  sort?: 'popular' | 'rating' | 'newest' | 'oldest' | 'title' | 'relevance';
+}
+
+export function matchesAlphabetLetter(title: string, letter: string): boolean {
+  if (!letter || letter === 'All') return true;
+  const clean = (title || '').trim().toLowerCase();
+  const normalized = clean.replace(/^[^a-z0-9]+/i, '');
+  const withoutArticle = normalized.replace(/^(the|a|an)\s+/i, '');
+
+  if (letter === '#') {
+    const firstChar = normalized[0];
+    return Boolean(firstChar && /^[0-9]/.test(firstChar));
+  }
+
+  const target = letter.toLowerCase();
+  return normalized.startsWith(target) || withoutArticle.startsWith(target);
+}
+
+export function computeWordRelevance(movie: MovieItem, query: string): number {
+  if (!query || !query.trim()) return 0;
+  const qClean = query.trim().toLowerCase();
+  const qWords = qClean.split(/[\s:,\-_./'"()]+/).filter(Boolean);
+  if (qWords.length === 0) return 0;
+
+  const titleClean = (movie.title || '').trim().toLowerCase();
+  const titleWords = titleClean.split(/[\s:,\-_./'"()]+/).filter(Boolean);
+  const withoutArticle = titleClean.replace(/^(the|a|an)\s+/i, '');
+
+  let score = 0;
+
+  // 1. Exact full title match (e.g. "Avengers Doomsday" or "The Avengers")
+  if (titleClean === qClean || withoutArticle === qClean) {
+    score += 1500;
+  }
+
+  // 2. Title starts with full query
+  if (titleClean.startsWith(qClean) || withoutArticle.startsWith(qClean)) {
+    score += 800;
+  }
+
+  // 3. Title contains full query as contiguous phrase
+  if (titleClean.includes(qClean)) {
+    score += 500;
+  }
+
+  // 4. Token / Word-level matching (e.g. "Avengers" or last name "Doomsday")
+  let matchedWordsCount = 0;
+  for (const qw of qWords) {
+    let wordMatched = false;
+
+    // Check exact word in title words (e.g. "doomsday" === "doomsday", "avengers" === "avengers")
+    if (titleWords.includes(qw)) {
+      score += 400;
+      wordMatched = true;
+    } else {
+      const prefixMatch = titleWords.some(
+        (tw) => tw.startsWith(qw) || (qw.length >= 4 && qw.startsWith(tw))
+      );
+      if (prefixMatch) {
+        score += 250;
+        wordMatched = true;
+      } else if (titleClean.includes(qw)) {
+        score += 150;
+        wordMatched = true;
+      }
+    }
+
+    // Cast or director or franchise match
+    if (Array.isArray(movie.cast)) {
+      const castMatch = movie.cast.some(
+        (c) =>
+          c.name?.toLowerCase().includes(qw) ||
+          c.character?.toLowerCase().includes(qw)
+      );
+      if (castMatch) {
+        score += 80;
+        wordMatched = true;
+      }
+    }
+
+    if (movie.director?.toLowerCase().includes(qw)) {
+      score += 70;
+      wordMatched = true;
+    }
+
+    if (
+      Array.isArray(movie.genres) &&
+      movie.genres.some((g) => g.toLowerCase() === qw)
+    ) {
+      score += 60;
+      wordMatched = true;
+    }
+
+    if (movie.synopsis?.toLowerCase().includes(qw)) {
+      score += 30;
+      wordMatched = true;
+    }
+
+    if (wordMatched) {
+      matchedWordsCount += 1;
+    }
+  }
+
+  // If query had multiple words, give a large bonus if ALL query words matched
+  if (qWords.length > 1 && matchedWordsCount === qWords.length) {
+    score += 600;
+  }
+
+  // If no word matched at all, return 0
+  if (matchedWordsCount === 0 && !titleClean.includes(qClean)) {
+    return 0;
+  }
+
+  // Small tie-breakers for popularity and rating
+  score += (Number(movie.imdbRating) || 0) * 2 + (Number(movie.popularityScore) || 0) * 0.05;
+
+  return score;
 }
 
 export function filterAndSortCatalog(
@@ -101,36 +218,24 @@ export function filterAndSortCatalog(
 ): CatalogResponse {
   let list = [...catalog.allItems];
 
-  if (params.q && params.q.trim()) {
-    const q = params.q.trim().toLowerCase();
-    list = list.filter((m) => {
-      const titleMatch = m.title?.toLowerCase().includes(q);
-      const synopsisMatch = m.synopsis?.toLowerCase().includes(q);
-      const directorMatch = m.director?.toLowerCase().includes(q);
-      const castMatch =
-        Array.isArray(m.cast) &&
-        m.cast.some(
-          (c) =>
-            c.name?.toLowerCase().includes(q) ||
-            c.character?.toLowerCase().includes(q)
-        );
-      const genreMatch =
-        Array.isArray(m.genres) &&
-        m.genres.some((g) => g.toLowerCase().includes(q));
-      const langMatch = m.language?.toLowerCase().includes(q);
-      const countryMatch = m.country?.toLowerCase().includes(q);
-      const yearMatch = String(m.releaseYear).includes(q);
-      return (
-        titleMatch ||
-        synopsisMatch ||
-        directorMatch ||
-        castMatch ||
-        genreMatch ||
-        langMatch ||
-        countryMatch ||
-        yearMatch
-      );
-    });
+  // A-Z Alphabetical Index Filter
+  if (params.letter && params.letter !== 'All') {
+    list = list.filter((m) => matchesAlphabetLetter(m.title, params.letter!));
+  }
+
+  // Search query with word-level relevance scoring
+  const hasQuery = Boolean(params.q && params.q.trim());
+  let scoredList: { movie: MovieItem; score: number }[] = [];
+
+  if (hasQuery) {
+    const q = params.q!.trim();
+    for (const m of list) {
+      const score = computeWordRelevance(m, q);
+      if (score > 0) {
+        scoredList.push({ movie: m, score });
+      }
+    }
+    list = scoredList.map((entry) => entry.movie);
   }
 
   if (params.type && params.type !== 'All') {
@@ -155,34 +260,40 @@ export function filterAndSortCatalog(
     list = list.filter((m) => m.language === params.language);
   }
 
-  if (params.sort) {
-    if (params.sort === 'rating') {
-      list.sort(
-        (a, b) =>
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0) ||
-          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0)
-      );
-    } else if (params.sort === 'newest') {
-      list.sort(
-        (a, b) =>
-          (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      );
-    } else if (params.sort === 'oldest') {
-      list.sort(
-        (a, b) =>
-          (Number(a.releaseYear) || 0) - (Number(b.releaseYear) || 0) ||
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      );
-    } else if (params.sort === 'popular') {
-      list.sort(
-        (a, b) =>
-          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      );
-    } else if (params.sort === 'title') {
-      list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-    }
+  // Sorting
+  if (params.sort === 'rating') {
+    list.sort(
+      (a, b) =>
+        (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0) ||
+        (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0)
+    );
+  } else if (params.sort === 'newest') {
+    list.sort(
+      (a, b) =>
+        (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
+        (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+    );
+  } else if (params.sort === 'oldest') {
+    list.sort(
+      (a, b) =>
+        (Number(a.releaseYear) || 0) - (Number(b.releaseYear) || 0) ||
+        (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+    );
+  } else if (params.sort === 'popular') {
+    list.sort(
+      (a, b) =>
+        (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
+        (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+    );
+  } else if (params.sort === 'title') {
+    list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+  } else if (hasQuery || params.sort === 'relevance') {
+    // When query is active and no explicit sort override, rank by relevance score
+    const scoreMap = new Map(scoredList.map((e) => [e.movie.id, e.score]));
+    list.sort((a, b) => (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0));
+  } else if (params.letter && params.letter !== 'All') {
+    // When an alphabet letter is selected, default to alphabetical title order
+    list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
   }
 
   return {
@@ -207,6 +318,7 @@ export const api = {
       (typeof params.year === 'number' && params.year > 0) ||
       (typeof params.minRating === 'number' && params.minRating > 0) ||
       (params.language && params.language !== 'All') ||
+      (params.letter && params.letter !== 'All') ||
       params.sort
     );
 
