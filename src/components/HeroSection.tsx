@@ -35,121 +35,139 @@ export function HeroSection({
 
   const current = items[activeIndex % items.length];
   const inWatchlist = watchlistIds.includes(current.id);
-  const maxQuality = current.mediaAssets[0]?.quality || '1080p';
+  const matchPercent = Math.min(99, Math.max(85, Math.round((current.imdbRating || 7.8) * 10 + 12)));
+  const episodeCount = current.episodes?.length || 0;
+  const isSeries = current.type === 'series';
 
   return (
     <section
-      className="relative w-full min-h-[540px] lg:min-h-[640px] overflow-hidden border-b border-white/[0.08]"
+      className="relative w-full min-h-[68vh] sm:min-h-[75vh] lg:min-h-[85vh] flex flex-col justify-end overflow-hidden"
       aria-label="Featured Showcase"
     >
       {/* Full-bleed Backdrop Artwork */}
       <div className="absolute inset-0">
         <SmartImage
-          src={current.backdropUrl}
+          src={current.backdropUrl || current.posterUrl}
           alt={`${current.title} widescreen backdrop`}
           fallbackTitle={current.title}
-          className="w-full h-full object-cover object-center transition-opacity duration-500"
+          className="w-full h-full object-cover object-center sm:object-[center_20%] transition-opacity duration-700 ease-out"
         />
-        {/* Measured contrast scrims */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080B18] via-[#080B18]/75 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080B18] via-[#080B18]/25 to-[#080B18]/45" />
+        {/* Netflix Multi-Stage Cinematic Vignettes */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080B18] via-[#080B18]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080B18] via-[#080B18]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-transparent h-32" />
       </div>
 
-      {/* Hero Foreground Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-14 lg:pt-32 lg:pb-20 flex flex-col justify-end min-h-[580px] lg:min-h-[700px]">
-        <div className="hero-glass-panel max-w-2xl space-y-5 rounded-[28px] p-5 sm:p-7 lg:p-8">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium">
-            <span className="hero-kicker inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[#FFE28A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFC400] shadow-[0_0_10px_#FFC400]" />
-              Featured Premiere
+      {/* Hero Content (Netflix Billboard Style) */}
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-12 sm:pb-16 pt-32">
+        <div className="max-w-2xl space-y-4">
+          {/* Top Pill / Badge */}
+          <div className="flex items-center gap-2.5">
+            <span className="bg-[#E50914] text-white text-[11px] font-black tracking-widest px-2 py-0.5 rounded-[2px] uppercase shadow-md">
+              {isSeries ? 'N Series' : 'Top 10'}
             </span>
-            <span className="text-slate-300">{current.type === 'series' ? 'Series' : 'Movie'}</span>
-            {current.genres.slice(0, 2).map((genre) => (
-              <span key={genre} className="hero-meta-chip rounded-full px-3 py-1.5 text-slate-200">{genre}</span>
-            ))}
-            <span className="font-mono tabular-nums text-slate-200">{current.releaseYear}</span>
-            {current.runtimeMinutes > 0 && <span className="text-slate-400">{current.runtimeMinutes} min</span>}
-            {current.imdbRating > 0 && <span className="hero-rating rounded-full px-3 py-1.5 font-mono tabular-nums text-[#FFE28A]">★ {current.imdbRating.toFixed(1)}</span>}
-            <span className="hero-meta-chip rounded-full px-3 py-1.5 font-mono text-slate-200">{maxQuality}</span>
+            <span className="text-white/90 font-bold text-xs sm:text-sm tracking-wide">
+              {isSeries ? '#1 in TV Shows Today' : '#1 in Movies Today'}
+            </span>
           </div>
 
+          {/* Title */}
           <h1
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
             style={{ textWrap: 'balance' }}
           >
             {current.title}
           </h1>
 
-          <p className="text-slate-200 text-base sm:text-lg leading-7 max-w-xl line-clamp-3">
+          {/* Metadata Row */}
+          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+            <span className="text-[#46d369] font-bold">{matchPercent}% Match</span>
+            <span className="text-slate-400">•</span>
+            <span className="font-mono tabular-nums text-white font-medium">{current.releaseYear}</span>
+            <span className="text-slate-400">•</span>
+            <span className="px-1.5 py-0.5 rounded border border-white/40 text-[11px] font-semibold text-white/90 uppercase tracking-wide">
+              {current.maturityRating || '16+'}
+            </span>
+            <span className="text-slate-400">•</span>
+            <span className="text-slate-200">
+              {isSeries ? `${episodeCount > 0 ? `${episodeCount} Episodes` : 'Series'}` : `${current.runtimeMinutes} min`}
+            </span>
+            <span className="text-slate-400">•</span>
+            <span className="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold text-white tracking-wider border border-white/20">
+              Ultra HD 4K
+            </span>
+          </div>
+
+          {/* Synopsis */}
+          <p className="text-slate-200 text-sm sm:text-base leading-6 sm:leading-7 line-clamp-3 max-w-xl drop-shadow-md">
             {current.synopsis}
           </p>
 
-          {/* Actions */}
+          {/* Action Buttons (Netflix Style) */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onPlay(current)}
-              className="inline-flex items-center gap-2.5 h-12 px-6 rounded-xl bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] font-semibold text-sm sm:text-base transition-transform duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2.5 h-11 sm:h-12 px-7 rounded-md bg-white hover:bg-white/85 text-black font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-xl cursor-pointer"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Watch Now</span>
+              <Play className="w-5 h-5 fill-black ml-0.5" />
+              <span>Play</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSelectMovie(current)}
-              className="inline-flex items-center gap-2 h-12 px-5 rounded-xl glass-btn text-white font-medium text-sm sm:text-base whitespace-nowrap shrink-0 cursor-pointer shadow-md"
+              className="inline-flex items-center gap-2 h-11 sm:h-12 px-6 rounded-md bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer"
             >
-              <Info className="w-4 h-4" />
-              <span>More Details</span>
+              <Info className="w-5 h-5" />
+              <span>More Info</span>
             </button>
 
             <button
               type="button"
               onClick={() => void toggleWatchlist(current.id, current.title)}
-              className="inline-flex items-center gap-2 h-12 px-4 rounded-xl glass-btn text-white font-medium text-sm whitespace-nowrap shrink-0 cursor-pointer shadow-md"
-              aria-label={inWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
+              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full border border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer"
+              aria-label={inWatchlist ? 'Remove from My List' : 'Add to My List'}
+              title={inWatchlist ? 'In My List' : 'Add to My List'}
             >
               {inWatchlist ? (
-                <>
-                  <Check className="w-4 h-4 text-[#FFC400]" />
-                  <span>In Watchlist</span>
-                </>
+                <Check className="w-5 h-5 text-emerald-400" />
               ) : (
-                <>
-                  <Plus className="w-4 h-4" />
-                  <span>Watchlist</span>
-                </>
+                <Plus className="w-5 h-5" />
               )}
             </button>
           </div>
-
-          <p className="text-xs text-slate-400">
-            Directed by <span className="text-slate-200">{current.director}</span>
-            {' · '}
-            {current.licenseLabel}
-          </p>
         </div>
 
-        <div className="hero-poster-wrap absolute right-8 bottom-24 hidden w-[clamp(190px,20vw,280px)] overflow-hidden rounded-[26px] p-2.5 lg:block xl:right-12">
-          <SmartImage src={current.posterUrl} alt={`${current.title} poster artwork`} fallbackTitle={current.title} className="aspect-[2/3] w-full rounded-[19px] object-cover" />
-          <div className="pointer-events-none absolute inset-2.5 rounded-[19px] border border-white/15" />
+        {/* Right Edge: Maturity Rating + Sound / Pause Control */}
+        <div className="absolute right-4 sm:right-8 bottom-16 hidden sm:flex items-center gap-3 z-10">
+          <button
+            type="button"
+            onClick={() => setIsPaused((paused) => !paused)}
+            className="w-10 h-10 rounded-full border border-white/40 hover:border-white bg-black/50 text-white flex items-center justify-center backdrop-blur-md transition active:scale-95 cursor-pointer"
+            aria-label={isPaused ? 'Resume featured billboard' : 'Pause featured billboard'}
+          >
+            {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+          </button>
+          <div className="border-l-2 border-white/60 bg-black/40 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-white tracking-wider">
+            {current.maturityRating || '16+'}
+          </div>
         </div>
 
-        {/* Hero Slide Controls */}
+        {/* Slide Indicators */}
         {items.length > 1 && (
-          <div className="mt-8 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              {items.map((item, idx) => (
+          <div className="mt-8 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              {items.slice(0, 8).map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  aria-label={`Show featured movie ${item.title}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`h-1 rounded-full transition-all cursor-pointer ${
                     idx === activeIndex
-                      ? 'w-10 bg-[#FFC400]'
-                      : 'w-4 bg-white/25 hover:bg-white/45'
+                      ? 'w-8 bg-[#E50914]'
+                      : 'w-3 bg-white/30 hover:bg-white/50'
                   }`}
                 />
               ))}
@@ -158,30 +176,21 @@ export function HeroSection({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setIsPaused((paused) => !paused)}
-                aria-label={isPaused ? 'Resume featured titles' : 'Pause featured titles'}
-                aria-pressed={isPaused}
-                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
-              >
-                {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-              </button>
-              <button
-                type="button"
                 onClick={() =>
                   setActiveIndex((prev) => (prev - 1 + items.length) % items.length)
                 }
-                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
-                aria-label="Previous featured movie"
+                className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center transition cursor-pointer"
+                aria-label="Previous"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev + 1) % items.length)}
-                className="w-10 h-10 rounded-full glass-arrow-btn text-white flex items-center justify-center cursor-pointer"
-                aria-label="Next featured movie"
+                className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center transition cursor-pointer"
+                aria-label="Next"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>

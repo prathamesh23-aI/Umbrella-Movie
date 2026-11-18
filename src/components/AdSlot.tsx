@@ -225,12 +225,12 @@ export function AdSlot({
         className="rounded-2xl border border-[#FFC400]/25 bg-[#111827] overflow-hidden flex flex-col justify-between p-4 gap-4"
       >
         <div className="flex items-start gap-3.5">
-          <div className="w-20 aspect-[3/4] rounded-xl overflow-hidden border border-white/10 bg-[#080B18] shrink-0">
+          <div className="w-20 aspect-[2/3] rounded-xl overflow-hidden border border-white/10 bg-[#080B18] shrink-0">
             <SmartImage
               src={campaign.mediaUrl}
               alt={campaign.title}
               fallbackTitle={campaign.advertiser}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center"
             />
           </div>
           <div className="flex-1 min-w-0 space-y-1.5">

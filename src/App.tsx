@@ -389,6 +389,63 @@ function UmbrellaAppShell() {
     return candidates[0]?.candidate;
   }, [playerState?.movie, catalog?.allItems, playableMovies]);
 
+  // Netflix-style curated swimlanes
+  const top10Row = useMemo(() => {
+    if (!catalog) return [];
+    const list: MovieItem[] = [];
+    const seen = new Set<string>();
+    for (const item of catalog.trending || []) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        list.push(item);
+      }
+      if (list.length >= 10) break;
+    }
+    if (list.length < 10) {
+      for (const item of catalog.heroItems || []) {
+        if (!seen.has(item.id)) {
+          seen.add(item.id);
+          list.push(item);
+        }
+        if (list.length >= 10) break;
+      }
+    }
+    return list;
+  }, [catalog]);
+
+  const popularSeriesRow = useMemo(() => {
+    if (!catalog?.allItems) return [];
+    return catalog.allItems
+      .filter((item) => item.type === 'series' && item.releaseStatus !== 'upcoming')
+      .slice(0, 24);
+  }, [catalog?.allItems]);
+
+  const blockbusterMoviesRow = useMemo(() => {
+    if (!catalog?.allItems) return [];
+    return catalog.allItems
+      .filter((item) => item.type === 'movie' && item.releaseStatus !== 'upcoming')
+      .slice(0, 24);
+  }, [catalog?.allItems]);
+
+  const topRatedRow = useMemo(() => {
+    if (!catalog?.topRated) return [];
+    return catalog.topRated.slice(0, 24);
+  }, [catalog?.topRated]);
+
+  const actionSciFiRow = useMemo(() => {
+    if (!catalog?.allItems) return [];
+    return catalog.allItems
+      .filter(
+        (item) =>
+          item.releaseStatus !== 'upcoming' &&
+          (item.genres?.includes('Action') ||
+            item.genres?.includes('Sci-Fi') ||
+            item.genres?.includes('Thriller') ||
+            item.genres?.includes('Adventure'))
+      )
+      .slice(0, 24);
+  }, [catalog?.allItems]);
+
   const availableLanguages = useMemo(() => {
     if (!catalog?.allItems) return ['All'];
     const set = new Set<string>();
@@ -628,7 +685,99 @@ function UmbrellaAppShell() {
               onSelectMovie={openMovieDetail}
             />
 
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-16 space-y-12">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 -mt-6 sm:-mt-12 relative z-20 pb-20 space-y-12">
+              {/* Row 1: Netflix Iconic Top 10 Row */}
+              {top10Row.length > 0 && (
+                <SwimlaneRow
+                  title="Top 10 in Movies & TV Today"
+                  subtitle="Most watched across all platforms"
+                  items={top10Row.map((movie) => ({ movie }))}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  isTop10={true}
+                />
+              )}
+
+              {/* Row 2: Continue Watching (if active watch progress) */}
+              {continueWatching.length > 0 && (
+                <SwimlaneRow
+                  title="Continue Watching"
+                  subtitle="Pick up where you left off"
+                  items={continueWatching.map((cw) => {
+                    const pct =
+                      cw.progress.durationSeconds > 0
+                        ? Math.round(
+                            (cw.progress.positionSeconds /
+                              cw.progress.durationSeconds) *
+                              100
+                          )
+                        : 0;
+                    return { movie: cw.movie, progressPercent: pct };
+                  })}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                />
+              )}
+
+              {/* Row 3: Popular TV Shows & Web Series */}
+              {popularSeriesRow.length > 0 && (
+                <SwimlaneRow
+                  title="Popular TV Shows & Web Series"
+                  subtitle="Stream all seasons with 7 high-speed HD servers"
+                  items={popularSeriesRow.map((movie) => ({
+                    movie,
+                    subtitleNote: `${movie.episodes?.length || 0} Episodes`,
+                  }))}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  onViewAll={() => handleNavigate('series')}
+                />
+              )}
+
+              {/* Row 4: Blockbuster Movies */}
+              {blockbusterMoviesRow.length > 0 && (
+                <SwimlaneRow
+                  title="Blockbuster Movies"
+                  subtitle="Highest rated hits and theatrical releases"
+                  items={blockbusterMoviesRow.map((movie) => ({
+                    movie,
+                    subtitleNote: `${movie.releaseYear} · ${movie.genres[0] || 'Film'}`,
+                  }))}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  onViewAll={() => handleNavigate('movies')}
+                />
+              )}
+
+              {/* Row 5: Critically Acclaimed & Top Rated */}
+              {topRatedRow.length > 0 && (
+                <SwimlaneRow
+                  title="Critically Acclaimed & Top Rated"
+                  subtitle="Certified fresh and fan-favorite masterpieces"
+                  items={topRatedRow.map((movie) => ({
+                    movie,
+                    subtitleNote: `★ ${movie.imdbRating.toFixed(1)} IMDb`,
+                  }))}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                />
+              )}
+
+              {/* Row 6: Action & Sci-Fi Thrillers */}
+              {actionSciFiRow.length > 0 && (
+                <SwimlaneRow
+                  title="Action, Sci-Fi & Adrenaline"
+                  subtitle="High-octane blockbusters ready to stream"
+                  items={actionSciFiRow.map((movie) => ({
+                    movie,
+                    subtitleNote: `${movie.releaseYear} · ${movie.language}`,
+                  }))}
+                  onSelectMovie={openMovieDetail}
+                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                />
+              )}
+
+              {/* Row 7: Recently Added & Fresh Releases */}
               <RecentUpdatesSection
                 movies={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'movie')
@@ -654,34 +803,6 @@ function UmbrellaAppShell() {
                 onBrowseSeries={() => handleNavigate('series')}
               />
 
-              {continueWatching.length > 0 && (
-                <SwimlaneRow
-                  title="Continue Watching"
-                  subtitle="Pick up where you left off"
-                  items={continueWatching.map((cw) => {
-                    const pct =
-                      cw.progress.durationSeconds > 0
-                        ? Math.round(
-                            (cw.progress.positionSeconds /
-                              cw.progress.durationSeconds) *
-                              100
-                          )
-                        : 0;
-                    return { movie: cw.movie, progressPercent: pct };
-                  })}
-                  onSelectMovie={openMovieDetail}
-                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                />
-              )}
-
-              <SwimlaneRow
-                title="Featured Titles"
-                subtitle="Stream blockbusters and high-definition releases"
-                items={playableMovies.map((movie) => ({ movie }))}
-                onSelectMovie={openMovieDetail}
-                onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-              />
-
               {/* Sponsored Cinema Partner Ad Banner */}
               <AdSlot
                 placement="between_sections"
@@ -699,7 +820,7 @@ function UmbrellaAppShell() {
                 onExploreAllComingSoon={() => handleNavigate('coming-soon')}
               />
 
-              {/* Native Banner Ad Container with 5-Minute Auto-Refresh (bancadeltempoidea.org) */}
+              {/* Native Banner Ad Container with 5-Minute Auto-Refresh */}
               <NativeAdBanner />
 
               <div className="space-y-4">
@@ -708,15 +829,15 @@ function UmbrellaAppShell() {
                     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">
                       Ready to stream now
                     </p>
-                    <h2 className="mt-1 font-display text-xl font-bold text-white">
-                      Available Titles
+                    <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-white">
+                      Explore All Streamable Titles
                     </h2>
                   </div>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-400">
                     {playableMovies.length} streamable titles with HD player
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
                   {playableMovies.map((movie) => (
                     <MovieCard
                       key={movie.id}

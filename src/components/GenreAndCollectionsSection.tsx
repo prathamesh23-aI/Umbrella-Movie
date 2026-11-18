@@ -108,14 +108,14 @@ export function GenreAndCollectionsSection({
                       key={movie.id}
                       type="button"
                       onClick={() => onSelectMovie(movie)}
-                      className="group relative aspect-[3/4] rounded-lg overflow-hidden border border-white/10 hover:border-[#FFC400] transition-colors cursor-pointer"
+                      className="group relative aspect-[2/3] rounded-lg overflow-hidden border border-white/10 hover:border-[#FFC400] transition-colors cursor-pointer"
                       title={movie.title}
                     >
                       <SmartImage
                         src={movie.posterUrl}
                         alt={movie.title}
                         fallbackTitle={movie.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200"
                       />
                     </button>
                   ))}

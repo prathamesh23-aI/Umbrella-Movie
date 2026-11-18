@@ -246,7 +246,7 @@ export function Jailer2View({
         </section>
 
         <aside className="flex gap-4 rounded-2xl border border-white/[0.08] bg-[#111827]/75 p-4 xl:block xl:space-y-4 xl:p-5">
-          <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:w-32 xl:w-full"><div className="aspect-[3/4]"><SmartImage src={poster} alt="Jailer 2 poster" fallbackTitle="Jailer 2" className="h-full w-full object-cover" /></div></div>
+          <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:w-32 xl:w-full"><div className="aspect-[2/3]"><SmartImage src={poster} alt="Jailer 2 poster" fallbackTitle="Jailer 2" className="h-full w-full object-cover object-center" /></div></div>
           <div className="min-w-0 flex-1 space-y-3 py-1">
             <div><p className="text-[11px] uppercase tracking-wider text-slate-500">About Jailer 2</p><p className="mt-1 text-sm leading-6 text-slate-200">{readMore ? synopsis : `${synopsis.slice(0, 116)}…`}</p><button type="button" onClick={() => setReadMore((value) => !value)} className="mt-1 text-xs font-semibold text-[#FFC400] hover:text-[#FFDA63] cursor-pointer">{readMore ? 'Read less' : 'Read more'}</button></div>
             <div><p className="text-[11px] uppercase tracking-wider text-slate-500">Details</p><p className="mt-1 text-sm font-semibold text-white">2026 · 2h 43m · 1080p</p><p className="mt-1 text-sm text-slate-300">Tamil · Action / Comedy</p></div>

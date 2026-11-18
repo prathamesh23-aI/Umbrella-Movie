@@ -529,7 +529,7 @@ export function ComingSoonView({
                 className="group flex flex-col gap-2.5 w-full relative"
               >
                 {/* Poster container */}
-                <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#111827] transition-all duration-200 ease-out group-hover:scale-[1.03] group-hover:border-[#FFC400]/60 group-hover:shadow-xl group-hover:shadow-[#FFC400]/10">
+                <div className="relative aspect-[2/3] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#111827] transition-all duration-200 ease-out group-hover:scale-[1.03] group-hover:border-[#FFC400]/60 group-hover:shadow-xl group-hover:shadow-[#FFC400]/10">
                   <button
                     type="button"
                     onClick={() => onSelectMovie(movie)}
@@ -540,7 +540,7 @@ export function ComingSoonView({
                       src={movie.posterUrl}
                       alt={`${movie.title} poster`}
                       fallbackTitle={movie.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080B18]/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
                   </button>

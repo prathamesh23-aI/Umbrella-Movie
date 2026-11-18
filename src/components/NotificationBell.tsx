@@ -177,12 +177,12 @@ export function NotificationBell({ onSelectMovieSlug }: NotificationBellProps) {
                     !item.read ? 'bg-[#FFC400]/[0.04]' : ''
                   }`}
                 >
-                  <div className="w-11 aspect-[3/4] rounded-lg overflow-hidden border border-white/10 bg-[#080B18] shrink-0">
+                  <div className="w-11 aspect-[2/3] rounded-lg overflow-hidden border border-white/10 bg-[#080B18] shrink-0">
                     <SmartImage
                       src={item.posterUrl}
                       alt={item.movieTitle}
                       fallbackTitle={item.movieTitle}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                   <div className="flex-1 min-w-0 space-y-1">
