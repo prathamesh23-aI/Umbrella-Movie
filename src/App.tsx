@@ -18,7 +18,7 @@ import {
   NotificationProvider,
   useNotifications,
 } from './context/NotificationContext';
-import { api, computeWordRelevance, matchesAlphabetLetter } from './lib/api';
+import { api, compareTitles, computeWordRelevance, matchesAlphabetLetter } from './lib/api';
 import { start5MinuteAdRefreshLoop, triggerDirectAd } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
@@ -480,7 +480,7 @@ function UmbrellaAppShell() {
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
       );
     } else if (catalogSort === 'title') {
-      sorted.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      sorted.sort(compareTitles);
     } else if (catalogSort === 'recent') {
       sorted.sort(
         (a, b) =>
@@ -489,12 +489,16 @@ function UmbrellaAppShell() {
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
       );
     } else if (hasQuery) {
-      // Relevance sorting when query is present
+      // Relevance sorting when query is present (name match relevance tier, then alphabetical by title)
       const scoreMap = new Map(scoredList.map((e) => [e.movie.id, e.score]));
-      sorted.sort((a, b) => (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0));
+      sorted.sort((a, b) => {
+        const scoreDiff = (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return compareTitles(a, b);
+      });
     } else if (selectedLetter !== 'All') {
       // When browsing A-Z index and sort is default, sort alphabetically
-      sorted.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      sorted.sort(compareTitles);
     }
     return sorted;
   }, [

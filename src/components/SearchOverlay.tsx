@@ -37,7 +37,7 @@ export function SearchOverlay({
   const [minRating, setMinRating] = useState<number>(0);
   const [language, setLanguage] = useState('All');
   const [letter, setLetter] = useState('All');
-  const [sort, setSort] = useState<'popular' | 'rating' | 'newest' | 'oldest' | 'title'>('popular');
+  const [sort, setSort] = useState<'relevance' | 'title' | 'popular' | 'rating' | 'newest' | 'oldest'>('relevance');
   const [results, setResults] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
@@ -296,19 +296,22 @@ export function SearchOverlay({
           <select
             value={sort}
             onChange={(e) =>
-              setSort(e.target.value as 'popular' | 'rating' | 'newest' | 'oldest' | 'title')
+              setSort(
+                e.target.value as 'relevance' | 'title' | 'popular' | 'rating' | 'newest' | 'oldest'
+              )
             }
             aria-label="Sort results"
             className="h-9 px-3 rounded-lg border border-white/10 bg-[#080B18] text-xs sm:text-sm text-white focus:border-[#FFC400] focus:outline-none ml-auto cursor-pointer"
           >
+            <option value="relevance">Sort: Name Relevance (Best Match)</option>
+            <option value="title">Sort: Title (A - Z)</option>
             <option value="popular">Sort: Most Popular</option>
             <option value="rating">Sort: Top Rated</option>
             <option value="newest">Sort: Release Year (Newest)</option>
             <option value="oldest">Sort: Release Year (Oldest)</option>
-            <option value="title">Sort: Title (A - Z)</option>
           </select>
 
-          {(query || genre !== 'All' || year > 0 || minRating > 0 || language !== 'All' || letter !== 'All') && (
+          {(query || genre !== 'All' || year > 0 || minRating > 0 || language !== 'All' || letter !== 'All' || sort !== 'relevance') && (
             <button
               type="button"
               onClick={() => {
@@ -318,6 +321,7 @@ export function SearchOverlay({
                 setMinRating(0);
                 setLanguage('All');
                 setLetter('All');
+                setSort('relevance');
               }}
               className="h-9 px-3 rounded-lg text-xs font-semibold text-[#FFC400] hover:underline cursor-pointer"
             >
