@@ -92,7 +92,103 @@ export interface CatalogQueryParams {
   year?: number;
   minRating?: number;
   language?: string;
-  sort?: 'popular' | 'rating' | 'newest';
+  sort?: 'popular' | 'rating' | 'newest' | 'oldest' | 'title';
+}
+
+export function filterAndSortCatalog(
+  catalog: CatalogResponse,
+  params: CatalogQueryParams
+): CatalogResponse {
+  let list = [...catalog.allItems];
+
+  if (params.q && params.q.trim()) {
+    const q = params.q.trim().toLowerCase();
+    list = list.filter((m) => {
+      const titleMatch = m.title?.toLowerCase().includes(q);
+      const synopsisMatch = m.synopsis?.toLowerCase().includes(q);
+      const directorMatch = m.director?.toLowerCase().includes(q);
+      const castMatch =
+        Array.isArray(m.cast) &&
+        m.cast.some(
+          (c) =>
+            c.name?.toLowerCase().includes(q) ||
+            c.character?.toLowerCase().includes(q)
+        );
+      const genreMatch =
+        Array.isArray(m.genres) &&
+        m.genres.some((g) => g.toLowerCase().includes(q));
+      const langMatch = m.language?.toLowerCase().includes(q);
+      const countryMatch = m.country?.toLowerCase().includes(q);
+      const yearMatch = String(m.releaseYear).includes(q);
+      return (
+        titleMatch ||
+        synopsisMatch ||
+        directorMatch ||
+        castMatch ||
+        genreMatch ||
+        langMatch ||
+        countryMatch ||
+        yearMatch
+      );
+    });
+  }
+
+  if (params.type && params.type !== 'All') {
+    list = list.filter((m) => m.type === params.type);
+  }
+
+  if (params.genre && params.genre !== 'All') {
+    list = list.filter(
+      (m) => Array.isArray(m.genres) && m.genres.includes(params.genre!)
+    );
+  }
+
+  if (typeof params.year === 'number' && params.year > 0) {
+    list = list.filter((m) => m.releaseYear === params.year);
+  }
+
+  if (typeof params.minRating === 'number' && params.minRating > 0) {
+    list = list.filter((m) => (Number(m.imdbRating) || 0) >= params.minRating!);
+  }
+
+  if (params.language && params.language !== 'All') {
+    list = list.filter((m) => m.language === params.language);
+  }
+
+  if (params.sort) {
+    if (params.sort === 'rating') {
+      list.sort(
+        (a, b) =>
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0) ||
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0)
+      );
+    } else if (params.sort === 'newest') {
+      list.sort(
+        (a, b) =>
+          (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+      );
+    } else if (params.sort === 'oldest') {
+      list.sort(
+        (a, b) =>
+          (Number(a.releaseYear) || 0) - (Number(b.releaseYear) || 0) ||
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+      );
+    } else if (params.sort === 'popular') {
+      list.sort(
+        (a, b) =>
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+      );
+    } else if (params.sort === 'title') {
+      list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    }
+  }
+
+  return {
+    ...catalog,
+    allItems: list,
+  };
 }
 
 export const api = {
@@ -104,26 +200,23 @@ export const api = {
   },
 
   async getCatalog(params: CatalogQueryParams = {}): Promise<CatalogResponse> {
-    const search = new URLSearchParams();
-    if (params.q) search.set('q', params.q);
-    if (params.type) search.set('type', params.type);
-    if (params.genre) search.set('genre', params.genre);
-    if (params.year) search.set('year', String(params.year));
-    if (params.minRating) search.set('minRating', String(params.minRating));
-    if (params.language) search.set('language', params.language);
-    if (params.sort) search.set('sort', params.sort);
-    const qs = search.toString();
+    const hasParams = Boolean(
+      (params.q && params.q.trim()) ||
+      params.type ||
+      (params.genre && params.genre !== 'All') ||
+      (typeof params.year === 'number' && params.year > 0) ||
+      (typeof params.minRating === 'number' && params.minRating > 0) ||
+      (params.language && params.language !== 'All') ||
+      params.sort
+    );
 
     // Fast memory cache hit (0ms)
-    if (!qs && cachedCatalog) {
-      setTimeout(() => {
-        void fetchAndCacheCatalog(qs);
-      }, 50);
-      return cachedCatalog;
+    if (cachedCatalog) {
+      return hasParams ? filterAndSortCatalog(cachedCatalog, params) : cachedCatalog;
     }
 
     // Fast sessionStorage cache hit (0ms)
-    if (!qs && typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
       try {
         const stored = sessionStorage.getItem('umbrella_catalog_v2');
         if (stored) {
@@ -131,9 +224,9 @@ export const api = {
           if (parsed && Array.isArray(parsed.allItems) && parsed.allItems.length > 0) {
             cachedCatalog = parsed;
             setTimeout(() => {
-              void fetchAndCacheCatalog(qs);
+              void fetchAndCacheCatalog('');
             }, 50);
-            return parsed;
+            return hasParams ? filterAndSortCatalog(parsed, params) : parsed;
           }
         }
       } catch {
@@ -141,7 +234,8 @@ export const api = {
       }
     }
 
-    return fetchAndCacheCatalog(qs);
+    const baseCatalog = await fetchAndCacheCatalog('');
+    return hasParams ? filterAndSortCatalog(baseCatalog, params) : baseCatalog;
   },
 
   async getMovieDetail(slug: string): Promise<{ movie: MovieItem; similar: MovieItem[] }> {

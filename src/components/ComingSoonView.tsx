@@ -149,11 +149,19 @@ export function ComingSoonView({
     // Sort
     const sorted = [...list];
     if (sortBy === 'anticipated') {
-      sorted.sort((a, b) => b.popularityScore - a.popularityScore || b.releaseYear - a.releaseYear);
+      sorted.sort(
+        (a, b) =>
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
+          (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0)
+      );
     } else if (sortBy === 'year') {
-      sorted.sort((a, b) => a.releaseYear - b.releaseYear || b.popularityScore - a.popularityScore);
+      sorted.sort(
+        (a, b) =>
+          (Number(a.releaseYear) || 0) - (Number(b.releaseYear) || 0) ||
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0)
+      );
     } else if (sortBy === 'alpha') {
-      sorted.sort((a, b) => a.title.localeCompare(b.title));
+      sorted.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
     }
 
     return sorted;

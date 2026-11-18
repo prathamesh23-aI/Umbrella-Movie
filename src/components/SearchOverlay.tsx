@@ -29,7 +29,7 @@ export function SearchOverlay({
   const [year, setYear] = useState<number>(0);
   const [minRating, setMinRating] = useState<number>(0);
   const [language, setLanguage] = useState('All');
-  const [sort, setSort] = useState<'popular' | 'rating' | 'newest'>('popular');
+  const [sort, setSort] = useState<'popular' | 'rating' | 'newest' | 'oldest' | 'title'>('popular');
   const [results, setResults] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
@@ -287,14 +287,16 @@ export function SearchOverlay({
           <select
             value={sort}
             onChange={(e) =>
-              setSort(e.target.value as 'popular' | 'rating' | 'newest')
+              setSort(e.target.value as 'popular' | 'rating' | 'newest' | 'oldest' | 'title')
             }
             aria-label="Sort results"
-            className="h-9 px-3 rounded-lg border border-white/10 bg-[#080B18] text-xs sm:text-sm text-white focus:border-[#FFC400] focus:outline-none ml-auto"
+            className="h-9 px-3 rounded-lg border border-white/10 bg-[#080B18] text-xs sm:text-sm text-white focus:border-[#FFC400] focus:outline-none ml-auto cursor-pointer"
           >
-            <option value="popular">Sort: Popularity</option>
+            <option value="popular">Sort: Most Popular</option>
             <option value="rating">Sort: Top Rated</option>
-            <option value="newest">Sort: Release Year</option>
+            <option value="newest">Sort: Release Year (Newest)</option>
+            <option value="oldest">Sort: Release Year (Oldest)</option>
+            <option value="title">Sort: Title (A - Z)</option>
           </select>
 
           {(query || genre !== 'All' || year > 0 || minRating > 0 || language !== 'All') && (
