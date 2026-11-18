@@ -117,6 +117,11 @@ const topRated = [...movies]
   .slice(0, 30)
   .map(toCatalogCard);
 
+const allCatalogItems = movies.map((m) => ({
+  ...m,
+  episodeCount: m.episodes ? m.episodes.length : 0,
+}));
+
 const catalog = {
   heroItems,
   trending,
@@ -124,7 +129,7 @@ const catalog = {
   recentlyAdded,
   topRated,
   recommended: topRated,
-  allItems: lightMovies,
+  allItems: allCatalogItems,
   genres,
   collections: db.collections || [],
   trendingSearches: db.trendingSearches || [],
