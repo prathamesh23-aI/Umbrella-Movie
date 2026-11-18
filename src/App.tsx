@@ -632,11 +632,21 @@ function UmbrellaAppShell() {
               <RecentUpdatesSection
                 movies={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'movie')
-                  .sort((a, b) => ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) || (b.releaseYear || 0) - (a.releaseYear || 0))
+                  .sort((a, b) => {
+                    const aRank = (a as any).heroRank || (a as any).recentUpdateRank || 9999;
+                    const bRank = (b as any).heroRank || (b as any).recentUpdateRank || 9999;
+                    if (aRank !== bRank) return aRank - bRank;
+                    return (b.releaseYear || 0) - (a.releaseYear || 0);
+                  })
                   .slice(0, 36)}
                 series={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'series')
-                  .sort((a, b) => ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) || (b.releaseYear || 0) - (a.releaseYear || 0))
+                  .sort((a, b) => {
+                    const aRank = (a as any).heroRank || (a as any).recentUpdateRank || 9999;
+                    const bRank = (b as any).heroRank || (b as any).recentUpdateRank || 9999;
+                    if (aRank !== bRank) return aRank - bRank;
+                    return (b.releaseYear || 0) - (a.releaseYear || 0);
+                  })
                   .slice(0, 36)}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie) => handlePlayMovie(movie)}

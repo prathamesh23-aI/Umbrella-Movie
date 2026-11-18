@@ -76,7 +76,19 @@ const toCatalogCard = (m) => {
 };
 
 const lightMovies = movies.map(toCatalogCard);
-const heroItems = movies.filter((m) => m.isHeroFeatured).map(toCatalogCard);
+const heroItems = movies
+  .filter((m) => m.isHeroFeatured)
+  .sort((a, b) => {
+    if (a.heroRank && b.heroRank) return a.heroRank - b.heroRank;
+    if (a.heroRank) return -1;
+    if (b.heroRank) return 1;
+    if (a.recentUpdateRank && b.recentUpdateRank) return a.recentUpdateRank - b.recentUpdateRank;
+    if (a.recentUpdateRank) return -1;
+    if (b.recentUpdateRank) return 1;
+    return (b.popularityScore || 0) - (a.popularityScore || 0);
+  })
+  .slice(0, 16)
+  .map(toCatalogCard);
 const trending = [...movies]
   .filter((m) => m.isTrending)
   .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
@@ -89,11 +101,9 @@ const popular = [...movies]
 const recentlyAdded = [...movies]
   .filter((m) => m.isRecentlyAdded)
   .sort((a, b) => {
-    if (a.recentUpdateRank && b.recentUpdateRank) {
-      return a.recentUpdateRank - b.recentUpdateRank;
-    }
-    if (a.recentUpdateRank) return -1;
-    if (b.recentUpdateRank) return 1;
+    const aRank = a.heroRank || a.recentUpdateRank || 9999;
+    const bRank = b.heroRank || b.recentUpdateRank || 9999;
+    if (aRank !== bRank) return aRank - bRank;
     const aServers = a.embedServers && a.embedServers.length > 0 ? 1 : 0;
     const bServers = b.embedServers && b.embedServers.length > 0 ? 1 : 0;
     if (bServers !== aServers) return bServers - aServers;
