@@ -295,13 +295,17 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     const toCatalogCard = (m: MovieItem): MovieItem => {
       if (m.episodes && m.episodes.length > 0) {
         const copy = { ...m };
+        copy.episodeCount = m.episodes.length;
         delete copy.episodes;
         return copy;
       }
       return m;
     };
 
-    const lightFiltered = filtered.map(toCatalogCard);
+    const allCatalogItems = filtered.map((m) => ({
+      ...m,
+      episodeCount: m.episodes ? m.episodes.length : 0,
+    }));
     const lightHero = profileVisible.filter((m) => m.isHeroFeatured).map(toCatalogCard);
     const lightTrending = profileVisible
       .filter((m) => m.isTrending)
@@ -330,7 +334,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       recentlyAdded: lightRecentlyAdded,
       topRated: lightTopRated,
       recommended: lightRecommended,
-      allItems: lightFiltered,
+      allItems: allCatalogItems,
       genres,
       collections: db.collections,
       trendingSearches: db.trendingSearches,
