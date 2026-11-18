@@ -485,6 +485,7 @@ function UmbrellaAppShell() {
       sorted.sort(
         (a, b) =>
           Number(Boolean(b.isRecentlyAdded)) - Number(Boolean(a.isRecentlyAdded)) ||
+          ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) ||
           (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
       );
@@ -631,10 +632,12 @@ function UmbrellaAppShell() {
               <RecentUpdatesSection
                 movies={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'movie')
-                  .sort((a, b) => b.releaseYear - a.releaseYear || b.popularityScore - a.popularityScore)}
+                  .sort((a, b) => ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) || (b.releaseYear || 0) - (a.releaseYear || 0))
+                  .slice(0, 36)}
                 series={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'series')
-                  .sort((a, b) => b.releaseYear - a.releaseYear || b.popularityScore - a.popularityScore)}
+                  .sort((a, b) => ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) || (b.releaseYear || 0) - (a.releaseYear || 0))
+                  .slice(0, 36)}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie) => handlePlayMovie(movie)}
                 onBrowseMovies={() => handleNavigate('movies')}

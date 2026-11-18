@@ -88,8 +88,19 @@ const popular = [...movies]
   .map(toCatalogCard);
 const recentlyAdded = [...movies]
   .filter((m) => m.isRecentlyAdded)
-  .sort((a, b) => (b.releaseYear || 0) - (a.releaseYear || 0))
-  .slice(0, 30)
+  .sort((a, b) => {
+    if (a.recentUpdateRank && b.recentUpdateRank) {
+      return a.recentUpdateRank - b.recentUpdateRank;
+    }
+    if (a.recentUpdateRank) return -1;
+    if (b.recentUpdateRank) return 1;
+    const aServers = a.embedServers && a.embedServers.length > 0 ? 1 : 0;
+    const bServers = b.embedServers && b.embedServers.length > 0 ? 1 : 0;
+    if (bServers !== aServers) return bServers - aServers;
+    if ((b.releaseYear || 0) !== (a.releaseYear || 0)) return (b.releaseYear || 0) - (a.releaseYear || 0);
+    return (b.popularityScore || 0) - (a.popularityScore || 0);
+  })
+  .slice(0, 36)
   .map(toCatalogCard);
 const topRated = [...movies]
   .sort((a, b) => (b.imdbRating || 0) - (a.imdbRating || 0))
