@@ -20,55 +20,82 @@ const LEGAL_COPY: Record<
   { title: string; body: string[] }
 > = {
   help: {
-    title: 'Help Center',
+    title: 'Help Center & Viewer Guide',
     body: [
-      'Keyboard Shortcuts: Press Space or K to play/pause, F for fullscreen, M to mute, and Left/Right arrows to seek 10 seconds.',
-      'Adaptive Quality: Use the Quality selector in the player control bar to choose Auto (HLS) or a fixed resolution tier.',
-      'Playback Issues: Open any movie detail page and select Report Issue to send diagnostics directly to our team.',
+      'Keyboard Shortcuts: Press Space or K to play/pause, F for fullscreen, M to mute, and Left/Right arrow keys to jump backward or forward by 10 seconds.',
+      'Server Switcher: If an active server experiences buffering, use the Server selector dropdown directly inside the video player to switch between any of our 7 HD multi-audio streaming servers (Cineverse HD, GD mirror HD, Nexus HD, Vidrift HD, VIDOUT HD, Filmu HD, Vidbolt HD).',
+      'Adaptive Quality: Use the player control bar settings to switch between Auto (1080p HLS) or manual resolution tiers.',
+      'Playback Reports: Open any title detail page and select Report Issue to submit diagnostics directly to our engineering desk.',
     ],
   },
   contact: {
-    title: 'Contact Support',
+    title: 'Contact Support & Legal Desk',
     body: [
-      'General & Licensing Inquiries: hello@umbrellamovie.tv',
-      'Viewer Support Desk: support@umbrellamovie.tv — Average response time within 24 hours.',
-      'Distribution Partnerships: Submit authorized open-license or studio distribution catalogs via our partner desk.',
+      'General Viewer Support: support@umbrellamovie.com — Average response time within 24 hours.',
+      'DMCA & Copyright Takedowns: legal@umbrellamovie.com — Processed promptly within 1 to 4 business days.',
+      'Licensing & Partnerships: partnerships@umbrellamovie.com — For distributor inquiries and verified catalog syndication.',
+      'Official Portal: https://umbrellamovie.com',
+    ],
+  },
+  disclaimer: {
+    title: 'Content & Usage Disclaimer',
+    body: [
+      'Welcome to Umbrella Movie (https://umbrellamovie.com). This disclaimer provides essential information regarding the usage of our website and services. By accessing and using our website, you acknowledge and agree to comply with the terms and conditions outlined in this disclaimer.',
+      'Content Availability: Umbrella Movie does not host, store, or transmit any multimedia video files on its servers. None of the files listed on this website are hosted on our servers. All video streams and multimedia files are hosted on external third-party file hosts and streaming networks. We provide indexing and links to external websites that host the content. We do not guarantee the availability, accuracy, or quality of the content provided by these third-party websites. Users are solely responsible for verifying the authenticity and legality of the content before accessing or streaming it.',
+      'Third-Party Websites: Umbrella Movie may contain links and embedded players from external websites that are not owned or controlled by us. We do not endorse or assume responsibility for the content, privacy policies, or practices of these third-party websites. Users should review the respective terms, conditions, and privacy policies of these websites before engaging with them.',
+      'Copyright Infringement: Umbrella Movie respects the intellectual property rights of creators and organizations. We do not knowingly or intentionally host or promote copyrighted content without proper authorization. If you believe that your copyrighted material has been indexed without proper permission, please contact us promptly to address the issue.',
+      'User Responsibility: Users are solely responsible for their actions while using our website. Any reliance on the content provided or indexed on Umbrella Movie is at the user’s own risk. We are not liable for any damages, losses, or legal claims resulting from the use of our website or the content accessed through it.',
+      'Changes to Disclaimer: Umbrella Movie reserves the right to modify or update this disclaimer at any time without prior notice. It is the user’s responsibility to review this page periodically for any changes. By continuing to use Umbrella Movie, you acknowledge that you have read and understood this disclaimer.',
+    ],
+  },
+  dmca: {
+    title: 'DMCA Copyright & Takedown Policy',
+    body: [
+      'Umbrella Movie (https://umbrellamovie.com) complies with the Digital Millennium Copyright Act (DMCA) and applicable international copyright frameworks.',
+      'Inadvertent Inclusion Notice: If we have indexed or linked content that belongs to you or your organization by mistake, we are truly sorry. We apologize for that and assure you that this was unintentional and will be promptly rectified upon notice.',
+      'How to File a Notice: If you are the rightful copyright owner or authorized representative of content indexed on our website, please email us with the required documentation so we can take immediate action:',
+      '• Your Full Legal Name and Organization / Company Name.',
+      '• Official Contact Details (verifiable business email, phone number, and mailing address).',
+      '• The specific URL(s) on https://umbrellamovie.com where the copyrighted material is referenced.',
+      '• Verifiable Proof of Copyright Ownership (registration certificate, official distribution URL, or legal documentation).',
+      '• A statement confirming you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law.',
+      'Submission Email: Send all removal notices to legal@umbrellamovie.com. Please keep correspondence polite and professional. We delist and remove matching postings as quickly as possible, usually within 1 to 4 business days.',
     ],
   },
   privacy: {
     title: 'Privacy Policy',
     body: [
-      'Umbrella Movie collects only the account profile, watchlist, and playback progress data required to synchronize your viewing experience.',
-      'Passwords are salted and hashed with scrypt on the server and session cookies are HTTP-only.',
-      'We never sell viewer watching history to third-party data brokers.',
+      'Who We Are: Our website address is: https://umbrellamovie.com. Umbrella Movie is committed to maintaining user trust with strict data privacy principles.',
+      'User Accounts: For users that register on our website, we store the personal information provided in their user profile (display name, email, encrypted password hash, and playback preferences). All users can see, edit, or delete their profile information at any time. Website administrators also maintain security auditing to protect user accounts.',
+      'Cookies & Sessions: If you visit our login page, we set a temporary cookie to determine if your browser accepts cookies; this contains no personal data and is discarded when you close your browser. When you log in, we set up secure session cookies to save your authentication and display choices. Login session cookies last for your active session, or two weeks if you select "Remember Me". Logging out clears session cookies immediately.',
+      'Comments & Feedback: When visitors leave comments, feedback, or issue reports on the site, we collect the submitted data, timestamp, and the visitor’s IP address and browser user-agent string to aid in spam and abuse prevention.',
+      'Embedded Content: Video players and media streams on this site include embedded content from third-party hosts. Embedded content from external websites behaves in the exact same way as if the visitor visited the other website directly. These external providers may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content.',
+      'Data Sharing: If you request a password reset, your IP address is included in the reset email for fraud prevention. We do not sell or trade user data or viewing history with external brokers.',
+      'How Long We Retain Data: Account profiles, watch progress, and submitted feedback are retained while your account remains active. Users can request an export of their personal data or complete account deletion at any time by contacting privacy@umbrellamovie.com.',
+      'Where Data Is Sent: Automated security checks and visitor comments may be verified through automated anti-spam and threat detection services.',
+    ],
+  },
+  copyright: {
+    title: 'Copyrighted Contents & Delisting Policy',
+    body: [
+      'Hosting Clarification: Please note that Umbrella Movie (https://umbrellamovie.com) does not host any copyrighted multimedia video files on its servers. The content on our website contains only metadata and links shared on the public internet. None of the files listed on this website are stored on our servers; all files are hosted on external third-party file hosts.',
+      'Takedown Service: We offer a dedicated, rapid service to remove links and content from our website if the copyright holder requests so. Removal requests are valid and processed if all of the following conditions are met:',
+      '• You, or your company, are the verified copyright holder or authorized legal agent of the content in question.',
+      '• You provide the exact, specific URL(s) to the content page on https://umbrellamovie.com.',
+      '• You provide the complete official name(s) of the copyrighted work in question.',
+      '• You send the removal request using an official, verifiable corporate or domain email address.',
+      'How to Submit: If your request complies with these rules, please email our legal desk at: legal@umbrellamovie.com. Please keep the correspondence polite and professional. We review and remove verified postings promptly, usually within 1 to 4 business days.',
     ],
   },
   terms: {
     title: 'Terms of Service',
     body: [
-      'All films, series, and clips hosted on Umbrella Movie are public-domain, Creative Commons licensed, or explicitly authorized for streaming.',
-      'Accounts are personal and support up to five viewer profiles including age-appropriate Kids profiles.',
-    ],
-  },
-  copyright: {
-    title: 'Copyright & Takedown Process',
-    body: [
-      'Umbrella Movie respects intellectual property rights globally. Every title displays its license attribution.',
-      'To file an authorized DMCA or rights notice, email legal@umbrellamovie.tv with the title URL, rights ownership proof, and contact signature.',
-    ],
-  },
-  disclaimer: {
-    title: 'Content & Licensing Disclaimer',
-    body: [
-      'Umbrella Movie lists titles only when the catalog record includes a public-domain, Creative Commons, or documented distribution authorization.',
-      'Availability can vary by region and by the terms of the relevant license. Contact support if a title or attribution needs review.',
-    ],
-  },
-  dmca: {
-    title: 'DMCA & Rights Notices',
-    body: [
-      'Rights holders can send a takedown or licensing notice to legal@umbrellamovie.tv.',
-      'Include the title URL, the protected work, your rights basis, and contact details so our team can review the request.',
+      'By accessing and using Umbrella Movie (https://umbrellamovie.com), you agree to be bound by these Terms of Service and all applicable regulations.',
+      'Platform Role: Umbrella Movie functions as an entertainment catalog, discovery index, and streaming interface. We do not host, store, or upload media files to our infrastructure. All video playback is rendered via external third-party embeds.',
+      'User Conduct: You agree to use the service for personal, non-commercial entertainment only. You agree not to attempt security penetration, automated scraping, or disruption of site infrastructure.',
+      'Profiles & Accounts: Accounts support multiple profiles, including dedicated Kids profiles with maturity protection. You are responsible for maintaining the confidentiality of your account credentials.',
+      'Limitation of Liability: Umbrella Movie is provided on an "as is" and "as available" basis. We disclaim all warranties regarding third-party stream continuity, audio-visual quality, or external content uptime.',
+      'Policy Updates: Umbrella Movie reserves the right to modify these terms at any time. Continued use of the platform constitutes acceptance of updated terms.',
     ],
   },
 };
@@ -179,7 +206,7 @@ export function Footer({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-xl rounded-2xl glass-dropdown p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-2xl rounded-2xl glass-dropdown p-6 sm:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto border border-white/10 bg-[#080B18]/95 backdrop-blur-xl">
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-display text-xl font-bold text-white">
                 {topic === 'brand'
@@ -251,10 +278,29 @@ export function Footer({
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 text-sm text-slate-300 leading-relaxed">
-                {LEGAL_COPY[topic].body.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                {LEGAL_COPY[topic].body.map((paragraph, index) => {
+                  if (paragraph.startsWith('• ')) {
+                    return (
+                      <p key={index} className="pl-3 sm:pl-4 flex items-start gap-2.5 text-slate-200">
+                        <span className="text-[#FFC400] font-bold text-base leading-none select-none">•</span>
+                        <span>{paragraph.slice(2)}</span>
+                      </p>
+                    );
+                  }
+                  const colonIdx = paragraph.indexOf(': ');
+                  if (colonIdx > 0 && colonIdx < 35) {
+                    const heading = paragraph.slice(0, colonIdx);
+                    const rest = paragraph.slice(colonIdx + 2);
+                    return (
+                      <p key={index}>
+                        <strong className="text-white font-semibold">{heading}:</strong>{' '}
+                        <span>{rest}</span>
+                      </p>
+                    );
+                  }
+                  return <p key={index}>{paragraph}</p>;
+                })}
               </div>
             )}
           </div>
