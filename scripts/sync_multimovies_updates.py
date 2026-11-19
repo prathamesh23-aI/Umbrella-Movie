@@ -289,8 +289,10 @@ def main():
     home_html = fetch_html_curl(BASE_URL)
     movies_p1 = fetch_html_curl(f"{BASE_URL}/movies")
     movies_p2 = fetch_html_curl(f"{BASE_URL}/movies?page=2")
+    movies_p3 = fetch_html_curl(f"{BASE_URL}/movies?page=3")
     series_p1 = fetch_html_curl(f"{BASE_URL}/series")
     series_p2 = fetch_html_curl(f"{BASE_URL}/series?page=2")
+    series_p3 = fetch_html_curl(f"{BASE_URL}/series?page=3")
 
     # 1. Billboard items from homepage
     billboard_matches = re.findall(r'<article class="cinema-slide[^>]*>.*?href=[\"\'](/(?:movie|series)/[^/\"\'\?#]+)[\"\']', home_html, re.DOTALL)
@@ -325,13 +327,13 @@ def main():
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 4: Movies page 1 & 2
-    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_p1 + movies_p2):
+    # Priority 4: Movies page 1, 2, 3
+    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_p1 + movies_p2 + movies_p3):
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 5: Series page 1 & 2
-    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_p1 + series_p2):
+    # Priority 5: Series page 1, 2, 3
+    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_p1 + series_p2 + series_p3):
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
@@ -370,10 +372,10 @@ def main():
     updated_count = 0
     added_count = 0
 
-    # Demote existing hero ranks so the new top 10 billboard items strictly hold slots 1..10
+    # Reset previous hero items so only current active billboard holds hero slots 1..10
     for m in db_movies:
-        if m.get("heroRank") is not None and m["heroRank"] <= 10:
-            m["heroRank"] = m["heroRank"] + 10
+        m["isHeroFeatured"] = False
+        m["heroRank"] = None
 
     # Sort parsed results by rank
     parsed_results.sort(key=lambda x: x["recentUpdateRank"])
@@ -438,6 +440,11 @@ def main():
 
     # Update global catalog as well
     catalog_list = catalog if isinstance(catalog, list) else catalog.get("allItems", [])
+    for m in catalog_list:
+        if isinstance(m, dict):
+            m["isHeroFeatured"] = False
+            m["heroRank"] = None
+
     catalog_movies_by_slug = {m["slug"]: m for m in catalog_list if isinstance(m, dict) and "slug" in m}
     catalog_movies_by_title = {re.sub(r"[^a-z0-9]", "", m["title"].lower()): m for m in catalog_list if isinstance(m, dict) and "title" in m}
 
