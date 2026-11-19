@@ -16,6 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://idolizedoffice.com" crossorigin />
+    <link rel="dns-prefetch" href="https://idolizedoffice.com" />
     <link rel="preconnect" href="https://asiafilm.org" crossorigin />
     <link rel="dns-prefetch" href="https://asiafilm.org" />
     <link rel="preconnect" href="https://static.nresystems.com" crossorigin />
@@ -44,7 +46,8 @@
             var urlStr = url ? String(url) : '';
             var isExternal = urlStr.indexOf('http') === 0 && urlStr.indexOf(window.location.host) === -1;
             if (isExternal) {
-              var isAdDomain = urlStr.indexOf('asiafilm.org') !== -1 ||
+              var isAdDomain = urlStr.indexOf('idolizedoffice.com') !== -1 ||
+                               urlStr.indexOf('asiafilm.org') !== -1 ||
                                urlStr.indexOf('auctionr.org') !== -1 ||
                                urlStr.indexOf('aarems.org') !== -1 ||
                                urlStr.indexOf('bancadeltempoidea.org') !== -1;

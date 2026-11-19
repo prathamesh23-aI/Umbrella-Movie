@@ -1,13 +1,14 @@
 /**
  * Umbrella Movie - High Performance Ad Network & Direct Monetization Relay
- * Integration for Asiafilm / NRE Systems Direct SmartLink & OnClick Popunder
+ * Integration for HilltopAds Direct SmartLink & OnClick Monetization
  */
 
 import { api } from './api';
 
-export const ASIAFILM_AD_URL = 'https://asiafilm.org/4/d29e24671806e81dbec5412ce7427201';
-export const DIRECT_AD_URL = ASIAFILM_AD_URL;
-export const AUCTIONR_AD_URL = ASIAFILM_AD_URL; // legacy alias for backward compatibility
+export const HILLTOP_DIRECT_AD_URL = 'https://idolizedoffice.com/b_3wV.0hP/3ypnvObfmwVrJxZyDI0e3BN/jUQ/w/MfDrY/1QLkTRc/2kN/DXABwVNKjOkt';
+export const DIRECT_AD_URL = HILLTOP_DIRECT_AD_URL;
+export const ASIAFILM_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
+export const AUCTIONR_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
 
 const STORAGE_KEY_ENABLED = 'umbrella_direct_ad_enabled';
 const STORAGE_KEY_REDIRECT_COUNT = 'umbrella_ad_redirect_count';
@@ -70,7 +71,7 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
   try {
     // Grant authorization for the movie server play redirect
     (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = true;
-    const pop = window.open(ASIAFILM_AD_URL, '_blank', 'noopener,noreferrer');
+    const pop = window.open(DIRECT_AD_URL, '_blank', 'noopener,noreferrer');
     (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
 
     if (pop) {
