@@ -102,6 +102,59 @@ export function MovieDetailView({
     };
   }, [slug]);
 
+  // Dynamic SEO metadata injection for movie/series detail
+  useEffect(() => {
+    if (!movie) return;
+
+    const previousTitle = document.title;
+    const isSeries = movie.type === 'series';
+    const typeLabel = isSeries ? 'Web Series' : 'Movie';
+    const seoTitle = `Watch ${movie.title} (${movie.releaseYear || ''}) ${typeLabel} Free Online in HD | Umbrella Movie`;
+    document.title = seoTitle;
+
+    // Update meta description
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const prevDesc = metaDesc?.getAttribute('content') || '';
+    if (metaDesc && movie.synopsis) {
+      metaDesc.setAttribute('content', `Stream ${movie.title} (${movie.releaseYear}) in full HD on Umbrella Movie. ${movie.synopsis.slice(0, 160)}`);
+    }
+
+    // Inject JSON-LD Schema for Movie/TVSeries Google rich snippets
+    const scriptId = 'jsonld-movie-schema';
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+    const schemaData = {
+      '@context': 'https://schema.org',
+      '@type': isSeries ? 'TVSeries' : 'Movie',
+      name: movie.title,
+      description: movie.synopsis,
+      image: movie.posterUrl || movie.backdropUrl,
+      datePublished: String(movie.releaseYear || ''),
+      genre: movie.genres || [],
+      aggregateRating: movie.imdbRating ? {
+        '@type': 'AggregateRating',
+        ratingValue: movie.imdbRating,
+        bestRating: 10,
+        ratingCount: Math.round((movie.popularityScore || 50) * 10),
+      } : undefined,
+    };
+    script.textContent = JSON.stringify(schemaData);
+
+    return () => {
+      document.title = previousTitle;
+      if (metaDesc && prevDesc) {
+        metaDesc.setAttribute('content', prevDesc);
+      }
+      const existingScript = document.getElementById(scriptId);
+      if (existingScript) existingScript.remove();
+    };
+  }, [movie]);
+
   const handleShare = async () => {
     if (!movie) return;
     const shareUrl = `${window.location.origin}/#movie/${movie.slug}`;

@@ -191,9 +191,18 @@ function UmbrellaAppShell() {
     };
   }, []);
 
-  // Sync browser hash navigation for shareable detail pages and coming soon section
+  // Sync browser path and hash navigation for shareable detail pages and SEO crawler indexing
   useEffect(() => {
-    const onHashChange = () => {
+    const handleUrlRoute = () => {
+      const pathname = window.location.pathname;
+      if (pathname.startsWith('/movie/')) {
+        const pathSlug = decodeURIComponent(pathname.slice('/movie/'.length)).replace(/\/$/, '');
+        if (pathSlug) {
+          setSelectedSlug(pathSlug);
+          return;
+        }
+      }
+
       const hash = window.location.hash;
       if (hash.startsWith('#movie/')) {
         setSelectedSlug(decodeURIComponent(hash.slice('#movie/'.length)));
@@ -204,8 +213,14 @@ function UmbrellaAppShell() {
         setSelectedSlug(null);
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+
+    handleUrlRoute();
+    window.addEventListener('hashchange', handleUrlRoute);
+    window.addEventListener('popstate', handleUrlRoute);
+    return () => {
+      window.removeEventListener('hashchange', handleUrlRoute);
+      window.removeEventListener('popstate', handleUrlRoute);
+    };
   }, []);
 
   const openMovieDetail = useCallback((movie: MovieItem) => {
