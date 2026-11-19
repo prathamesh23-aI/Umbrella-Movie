@@ -372,80 +372,6 @@ function UmbrellaAppShell() {
     return catalog.allItems.filter((m) => isPlayable(m));
   }, [catalog, isPlayable]);
 
-  const handlePlayNextMovie = useCallback(
-    (nextM: MovieItem) => {
-      const firstEpisode =
-        nextM.type === 'series' && Array.isArray(nextM.episodes) && nextM.episodes.length > 0
-          ? [...nextM.episodes].sort((a, b) => {
-              const sDiff = (Number(a.seasonNumber) || 1) - (Number(b.seasonNumber) || 1);
-              if (sDiff !== 0) return sDiff;
-              return (Number(a.episodeNumber) || 1) - (Number(b.episodeNumber) || 1);
-            })[0]
-          : undefined;
-
-      handlePlayMovie(nextM, firstEpisode, 0, 0);
-    },
-    [handlePlayMovie]
-  );
-
-  // Netflix-style intelligent next-up recommendation engine:
-  // - When a series finishes its last episode/season: finds the best next Web Series matching genre (Action, etc.) and language!
-  // - When a movie finishes its last few minutes: finds the best next Movie matching genre (Action, etc.) and language!
-  const nextMovie = useMemo(() => {
-    if (!playerState?.movie || !catalog?.allItems) return undefined;
-    const current = playerState.movie;
-    const pool = playableMovies.length > 0 ? playableMovies : catalog.allItems;
-
-    // Filter out current title, upcoming non-released titles, and demo stubs
-    const candidates = pool.filter(
-      (m) =>
-        m.id !== current.id &&
-        m.releaseStatus !== 'upcoming' &&
-        m.slug !== 'jailer-2' &&
-        m.slug !== 'ramayana-rise-of-a-legend'
-    );
-
-    // Strictly prefer the exact same content type (series -> series, movie -> movie)
-    const sameTypeCandidates = candidates.filter((m) => m.type === current.type);
-    const candidateList = sameTypeCandidates.length > 0 ? sameTypeCandidates : candidates;
-
-    const scored = candidateList
-      .map((candidate) => {
-        // Genre matching (e.g. Action, Sci-Fi, Thriller)
-        const sharedGenres =
-          candidate.genres?.filter((g) => current.genres?.includes(g)).length || 0;
-        const genreScore = sharedGenres * 20;
-
-        // Action genre priority bonus
-        const actionBonus =
-          current.genres?.some((g) => /action/i.test(g)) &&
-          candidate.genres?.some((g) => /action/i.test(g))
-            ? 25
-            : 0;
-
-        // Language matching (e.g. Hindi -> Hindi, English -> English, Korean -> Korean)
-        const currentLang = (current.language || '').trim().toLowerCase();
-        const candLang = (candidate.language || '').trim().toLowerCase();
-        const sameLanguage = currentLang && candLang && currentLang === candLang ? 35 : 0;
-
-        // Regional / Country matching
-        const sameCountry =
-          current.country && candidate.country && current.country === candidate.country ? 10 : 0;
-
-        // IMDb rating & popularity quality weighting
-        const ratingScore = (Number(candidate.imdbRating) || 7.0) * 3;
-        const popularityBonus = candidate.isTrending ? 10 : candidate.isRecentlyAdded ? 6 : 0;
-
-        const totalScore =
-          genreScore + actionBonus + sameLanguage + sameCountry + ratingScore + popularityBonus;
-
-        return { candidate, score: totalScore };
-      })
-      .sort((a, b) => b.score - a.score);
-
-    return scored[0]?.candidate;
-  }, [playerState?.movie, catalog?.allItems, playableMovies]);
-
   // Netflix-style curated swimlanes
   const top10Row = useMemo(() => {
     if (!catalog) return [];
@@ -1318,14 +1244,12 @@ function UmbrellaAppShell() {
           episode={playerState.episode}
           initialPositionSec={playerState.initialPositionSec}
           initialServerIndex={playerState.initialServerIndex}
-          nextMovie={nextMovie}
           onClose={() => setPlayerState(null)}
           onSelectEpisode={(ep) =>
             setPlayerState((prev) =>
-              prev ? { ...prev, episode: ep, initialPositionSec: 0, initialServerIndex: 0 } : null
+              prev ? { ...prev, episode: ep, initialPositionSec: 0 } : null
             )
           }
-          onPlayNextMovie={handlePlayNextMovie}
         />
         </Suspense>
       )}
