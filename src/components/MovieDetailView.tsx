@@ -215,7 +215,7 @@ export function MovieDetailView({
               <span className={`h-2 w-2 rounded-full ${isUpcoming ? 'bg-amber-400' : hasPlayableSource ? 'bg-emerald-400' : 'bg-slate-400'}`} />
               {isUpcoming ? 'Coming soon' : hasPlayableSource ? 'Ready to watch' : 'Catalog listing'}
             </span>
-            {movie.mediaAssets.slice(0, 2).map((asset) => <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span>)}
+            {Array.isArray(movie.mediaAssets) && movie.mediaAssets.slice(0, 2).map((asset) => asset?.quality ? <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span> : null)}
           </div>
           {!isUpcoming && hasPlayableSource ? (
             <button

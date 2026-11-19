@@ -99,7 +99,7 @@ export function VideoPlayerModal({
     return embedServers.length > 0 ? 0 : -1;
   });
 
-  const [selectedAsset, setSelectedAsset] = useState<MediaAsset>(mediaAssets[0]);
+  const [selectedAsset, setSelectedAsset] = useState<MediaAsset | undefined>(mediaAssets[0]);
   const [hlsLevels, setHlsLevels] = useState<{ index: number; label: string }[]>([]);
   const [selectedHlsLevel, setSelectedHlsLevel] = useState<number>(-1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -872,7 +872,7 @@ export function VideoPlayerModal({
                 <span>
                   {selectedHlsLevel >= 0
                     ? hlsLevels[selectedHlsLevel]?.label
-                    : selectedAsset.quality}
+                    : selectedAsset?.quality || 'Auto HD'}
                 </span>
               </button>
 
@@ -1013,12 +1013,12 @@ export function VideoPlayerModal({
                             setSelectedAsset(asset);
                             setSettingsTab('none');
                           }}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${selectedAsset.id === asset.id
+                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${selectedAsset?.id === asset.id
                               ? 'bg-[#FFC400] text-[#080B18] font-semibold'
                               : 'text-slate-200 hover:bg-white/5'
                             }`}
                         >
-                          {asset.quality} ({asset.format.toUpperCase()})
+                          {asset.quality || 'HD'} ({asset.format ? asset.format.toUpperCase() : 'MP4'})
                         </button>
                       ))
                     )}
