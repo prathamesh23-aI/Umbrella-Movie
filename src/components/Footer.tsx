@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { useAdvertising } from '../context/AdvertisingContext';
 import { BrandLogo } from './BrandLogo';
 import { PopcornMascot } from './PopcornMascot';
 
@@ -117,7 +116,6 @@ export function Footer({
   requestedTopic?: FooterTopic;
   onTopicHandled?: () => void;
 }) {
-  const { setConsentModalOpen } = useAdvertising();
   const [topic, setTopic] = useState<FooterTopic>(null);
 
   useEffect(() => {
@@ -141,13 +139,6 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
-            <button
-              type="button"
-              onClick={() => setConsentModalOpen(true)}
-              className="hover:text-[#FFC400] transition-colors cursor-pointer"
-            >
-              Ad Consent Settings
-            </button>
             <button
               type="button"
               onClick={() => setTopic('brand')}

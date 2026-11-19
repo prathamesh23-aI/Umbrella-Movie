@@ -174,14 +174,8 @@ export function AdvertisingProvider({ children }: { children: ReactNode }) {
     };
   }, [simulateAdBlock]);
 
-  // Respect 10s dwell rule before showing initial privacy consent banner
-  useEffect(() => {
-    if (hasChosenConsent) return;
-    const timer = window.setTimeout(() => {
-      setConsentModalOpen(true);
-    }, 10500);
-    return () => window.clearTimeout(timer);
-  }, [hasChosenConsent]);
+  // Privacy consent banner timer removed as requested
+  // Previously auto-opened consentModalOpen after 10.5 seconds
 
   const setConsentPreference = useCallback(
     (level: AdConsentLevel) => {
@@ -391,52 +385,6 @@ export function AdvertisingProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-
-      {/* Consent Management Banner / Dialog */}
-      {consentModalOpen && (
-        <aside
-          aria-label="Advertising & Privacy Consent Preferences"
-          className="fixed bottom-5 right-5 z-40 w-[calc(100vw-2.5rem)] max-w-md rounded-2xl border border-white/15 bg-[#111827]/95 backdrop-blur-md p-5 shadow-2xl space-y-3.5"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-[#FFC400] shrink-0" />
-              <h4 className="font-display text-sm font-bold text-white">
-                Advertising & Privacy Preferences
-              </h4>
-            </div>
-            <button
-              type="button"
-              onClick={() => setConsentModalOpen(false)}
-              className="text-slate-400 hover:text-white cursor-pointer"
-              aria-label="Close privacy preferences"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Advertising is the primary revenue source that keeps Umbrella Movie free. We respect your browser privacy and ad-blocker settings—choose how ads are tailored for your session:
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => setConsentPreference('personalized')}
-              className="h-9 px-3.5 rounded-lg bg-[#FFC400] hover:bg-[#FFD133] text-[#080B18] text-xs font-semibold cursor-pointer whitespace-nowrap"
-            >
-              Allow Personalized Ads
-            </button>
-            <button
-              type="button"
-              onClick={() => setConsentPreference('contextual_only')}
-              className="h-9 px-3.5 rounded-lg border border-white/15 bg-[#080B18] hover:border-white/30 text-xs font-medium text-slate-200 cursor-pointer whitespace-nowrap"
-            >
-              Contextual Ads Only
-            </button>
-          </div>
-        </aside>
-      )}
     </AdvertisingContext.Provider>
   );
 }
