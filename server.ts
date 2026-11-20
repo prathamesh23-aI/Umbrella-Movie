@@ -1,5 +1,6 @@
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { spawn } from 'node:child_process';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
@@ -61,6 +62,15 @@ function requireRole(...roles: Array<'super_admin' | 'admin' | 'content_manager'
     }
     next();
   };
+}
+
+function triggerSitemapUpdate(): void {
+  try {
+    const cp = spawn('node', ['scripts/generate-sitemap.js'], { detached: true, stdio: 'ignore' });
+    cp.unref();
+  } catch (err) {
+    console.error('Failed to trigger sitemap update:', err);
+  }
 }
 
 async function startServer() {
@@ -1113,6 +1123,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       imported.push(normalized);
     }
     saveDb();
+    triggerSitemapUpdate();
     res.status(200).json({ imported: imported.length, updated, added: imported.length - updated, movies: imported });
   });
 
@@ -1232,6 +1243,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     };
     db.notifications.unshift(notification);
     saveDb();
+    triggerSitemapUpdate();
 
     res.status(201).json({
       movie: newMovie,
@@ -1320,6 +1332,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     };
     db.notifications.unshift(broadcast);
     saveDb();
+    triggerSitemapUpdate();
 
     res.status(201).json({
       movie,

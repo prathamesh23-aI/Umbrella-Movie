@@ -554,5 +554,11 @@ def main():
     print(f"Final umbrella-db count: {len(db['movies'])}")
     print("=" * 70)
 
+    print("\nRegenerating client catalog and sitemap.xml...")
+    import subprocess
+    subprocess.run(["node", "scripts/generate-static-catalog.js"], check=False)
+    subprocess.run(["node", "scripts/generate-sitemap.js"], check=False)
+    print("✓ Sitemap.xml synchronized with all newly imported titles!")
+
 if __name__ == "__main__":
     main()

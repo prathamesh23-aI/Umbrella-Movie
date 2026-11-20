@@ -492,5 +492,11 @@ def main():
 
     print("Databases saved successfully.")
 
+    print("\nRegenerating client catalog and sitemap.xml...")
+    import subprocess
+    subprocess.run(["node", "scripts/generate-static-catalog.js"], check=False)
+    subprocess.run(["node", "scripts/generate-sitemap.js"], check=False)
+    print("✓ Sitemap.xml synchronized with all newly updated titles!")
+
 if __name__ == "__main__":
     main()

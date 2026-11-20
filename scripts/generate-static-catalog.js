@@ -139,3 +139,19 @@ fs.mkdirSync(outputDir, { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(catalog));
 const sizeMb = (fs.statSync(outputPath).size / (1024 * 1024)).toFixed(2);
 console.log(`✓ Pre-generated static catalog: ${outputPath} (${sizeMb} MB, ${movies.length} titles)`);
+
+// Automatically synchronize Google Search Console sitemap.xml
+try {
+  const { generateSitemap } = await import('./generate-sitemap.js');
+  if (typeof generateSitemap === 'function') {
+    generateSitemap();
+  }
+} catch (e) {
+  // Fallback direct execution
+  console.log('Synchronizing sitemap.xml...');
+  import('node:child_process').then(({ execSync }) => {
+    try {
+      execSync('node scripts/generate-sitemap.js', { stdio: 'inherit' });
+    } catch {}
+  });
+}
