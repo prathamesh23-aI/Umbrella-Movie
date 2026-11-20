@@ -285,14 +285,17 @@ def parse_title_page(path, rank=999, is_billboard=False):
     }
 
 def main():
-    print("Fetching multimovies homepage, /movies and /series pages...")
+    print("Fetching multimovies homepage, /movies, /series and /episodes pages...")
     home_html = fetch_html_curl(BASE_URL)
     movies_p1 = fetch_html_curl(f"{BASE_URL}/movies")
     movies_p2 = fetch_html_curl(f"{BASE_URL}/movies?page=2")
     movies_p3 = fetch_html_curl(f"{BASE_URL}/movies?page=3")
+    movies_p4 = fetch_html_curl(f"{BASE_URL}/movies?page=4")
     series_p1 = fetch_html_curl(f"{BASE_URL}/series")
     series_p2 = fetch_html_curl(f"{BASE_URL}/series?page=2")
     series_p3 = fetch_html_curl(f"{BASE_URL}/series?page=3")
+    series_p4 = fetch_html_curl(f"{BASE_URL}/series?page=4")
+    episodes_html = fetch_html_curl(f"{BASE_URL}/episodes")
 
     # 1. Billboard items from homepage
     billboard_matches = re.findall(r'<article class="cinema-slide[^>]*>.*?href=[\"\'](/(?:movie|series)/[^/\"\'\?#]+)[\"\']', home_html, re.DOTALL)
@@ -309,10 +312,14 @@ def main():
         section_links[s_name] = links
         print(f"Section '{s_name}': {len(links)} titles.")
 
+    # 3. Extract series from /episodes page
+    episodes_series_slugs = list(dict.fromkeys(re.findall(r'/series/([^/\"\'\?#]+)/season/', episodes_html)))
+    print(f"Extracted {len(episodes_series_slugs)} active series from /episodes: {episodes_series_slugs}")
+
     # Combine in priority order
     ordered_paths = []
     
-    # Priority 1: Billboard
+    # Priority 1: Billboard (top spotlight slots)
     for p in billboard_paths:
         if p not in ordered_paths:
             ordered_paths.append((p, True)) # is_billboard = True
@@ -327,13 +334,22 @@ def main():
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 4: Movies page 1, 2, 3
-    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_p1 + movies_p2 + movies_p3):
+    # Priority 4: Latest episodes section & /episodes series
+    for p in section_links.get("Latest episodes", []):
+        if not any(x[0] == p for x in ordered_paths):
+            ordered_paths.append((p, False))
+    for slug in episodes_series_slugs:
+        p = f"/series/{slug}"
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 5: Series page 1, 2, 3
-    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_p1 + series_p2 + series_p3):
+    # Priority 5: Movies page 1, 2, 3, 4
+    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_p1 + movies_p2 + movies_p3 + movies_p4):
+        if not any(x[0] == p for x in ordered_paths):
+            ordered_paths.append((p, False))
+
+    # Priority 6: Series page 1, 2, 3, 4
+    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_p1 + series_p2 + series_p3 + series_p4):
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
