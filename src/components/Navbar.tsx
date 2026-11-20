@@ -284,7 +284,8 @@ export function Navbar({
           ))}
           <div className="h-px bg-white/10 my-1" />
           <button type="button" onClick={() => { onNavigate('genres'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">Genres & Collections</button>
-          <button type="button" onClick={() => { onSelectCategory('top_rated'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">Top Rated & Recently Updated</button>
+          <button type="button" onClick={() => { onSelectCategory('recent'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">✨ Recently Updated</button>
+          <button type="button" onClick={() => { onSelectCategory('top_rated'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">★ Top Rated Masterpieces</button>
           <button type="button" onClick={() => { onOpenSOS('help'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">SOS · Help & Support</button>
           {user && (
             <button

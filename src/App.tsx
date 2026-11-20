@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
 import { NativeAdBanner } from './components/NativeAdBanner';
 import { Footer, type FooterTopic } from './components/Footer';
@@ -51,6 +51,63 @@ const SearchOverlay = lazy(() =>
 const VideoPlayerModal = lazy(() =>
   import('./components/VideoPlayerModal').then((module) => ({ default: module.VideoPlayerModal }))
 );
+
+export type CuratedCatalogType =
+  | 'recently_added_movies'
+  | 'recently_added_series'
+  | 'recently_updated'
+  | 'top_10'
+  | 'popular_series'
+  | 'blockbuster_movies'
+  | 'top_rated'
+  | 'action_scifi'
+  | null;
+
+function getCuratedCatalogTitle(view: CuratedCatalogType): string {
+  switch (view) {
+    case 'recently_added_movies':
+      return 'Recently Added Movies';
+    case 'recently_added_series':
+      return 'Recently Added Web Series & TV Shows';
+    case 'recently_updated':
+      return 'Recently Updated Movies & Series';
+    case 'top_10':
+      return 'Top 10 in Movies & TV Today';
+    case 'popular_series':
+      return 'Popular TV Shows & Web Series';
+    case 'blockbuster_movies':
+      return 'Blockbuster Movies';
+    case 'top_rated':
+      return 'Critically Acclaimed & Top Rated';
+    case 'action_scifi':
+      return 'Action, Sci-Fi & Adrenaline';
+    default:
+      return 'Explore Titles';
+  }
+}
+
+function getCuratedCatalogSubtitle(view: CuratedCatalogType): string {
+  switch (view) {
+    case 'recently_added_movies':
+      return 'Freshly released and updated movies with 7 HD stream servers.';
+    case 'recently_added_series':
+      return 'Latest binge-worthy seasons and episodes streaming in 1080p.';
+    case 'recently_updated':
+      return 'All recently added movies and series in one curated destination.';
+    case 'top_10':
+      return 'The 10 most popular and trending titles across all streaming platforms today.';
+    case 'popular_series':
+      return 'Top-ranking web series and bingeable television hits.';
+    case 'blockbuster_movies':
+      return 'High-budget theatrical hits, fan-favorites, and box office smashes.';
+    case 'top_rated':
+      return 'Highest IMDb-rated masterpieces and critically acclaimed cinema.';
+    case 'action_scifi':
+      return 'High-octane action, mind-bending sci-fi, and pulse-pounding thrillers.';
+    default:
+      return 'Browse all titles available to stream on Umbrella Movie.';
+  }
+}
 
 function ToastStack() {
   const { toasts, dismissToast } = useAuth();
@@ -124,6 +181,7 @@ function UmbrellaAppShell() {
   const [catalogSort, setCatalogSort] = useState<
     'default' | 'popular' | 'rating' | 'newest' | 'oldest' | 'title' | 'recent'
   >('default');
+  const [selectedCuratedView, setSelectedCuratedView] = useState<CuratedCatalogType>(null);
   const [requestedFooterTopic, setRequestedFooterTopic] = useState<FooterTopic>(null);
   const [facetBrowse, setFacetBrowse] = useState(false);
   const [catalogPageSize, setCatalogPageSize] = useState(48);
@@ -146,6 +204,7 @@ function UmbrellaAppShell() {
     catalogSort,
     catalogQuery,
     selectedLetter,
+    selectedCuratedView,
   ]);
 
   const loadCatalog = useCallback(async () => {
@@ -244,6 +303,7 @@ function UmbrellaAppShell() {
   const handleNavigate = useCallback(
     (section: NavSection) => {
       closeMovieDetail();
+      setSelectedCuratedView(null);
       setActiveSection(section);
       if (section === 'dashboard') {
         setDashboardTab('library');
@@ -273,8 +333,40 @@ function UmbrellaAppShell() {
     [closeMovieDetail]
   );
 
+  const openCuratedCatalog = useCallback(
+    (view: CuratedCatalogType) => {
+      closeMovieDetail();
+      setSelectedCuratedView(view);
+      setActiveSection('movies');
+      if (view === 'recently_added_series' || view === 'popular_series') {
+        setSelectedTypeFilter('series');
+      } else if (view === 'recently_added_movies' || view === 'blockbuster_movies') {
+        setSelectedTypeFilter('movie');
+      } else {
+        setSelectedTypeFilter('all');
+      }
+      setCatalogQuery('');
+      setSelectedLetter('All');
+      setSelectedGenreTab('All');
+      setSelectedLanguage('All');
+      setSelectedRegion('All');
+      setSelectedCollectionId(null);
+      if (view === 'top_10' || view === 'top_rated') {
+        setCatalogSort('rating');
+      } else if (view === 'popular_series' || view === 'blockbuster_movies') {
+        setCatalogSort('popular');
+      } else {
+        setCatalogSort('recent');
+      }
+      setFacetBrowse(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [closeMovieDetail]
+  );
+
   const selectCatalogGenre = useCallback((genre: string) => {
     closeMovieDetail();
+    setSelectedCuratedView(null);
     setActiveSection('movies');
     setCatalogQuery('');
     setSelectedLetter('All');
@@ -290,6 +382,7 @@ function UmbrellaAppShell() {
 
   const selectCatalogCollection = useCallback((collectionId: string) => {
     closeMovieDetail();
+    setSelectedCuratedView(null);
     setActiveSection('movies');
     setCatalogQuery('');
     setSelectedLetter('All');
@@ -304,19 +397,8 @@ function UmbrellaAppShell() {
   }, [closeMovieDetail]);
 
   const selectCatalogCategory = useCallback((category: 'top_rated' | 'recent') => {
-    closeMovieDetail();
-    setActiveSection('movies');
-    setCatalogQuery('');
-    setSelectedLetter('All');
-    setSelectedTypeFilter('all');
-    setSelectedGenreTab('All');
-    setSelectedLanguage('All');
-    setSelectedRegion('All');
-    setSelectedCollectionId(null);
-    setCatalogSort(category === 'top_rated' ? 'rating' : 'recent');
-    setFacetBrowse(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [closeMovieDetail]);
+    openCuratedCatalog(category === 'top_rated' ? 'top_rated' : 'recently_updated');
+  }, [openCuratedCatalog]);
 
   const selectMovieBySlug = useCallback(
     (slug: string) => {
@@ -414,15 +496,25 @@ function UmbrellaAppShell() {
 
   const popularSeriesRow = useMemo(() => {
     if (!catalog?.allItems) return [];
-    return catalog.allItems
+    return [...catalog.allItems]
       .filter((item) => item.type === 'series' && item.releaseStatus !== 'upcoming')
+      .sort(
+        (a, b) =>
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+      )
       .slice(0, 24);
   }, [catalog?.allItems]);
 
   const blockbusterMoviesRow = useMemo(() => {
     if (!catalog?.allItems) return [];
-    return catalog.allItems
+    return [...catalog.allItems]
       .filter((item) => item.type === 'movie' && item.releaseStatus !== 'upcoming')
+      .sort(
+        (a, b) =>
+          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
+          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
+      )
       .slice(0, 24);
   }, [catalog?.allItems]);
 
@@ -467,19 +559,46 @@ function UmbrellaAppShell() {
     if (!catalog || !Array.isArray(catalog.allItems)) return [];
     let list = catalog.allItems;
 
-    // Content Type Filter (All / Movies / Web Series)
-    if (selectedTypeFilter === 'movie') {
-      list = list.filter((m) => m.type === 'movie');
-    } else if (selectedTypeFilter === 'series') {
-      list = list.filter((m) => m.type === 'series');
-    } else if (activeSection === 'movies' && !facetBrowse) {
-      list = list.filter((m) => m.type === 'movie');
-    } else if (activeSection === 'series' && !facetBrowse) {
-      list = list.filter((m) => m.type === 'series');
-    } else if (activeSection === 'coming-soon') {
-      list = upcomingMovies;
-    } else if (activeSection === 'watchlist') {
-      list = list.filter((m) => watchlistIds.includes(m.id));
+    // 1. Curated Catalog Slice Filtering (Opens ONLY that catalog, not the entire list!)
+    if (selectedCuratedView === 'recently_added_movies') {
+      list = list.filter((m) => Boolean(m.isRecentlyAdded) && m.type === 'movie');
+    } else if (selectedCuratedView === 'recently_added_series') {
+      list = list.filter((m) => Boolean(m.isRecentlyAdded) && m.type === 'series');
+    } else if (selectedCuratedView === 'recently_updated') {
+      list = list.filter((m) => Boolean(m.isRecentlyAdded));
+    } else if (selectedCuratedView === 'top_10') {
+      const top10Ids = new Set(top10Row.map((m) => m.id));
+      list = list.filter((m) => top10Ids.has(m.id));
+    } else if (selectedCuratedView === 'popular_series') {
+      list = list.filter((m) => m.type === 'series' && m.releaseStatus !== 'upcoming');
+    } else if (selectedCuratedView === 'blockbuster_movies') {
+      list = list.filter((m) => m.type === 'movie' && m.releaseStatus !== 'upcoming');
+    } else if (selectedCuratedView === 'top_rated') {
+      list = list.filter((m) => (m.imdbRating || 0) >= 7.8 && m.releaseStatus !== 'upcoming');
+    } else if (selectedCuratedView === 'action_scifi') {
+      list = list.filter(
+        (item) =>
+          item.releaseStatus !== 'upcoming' &&
+          (item.genres?.includes('Action') ||
+            item.genres?.includes('Sci-Fi') ||
+            item.genres?.includes('Thriller') ||
+            item.genres?.includes('Adventure'))
+      );
+    } else {
+      // Content Type Filter (All / Movies / Web Series)
+      if (selectedTypeFilter === 'movie') {
+        list = list.filter((m) => m.type === 'movie');
+      } else if (selectedTypeFilter === 'series') {
+        list = list.filter((m) => m.type === 'series');
+      } else if (activeSection === 'movies' && !facetBrowse) {
+        list = list.filter((m) => m.type === 'movie');
+      } else if (activeSection === 'series' && !facetBrowse) {
+        list = list.filter((m) => m.type === 'series');
+      } else if (activeSection === 'coming-soon') {
+        list = upcomingMovies;
+      } else if (activeSection === 'watchlist') {
+        list = list.filter((m) => watchlistIds.includes(m.id));
+      }
     }
 
     // A-Z Alphabetical Index Filter
@@ -517,7 +636,10 @@ function UmbrellaAppShell() {
     }
 
     const sorted = [...list];
-    if (catalogSort === 'rating') {
+    if (selectedCuratedView === 'top_10' && !hasQuery && (catalogSort === 'default' || catalogSort === 'rating')) {
+      const orderMap = new Map(top10Row.map((m, idx) => [m.id, idx]));
+      sorted.sort((a, b) => (orderMap.get(a.id) ?? 99) - (orderMap.get(b.id) ?? 99));
+    } else if (catalogSort === 'rating') {
       sorted.sort(
         (a, b) =>
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0) ||
@@ -543,14 +665,16 @@ function UmbrellaAppShell() {
       );
     } else if (catalogSort === 'title') {
       sorted.sort(compareTitles);
-    } else if (catalogSort === 'recent') {
-      sorted.sort(
-        (a, b) =>
-          Number(Boolean(b.isRecentlyAdded)) - Number(Boolean(a.isRecentlyAdded)) ||
-          ((a as any).recentUpdateRank || 9999) - ((b as any).recentUpdateRank || 9999) ||
+    } else if (catalogSort === 'recent' || selectedCuratedView?.startsWith('recently_')) {
+      sorted.sort((a, b) => {
+        const aRank = (a as any).heroRank || (a as any).recentUpdateRank || 9999;
+        const bRank = (b as any).heroRank || (b as any).recentUpdateRank || 9999;
+        if (aRank !== bRank) return aRank - bRank;
+        return (
           (Number(b.releaseYear) || 0) - (Number(a.releaseYear) || 0) ||
           (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      );
+        );
+      });
     } else if (hasQuery) {
       // Relevance sorting when query is present (name match relevance tier, then alphabetical by title)
       const scoreMap = new Map(scoredList.map((e) => [e.movie.id, e.score]));
@@ -566,6 +690,8 @@ function UmbrellaAppShell() {
     return sorted;
   }, [
     catalog,
+    selectedCuratedView,
+    top10Row,
     activeSection,
     selectedTypeFilter,
     selectedGenreTab,
@@ -700,6 +826,7 @@ function UmbrellaAppShell() {
                   items={top10Row.map((movie) => ({ movie }))}
                   onSelectMovie={openMovieDetail}
                   onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  onViewAll={() => openCuratedCatalog('top_10')}
                   isTop10={true}
                 />
               )}
@@ -736,7 +863,7 @@ function UmbrellaAppShell() {
                   }))}
                   onSelectMovie={openMovieDetail}
                   onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => handleNavigate('series')}
+                  onViewAll={() => openCuratedCatalog('popular_series')}
                 />
               )}
 
@@ -751,7 +878,7 @@ function UmbrellaAppShell() {
                   }))}
                   onSelectMovie={openMovieDetail}
                   onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => handleNavigate('movies')}
+                  onViewAll={() => openCuratedCatalog('blockbuster_movies')}
                 />
               )}
 
@@ -766,6 +893,7 @@ function UmbrellaAppShell() {
                   }))}
                   onSelectMovie={openMovieDetail}
                   onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  onViewAll={() => openCuratedCatalog('top_rated')}
                 />
               )}
 
@@ -780,6 +908,7 @@ function UmbrellaAppShell() {
                   }))}
                   onSelectMovie={openMovieDetail}
                   onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
+                  onViewAll={() => openCuratedCatalog('action_scifi')}
                 />
               )}
 
@@ -805,8 +934,8 @@ function UmbrellaAppShell() {
                   .slice(0, 36)}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie) => handlePlayMovie(movie)}
-                onBrowseMovies={() => handleNavigate('movies')}
-                onBrowseSeries={() => handleNavigate('series')}
+                onBrowseMovies={() => openCuratedCatalog('recently_added_movies')}
+                onBrowseSeries={() => openCuratedCatalog('recently_added_series')}
               />
 
               {/* Sponsored Cinema Partner Ad Banner */}
@@ -870,10 +999,12 @@ function UmbrellaAppShell() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
               <div>
                 <p className="text-xs font-semibold text-[#FFC400]">
-                  Umbrella Movie Catalog
+                  {selectedCuratedView ? 'Curated Catalog Collection' : 'Umbrella Movie Catalog'}
                 </p>
                 <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
-                  {selectedCollectionId
+                  {selectedCuratedView
+                    ? getCuratedCatalogTitle(selectedCuratedView)
+                    : selectedCollectionId
                     ? catalog.collections.find((collection) => collection.id === selectedCollectionId)?.title || 'Collection'
                     : selectedGenreTab !== 'All'
                     ? `${selectedGenreTab} Titles`
@@ -892,7 +1023,23 @@ function UmbrellaAppShell() {
                     : 'Explore Titles'}
                 </h1>
                 <p className="text-xs text-slate-400 mt-1.5 flex flex-wrap items-center gap-2">
-                  <span>Showing <strong className="text-white font-medium">{filteredMoviesSection.length}</strong> titles</span>
+                  <span>
+                    Showing <strong className="text-white font-medium">{filteredMoviesSection.length}</strong>{' '}
+                    {selectedCuratedView ? 'curated titles' : 'titles'}
+                  </span>
+                  {selectedCuratedView && (
+                    <span className="px-2 py-0.5 rounded-md bg-[#FFC400]/20 text-[#FFC400] font-semibold text-[11px] border border-[#FFC400]/30 inline-flex items-center gap-1.5">
+                      <span>Catalog: {getCuratedCatalogTitle(selectedCuratedView)}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCuratedView(null)}
+                        className="hover:text-white cursor-pointer ml-0.5"
+                        title="View entire library"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  )}
                   {selectedTypeFilter !== 'all' && (
                     <span className="px-2 py-0.5 rounded-md bg-[#FFC400]/20 text-[#FFC400] font-semibold text-[11px]">
                       Format: {selectedTypeFilter === 'movie' ? '🎬 Movies' : '📺 Web Series'}
@@ -929,27 +1076,75 @@ function UmbrellaAppShell() {
 
               {/* In-Catalog Live Keyword / Title Search */}
               {activeSection !== 'watchlist' && (
-                <div className="relative w-full lg:max-w-md">
-                  <Search className="w-4 h-4 text-[#FFC400] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={catalogQuery}
-                    onChange={(e) => setCatalogQuery(e.target.value)}
-                    placeholder="Search by title or word (e.g. Avengers, Doomsday)..."
-                    className="w-full h-11 pl-10 pr-9 rounded-xl glass-input text-white text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#FFC400]"
-                  />
-                  {catalogQuery && (
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:max-w-md">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-[#FFC400] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={catalogQuery}
+                      onChange={(e) => setCatalogQuery(e.target.value)}
+                      placeholder={
+                        selectedCuratedView
+                          ? `Search in ${getCuratedCatalogTitle(selectedCuratedView)}...`
+                          : 'Search by title or word (e.g. Avengers, Doomsday)...'
+                      }
+                      className="w-full h-11 pl-10 pr-9 rounded-xl glass-input text-white text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#FFC400]"
+                    />
+                    {catalogQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setCatalogQuery('')}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  {selectedCuratedView && (
                     <button
                       type="button"
-                      onClick={() => setCatalogQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      onClick={() => {
+                        setSelectedCuratedView(null);
+                        setSelectedTypeFilter('all');
+                      }}
+                      className="h-11 px-3.5 rounded-xl bg-white/10 hover:bg-[#FFC400] text-slate-200 hover:text-[#080B18] text-xs font-bold transition-all cursor-pointer border border-white/15 hover:border-[#FFC400] inline-flex items-center justify-center gap-1.5 shrink-0"
+                      title="Clear curated filter and browse full library"
                     >
-                      <X className="w-4 h-4" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>All Titles</span>
                     </button>
                   )}
                 </div>
               )}
             </div>
+
+            {/* Curated Catalog Banner */}
+            {selectedCuratedView && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-[#FFC400]/15 via-[#FFC400]/5 to-transparent border border-[#FFC400]/30 shadow-lg">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFC400] animate-pulse shrink-0" />
+                    <span className="text-xs uppercase tracking-wider text-[#FFC400] font-bold">
+                      Curated Catalog Active: {getCuratedCatalogTitle(selectedCuratedView)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    {getCuratedCatalogSubtitle(selectedCuratedView)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCuratedView(null);
+                    setSelectedTypeFilter('all');
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#FFC400] text-slate-200 hover:text-[#080B18] text-xs font-bold transition-all cursor-pointer border border-white/15 hover:border-[#FFC400] shrink-0"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Exit to Full 4,180+ Library</span>
+                </button>
+              </div>
+            )}
 
             {/* A–Z Index Navigation Bar (Page Number Style) */}
             {activeSection !== 'watchlist' && (
@@ -1003,7 +1198,19 @@ function UmbrellaAppShell() {
                     <button
                       key={typeOption.key}
                       type="button"
-                      onClick={() => setSelectedTypeFilter(typeOption.key as 'all' | 'movie' | 'series')}
+                      onClick={() => {
+                        const targetType = typeOption.key as 'all' | 'movie' | 'series';
+                        setSelectedTypeFilter(targetType);
+                        if (selectedCuratedView) {
+                          if (targetType === 'movie') {
+                            setSelectedCuratedView('recently_added_movies');
+                          } else if (targetType === 'series') {
+                            setSelectedCuratedView('recently_added_series');
+                          } else {
+                            setSelectedCuratedView('recently_updated');
+                          }
+                        }
+                      }}
                       aria-pressed={selectedTypeFilter === typeOption.key}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer active:scale-95 ${
                         selectedTypeFilter === typeOption.key
@@ -1112,6 +1319,7 @@ function UmbrellaAppShell() {
                   ))}
 
                   {(catalogQuery ||
+                    selectedCuratedView !== null ||
                     selectedTypeFilter !== 'all' ||
                     selectedLetter !== 'All' ||
                     selectedGenreTab !== 'All' ||
@@ -1123,6 +1331,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => {
                         setCatalogQuery('');
+                        setSelectedCuratedView(null);
                         setSelectedTypeFilter('all');
                         setSelectedLetter('All');
                         setSelectedGenreTab('All');
@@ -1172,6 +1381,7 @@ function UmbrellaAppShell() {
                     type="button"
                     onClick={() => {
                       setCatalogQuery('');
+                      setSelectedCuratedView(null);
                       setSelectedTypeFilter('all');
                       setSelectedLetter('All');
                       setSelectedGenreTab('All');
