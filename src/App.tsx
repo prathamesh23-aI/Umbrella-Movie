@@ -30,25 +30,47 @@ const ALPHABET_INDEX = [
   'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 ];
 
-const ComingSoonView = lazy(() =>
+import { MovieDetailView } from './components/MovieDetailView';
+import { Jailer2View } from './components/Jailer2View';
+import { RamayanaView } from './components/RamayanaView';
+
+function safeLazy<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (
+        msg.includes('Failed to fetch dynamically imported module') ||
+        msg.includes('error loading dynamically imported module') ||
+        msg.includes('Importing a module script failed')
+      ) {
+        const reloadKey = 'umbrella_chunk_reload_ts';
+        const last = sessionStorage.getItem(reloadKey);
+        const now = Date.now();
+        if (!last || now - Number(last) > 8000) {
+          sessionStorage.setItem(reloadKey, String(now));
+          window.location.reload();
+          return new Promise<{ default: T }>(() => {});
+        }
+      }
+      throw err;
+    }
+  });
+}
+
+const ComingSoonView = safeLazy(() =>
   import('./components/ComingSoonView').then((module) => ({ default: module.ComingSoonView }))
 );
-const MovieDetailView = lazy(() =>
-  import('./components/MovieDetailView').then((module) => ({ default: module.MovieDetailView }))
-);
-const Jailer2View = lazy(() =>
-  import('./components/Jailer2View').then((module) => ({ default: module.Jailer2View }))
-);
-const RamayanaView = lazy(() =>
-  import('./components/RamayanaView').then((module) => ({ default: module.RamayanaView }))
-);
-const UserDashboardView = lazy(() =>
+const UserDashboardView = safeLazy(() =>
   import('./components/UserDashboardView').then((module) => ({ default: module.UserDashboardView }))
 );
-const SearchOverlay = lazy(() =>
+const SearchOverlay = safeLazy(() =>
   import('./components/SearchOverlay').then((module) => ({ default: module.SearchOverlay }))
 );
-const VideoPlayerModal = lazy(() =>
+const VideoPlayerModal = safeLazy(() =>
   import('./components/VideoPlayerModal').then((module) => ({ default: module.VideoPlayerModal }))
 );
 

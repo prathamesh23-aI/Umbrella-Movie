@@ -43,6 +43,22 @@ export default {
 
     // Serve static assets from the assets binding
     if (env.ASSETS) {
+      if (url.pathname.startsWith('/assets/')) {
+        const assetRes = await env.ASSETS.fetch(request);
+        const contentType = assetRes.headers.get('content-type') || '';
+        // If content-type is text/html for a JS/CSS asset, the old chunk hash doesn't exist
+        // Return clean 404 so browser/Vite detects deployment and reloads
+        if (contentType.includes('text/html') && !url.pathname.endsWith('.html')) {
+          return new Response('Asset not found (stale hash)', {
+            status: 404,
+            headers: {
+              'Content-Type': 'text/plain',
+              'Cache-Control': 'no-store, no-cache, must-revalidate',
+            },
+          });
+        }
+        return assetRes;
+      }
       return env.ASSETS.fetch(request);
     }
 
