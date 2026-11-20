@@ -43,7 +43,7 @@ export function MovieCard({
   return (
     <article className="group flex flex-col gap-2 w-full transition-all duration-300">
       {/* 2:3 Standard Vertical Poster Frame (Netflix Proportion) */}
-      <div className="relative aspect-[2/3] w-full rounded-md sm:rounded-lg overflow-hidden bg-[#181818] border border-white/[0.08] group-hover:border-white/30 transition-all duration-300 group-hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.85)] group-hover:scale-[1.04] z-10 group-hover:z-20">
+      <div className="relative aspect-[2/3] w-full rounded-md sm:rounded-lg overflow-hidden bg-[#181818] border border-white/[0.08] group-hover:border-white/30 transition-all duration-300 group-hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.85)] group-hover:scale-[1.04] active:scale-[0.97] z-10 group-hover:z-20">
         <button
           type="button"
           onClick={() => onSelect(movie)}

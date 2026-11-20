@@ -53,17 +53,17 @@ export function HeroSection({
           className="w-full h-full object-cover object-center sm:object-[center_20%] transition-opacity duration-700 ease-out"
         />
         {/* Netflix Multi-Stage Cinematic Vignettes */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080B18] via-[#080B18]/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080B18] via-[#080B18]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-transparent h-32" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080B18] via-[#080B18]/80 to-transparent sm:via-[#080B18]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080B18] via-[#080B18]/85 to-transparent sm:via-[#080B18]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-transparent h-28 sm:h-32" />
       </div>
 
       {/* Hero Content (Netflix Billboard Style) */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-10 sm:pb-14 pt-28 sm:pt-36 flex flex-col justify-end">
-        <div className="max-w-2xl space-y-4">
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-8 sm:pb-14 pt-24 sm:pt-36 flex flex-col justify-end">
+        <div className="max-w-2xl space-y-3 sm:space-y-4">
           {/* Top Pill / Badge */}
           <div className="flex items-center gap-2.5">
-            <span className="bg-[#E50914] text-white text-[11px] font-black tracking-widest px-2 py-0.5 rounded-[2px] uppercase shadow-md">
+            <span className="bg-[#E50914] text-white text-[10px] sm:text-[11px] font-black tracking-widest px-2 py-0.5 rounded-[2px] uppercase shadow-md">
               {isSeries ? 'N Series' : 'Top 10'}
             </span>
             <span className="text-white/90 font-bold text-xs sm:text-sm tracking-wide">
@@ -73,19 +73,19 @@ export function HeroSection({
 
           {/* Title */}
           <h1
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
+            className="font-display text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
             style={{ textWrap: 'balance' }}
           >
             {current.title}
           </h1>
 
           {/* Metadata Row */}
-          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm">
             <span className="text-[#46d369] font-bold">{matchPercent}% Match</span>
             <span className="text-slate-400">•</span>
             <span className="font-mono tabular-nums text-white font-medium">{current.releaseYear}</span>
             <span className="text-slate-400">•</span>
-            <span className="px-1.5 py-0.5 rounded border border-white/40 text-[11px] font-semibold text-white/90 uppercase tracking-wide">
+            <span className="px-1.5 py-0.5 rounded border border-white/40 text-[10px] sm:text-[11px] font-semibold text-white/90 uppercase tracking-wide">
               {current.maturityRating || '16+'}
             </span>
             <span className="text-slate-400">•</span>
@@ -93,40 +93,40 @@ export function HeroSection({
               {isSeries ? `${episodeCount > 0 ? `${episodeCount} Episodes` : 'Series'}` : `${current.runtimeMinutes} min`}
             </span>
             <span className="text-slate-400">•</span>
-            <span className="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold text-white tracking-wider border border-white/20">
+            <span className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] sm:text-[10px] font-bold text-white tracking-wider border border-white/20">
               Ultra HD 4K
             </span>
           </div>
 
           {/* Synopsis */}
-          <p className="text-slate-200 text-sm sm:text-base leading-6 sm:leading-7 line-clamp-3 max-w-xl drop-shadow-md">
+          <p className="text-slate-200 text-xs sm:text-base leading-5 sm:leading-7 line-clamp-3 max-w-xl drop-shadow-md">
             {current.synopsis}
           </p>
 
           {/* Action Buttons (Netflix Style) */}
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-2 flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => onPlay(current)}
-              className="inline-flex items-center gap-2.5 h-11 sm:h-12 px-7 rounded-md bg-white hover:bg-white/85 text-black font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-xl cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 h-11 sm:h-12 px-5 sm:px-7 rounded-md bg-white hover:bg-white/85 text-black font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-xl cursor-pointer"
             >
-              <Play className="w-5 h-5 fill-black ml-0.5" />
+              <Play className="w-4 sm:w-5 h-4 sm:h-5 fill-black ml-0.5" />
               <span>Play</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSelectMovie(current)}
-              className="inline-flex items-center gap-2 h-11 sm:h-12 px-6 rounded-md bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-4 sm:px-6 rounded-md bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer whitespace-nowrap"
             >
-              <Info className="w-5 h-5" />
+              <Info className="w-4 sm:w-5 h-4 sm:h-5" />
               <span>More Info</span>
             </button>
 
             <button
               type="button"
               onClick={() => void toggleWatchlist(current.id, current.title)}
-              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full border border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer"
+              className="w-11 sm:w-12 h-11 sm:h-12 shrink-0 rounded-full border border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center backdrop-blur-md transition-transform active:scale-95 shadow-lg cursor-pointer"
               aria-label={inWatchlist ? 'Remove from My List' : 'Add to My List'}
               title={inWatchlist ? 'In My List' : 'Add to My List'}
             >

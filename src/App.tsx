@@ -6,6 +6,7 @@ import { Footer, type FooterTopic } from './components/Footer';
 import { GenreAndCollectionsSection } from './components/GenreAndCollectionsSection';
 import { HeroSection } from './components/HeroSection';
 import { MovieCard } from './components/MovieCard';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar, type NavSection } from './components/Navbar';
 import { PopcornMascot } from './components/PopcornMascot';
 import { RecentUpdatesSection } from './components/RecentUpdatesSection';
@@ -580,7 +581,7 @@ function UmbrellaAppShell() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080B18] text-white">
+    <div className="min-h-screen flex flex-col bg-[#080B18] text-white pb-16 xl:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#FFC400] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#080B18]"
@@ -952,19 +953,19 @@ function UmbrellaAppShell() {
 
             {/* A–Z Index Navigation Bar (Page Number Style) */}
             {activeSection !== 'watchlist' && (
-              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 p-3 sm:p-4 rounded-2xl bg-[#111827]/80 border border-white/10 shadow-lg">
-                <span className="mr-2 text-xs font-bold uppercase tracking-wider text-[#FFC400] flex items-center gap-1.5 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#111827]/80 border border-white/10 shadow-lg">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#FFC400] flex items-center gap-1.5 shrink-0">
                   <span className="w-2 h-2 rounded-full bg-[#FFC400] animate-pulse" />
                   A–Z Index:
                 </span>
-                <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1 px-0.5">
                   {ALPHABET_INDEX.map((char) => (
                     <button
                       key={char}
                       type="button"
                       onClick={() => setSelectedLetter(char)}
                       aria-pressed={selectedLetter === char}
-                      className={`min-w-7 h-7 sm:min-w-8 sm:h-8 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
+                      className={`min-w-8 h-8 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center shrink-0 cursor-pointer active:scale-90 ${
                         selectedLetter === char
                           ? 'bg-[#FFC400] text-[#080B18] shadow-[0_0_12px_rgba(255,196,0,0.35)] scale-105'
                           : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/[0.06]'
@@ -978,7 +979,7 @@ function UmbrellaAppShell() {
                   <button
                     type="button"
                     onClick={() => setSelectedLetter('All')}
-                    className="ml-auto text-xs text-[#FFC400] hover:text-[#FFDA63] font-semibold underline px-2 py-1 cursor-pointer whitespace-nowrap"
+                    className="sm:ml-auto text-xs text-[#FFC400] hover:text-[#FFDA63] font-semibold underline px-1 py-1 cursor-pointer whitespace-nowrap"
                   >
                     Clear Letter ({selectedLetter})
                   </button>
@@ -988,10 +989,10 @@ function UmbrellaAppShell() {
 
             {/* Interactive Filter & Sort Controls */}
             {activeSection !== 'watchlist' && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#111827]/50 border border-white/[0.08] space-y-3.5">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-[#111827]/50 border border-white/[0.08] space-y-3 sm:space-y-3.5">
                 {/* Content Type / Format Filter */}
-                <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-white/[0.08]">
-                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFC400] min-w-16">
+                <div className="flex items-center gap-1.5 pb-2 border-b border-white/[0.08] overflow-x-auto no-scrollbar scroll-smooth py-1">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFC400] min-w-14 shrink-0">
                     Format
                   </span>
                   {[
@@ -1004,7 +1005,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => setSelectedTypeFilter(typeOption.key as 'all' | 'movie' | 'series')}
                       aria-pressed={selectedTypeFilter === typeOption.key}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer active:scale-95 ${
                         selectedTypeFilter === typeOption.key
                           ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold scale-[1.02]'
                           : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white hover:border-white/30'
@@ -1016,8 +1017,8 @@ function UmbrellaAppShell() {
                 </div>
 
                 {/* Genre Filter */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-14 shrink-0">
                     Genre
                   </span>
                   {['All', ...catalog.genres.map((g) => g.name)].map((genreName) => (
@@ -1026,7 +1027,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => setSelectedGenreTab(genreName)}
                       aria-pressed={selectedGenreTab === genreName}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95 ${
                         selectedGenreTab === genreName
                           ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
                           : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
@@ -1038,8 +1039,8 @@ function UmbrellaAppShell() {
                 </div>
 
                 {/* Language Filter */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-14 shrink-0">
                     Language
                   </span>
                   {availableLanguages.map((language) => (
@@ -1048,7 +1049,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => setSelectedLanguage(language)}
                       aria-pressed={selectedLanguage === language}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95 ${
                         selectedLanguage === language
                           ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
                           : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
@@ -1060,8 +1061,8 @@ function UmbrellaAppShell() {
                 </div>
 
                 {/* Region Filter */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-16">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1">
+                  <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-14 shrink-0">
                     Region
                   </span>
                   {availableRegions.map((region) => (
@@ -1070,7 +1071,7 @@ function UmbrellaAppShell() {
                       type="button"
                       onClick={() => setSelectedRegion(region)}
                       aria-pressed={selectedRegion === region}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95 ${
                         selectedRegion === region
                           ? 'bg-[#FFC400] text-[#080B18] shadow-sm font-bold'
                           : 'bg-[#111827] text-slate-300 border border-white/10 hover:text-white'
@@ -1267,6 +1268,19 @@ function UmbrellaAppShell() {
           }
         />
         </Suspense>
+      )}
+
+      {/* Mobile Bottom Navigation Bar (hidden during active video playback) */}
+      {!playerState && (
+        <MobileBottomNav
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          onOpenSearch={() => {
+            setSearchInitialGenre('All');
+            setSearchOpen(true);
+          }}
+          watchlistCount={watchlistIds.length}
+        />
       )}
 
       <ToastStack />

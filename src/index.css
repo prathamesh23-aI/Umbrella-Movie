@@ -32,6 +32,15 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     background-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, input, select {
+    touch-action: manipulation;
+  }
+
+  .overflow-x-auto, .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
   }
 
   :focus-visible {

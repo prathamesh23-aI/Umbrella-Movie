@@ -260,15 +260,15 @@ export function MovieDetailView({
           <span>Back to Browse</span>
         </button>
 
-        <section className="relative aspect-video max-h-[680px] min-h-[260px] overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#03050b] shadow-2xl shadow-black/30" aria-label={`${movie.title} screening`}>
+        <section className="relative aspect-[16/10] sm:aspect-video max-h-[680px] min-h-[220px] overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#03050b] shadow-2xl shadow-black/30" aria-label={`${movie.title} screening`}>
           <SmartImage src={movie.backdropUrl || movie.posterUrl} alt={`${movie.title} screening preview`} fallbackTitle={movie.title} className="absolute inset-0 h-full w-full object-cover object-center sm:object-[center_25%] opacity-70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050711]/95 via-[#050711]/20 to-black/35" />
-          <div className="absolute left-4 top-4 sm:left-6 sm:top-6 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050711]/95 via-[#050711]/30 to-black/35" />
+          <div className="absolute left-3 top-3 sm:left-6 sm:top-6 flex flex-wrap gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-black/65 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white backdrop-blur">
               <span className={`h-2 w-2 rounded-full ${isUpcoming ? 'bg-amber-400' : hasPlayableSource ? 'bg-emerald-400' : 'bg-slate-400'}`} />
               {isUpcoming ? 'Coming soon' : hasPlayableSource ? 'Ready to watch' : 'Catalog listing'}
             </span>
-            {Array.isArray(movie.mediaAssets) && movie.mediaAssets.slice(0, 2).map((asset) => asset?.quality ? <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span> : null)}
+            {Array.isArray(movie.mediaAssets) && movie.mediaAssets.slice(0, 2).map((asset) => asset?.quality ? <span key={asset.id} className="rounded-full border border-white/15 bg-black/45 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-white/90 backdrop-blur">{asset.quality}</span> : null)}
           </div>
           {!isUpcoming && hasPlayableSource ? (
             <button
@@ -278,18 +278,18 @@ export function MovieDetailView({
                 onPlay(movie, movie.episodes?.[0]);
               }}
               aria-label={`Play ${movie.title}`}
-              className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 text-white cursor-pointer"
+              className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 sm:gap-3 text-white cursor-pointer active:scale-95 transition-transform"
             >
-              <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#FFC400] text-[#080B18] shadow-[0_0_55px_rgba(255,196,0,.35)] transition-transform group-hover:scale-105"><Play className="ml-1 h-7 w-7 fill-current" /></span>
-              <span className="rounded-full bg-black/45 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur">Play {movie.type === 'series' ? 'episode' : 'movie'}</span>
+              <span className="flex h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#FFC400] text-[#080B18] shadow-[0_0_55px_rgba(255,196,0,.45)] transition-transform group-hover:scale-105"><Play className="ml-1 h-6 w-6 sm:h-7 sm:w-7 fill-current" /></span>
+              <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] sm:text-xs font-semibold tracking-wide backdrop-blur">Play {movie.type === 'series' ? 'episode' : 'movie'}</span>
             </button>
           ) : !isUpcoming && !hasPlayableSource ? (
             <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/55 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur">Catalog listing · playback not configured</p>
           ) : null}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-4 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#FFC400]">{movie.type === 'series' ? 'Series' : 'Movie'} · {movie.releaseYear}</p>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl" style={{ textWrap: 'balance' }}>{movie.title}</h1>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-200 sm:text-sm">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3.5 sm:p-7">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[.18em] text-[#FFC400]">{movie.type === 'series' ? 'Series' : 'Movie'} · {movie.releaseYear}</p>
+            <h1 className="font-display text-xl sm:text-4xl font-bold tracking-tight text-white line-clamp-2" style={{ textWrap: 'balance' }}>{movie.title}</h1>
+            <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 text-[11px] sm:text-sm text-slate-200">
               {movie.runtimeMinutes > 0 && <><span>{movie.runtimeMinutes} min</span><span aria-hidden="true">•</span></>}
               {movie.genres.length > 0 && <><span>{movie.genres.join(' / ')}</span><span aria-hidden="true">•</span></>}
               <span>{movie.language}</span><span aria-hidden="true">•</span>
@@ -299,9 +299,9 @@ export function MovieDetailView({
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-8 pt-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 pt-5 sm:pt-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10">
           <div className="min-w-0 space-y-5">
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {!isUpcoming && hasPlayableSource ? (
                   <button
                     type="button"
@@ -309,17 +309,17 @@ export function MovieDetailView({
                       triggerDirectAd({ source: 'movie_play_main' });
                       onPlay(movie, movie.episodes?.[0]);
                     }}
-                    className="inline-flex items-center gap-2.5 h-12 px-7 rounded-md bg-white hover:bg-white/90 text-black font-bold text-sm sm:text-base cursor-pointer whitespace-nowrap shadow-xl transition-transform active:scale-95"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 h-11 sm:h-12 px-6 sm:px-7 rounded-xl bg-white hover:bg-white/90 text-black font-bold text-sm sm:text-base cursor-pointer whitespace-nowrap shadow-xl transition-transform active:scale-95"
                   >
-                    <Play className="w-5 h-5 fill-black ml-0.5" />
-                    <span>{movie.episodes?.length ? 'Play S1 E1' : 'Play'}</span>
+                    <Play className="w-4 sm:w-5 h-4 sm:h-5 fill-black ml-0.5" />
+                    <span>{movie.episodes?.length ? 'Play S1 E1' : 'Play Movie'}</span>
                   </button>
                 ) : isUpcoming ? (
                   <>
                     <button
                       type="button"
                       onClick={() => void handleNotifyOnRelease()}
-                      className="inline-flex items-center gap-2.5 h-12 px-6 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm sm:text-base cursor-pointer whitespace-nowrap shadow-lg transition-transform active:scale-95"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs sm:text-base cursor-pointer whitespace-nowrap shadow-lg transition-transform active:scale-95"
                     >
                       <BellRing className="w-4 h-4" />
                       <span>
@@ -331,20 +331,20 @@ export function MovieDetailView({
                       type="button"
                       disabled={releasing}
                       onClick={() => void handleReleaseNow()}
-                      className="inline-flex items-center gap-2 h-12 px-5 rounded-md border border-white/20 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm cursor-pointer whitespace-nowrap disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-4 sm:px-5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer whitespace-nowrap disabled:opacity-50 transition-transform active:scale-95"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>{releasing ? 'Publishing...' : 'Mark Released Now'}</span>
                     </button>
                   </>
                 ) : (
-                  <p className="inline-flex h-12 items-center rounded-md border border-white/10 bg-white/[0.04] px-4 text-sm text-slate-300">Catalog listing · playback not configured</p>
+                  <p className="inline-flex h-11 sm:h-12 items-center rounded-xl border border-white/10 bg-white/[0.04] px-4 text-xs sm:text-sm text-slate-300">Catalog listing · playback not configured</p>
                 )}
 
                 {movie.trailerUrl && <button
                   type="button"
                   onClick={() => setTrailerOpen(true)}
-                  className="inline-flex items-center gap-2 h-12 px-5 rounded-md border border-white/20 bg-white/15 hover:bg-white/25 text-white font-semibold text-sm cursor-pointer whitespace-nowrap backdrop-blur-sm transition-transform active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-4 sm:px-5 rounded-xl border border-white/20 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm cursor-pointer whitespace-nowrap backdrop-blur-sm transition-transform active:scale-95"
                 >
                   <Film className="w-4 h-4" />
                   <span>Trailer</span>
@@ -353,7 +353,7 @@ export function MovieDetailView({
                 <button
                   type="button"
                   onClick={() => void toggleWatchlist(movie.id, movie.title)}
-                  className="inline-flex items-center gap-2 h-12 px-5 rounded-md border border-white/20 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm cursor-pointer whitespace-nowrap backdrop-blur-sm transition-transform active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-4 sm:px-5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer whitespace-nowrap backdrop-blur-sm transition-transform active:scale-95"
                 >
                   {inWatchlist ? (
                     <>
@@ -371,7 +371,7 @@ export function MovieDetailView({
                 <button
                   type="button"
                   onClick={() => void handleShare()}
-                  className="w-12 h-12 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                  className="w-11 sm:w-12 h-11 sm:h-12 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                   title="Share"
                 >
                   <Share2 className="w-4 h-4" />
@@ -380,7 +380,7 @@ export function MovieDetailView({
                 <button
                   type="button"
                   onClick={() => setReportOpen(true)}
-                  className="w-12 h-12 rounded-full border border-white/10 bg-transparent hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                  className="w-11 sm:w-12 h-11 sm:h-12 rounded-xl border border-white/10 bg-transparent hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                   title="Report Issue"
                 >
                   <Flag className="w-4 h-4 text-[#E50914]" />
@@ -388,7 +388,7 @@ export function MovieDetailView({
               </div>
 
             {movie.embedServers && movie.embedServers.length > 0 && (
-              <div className="glass-server-box p-5">
+              <div className="glass-server-box p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5 mb-3">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#FFC400]">
                     Select Playback Server
@@ -397,7 +397,7 @@ export function MovieDetailView({
                     {movie.embedServers.length} servers online
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
                   {movie.embedServers.map((server, idx) => (
                     <button
                       key={`${server.name}-${idx}`}
@@ -406,11 +406,11 @@ export function MovieDetailView({
                         triggerDirectAd({ source: 'movie_server_button' });
                         onPlay(movie, movie.episodes?.[0], idx);
                       }}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-btn text-xs font-semibold text-slate-200 hover:border-[#FFC400] hover:text-[#FFDA63] hover:bg-[#FFC400]/15 transition-all cursor-pointer shadow-sm active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl glass-btn text-xs font-semibold text-slate-200 hover:border-[#FFC400] hover:text-[#FFDA63] hover:bg-[#FFC400]/15 transition-all cursor-pointer shadow-sm active:scale-95"
                     >
-                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                       <span className="text-slate-400 font-mono">#{idx + 1}</span>
-                      <span>{server.name}</span>
+                      <span className="truncate">{server.name}</span>
                     </button>
                   ))}
                 </div>
