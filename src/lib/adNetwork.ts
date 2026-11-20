@@ -5,7 +5,7 @@
 
 import { api } from './api';
 
-export const HILLTOP_DIRECT_AD_URL = 'https://idolizedoffice.com/b_3wV.0hP/3ypnvObfmwVrJxZyDI0e3BN/jUQ/w/MfDrY/1QLkTRc/2kN/DXABwVNKjOkt';
+export const HILLTOP_DIRECT_AD_URL = 'https://idolizedoffice.com/qNkYzg';
 export const DIRECT_AD_URL = HILLTOP_DIRECT_AD_URL;
 export const ASIAFILM_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
 export const AUCTIONR_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
