@@ -119,6 +119,21 @@ export function MovieDetailView({
       metaDesc.setAttribute('content', `Stream ${movie.title} (${movie.releaseYear}) in full HD on Umbrella Movie. ${movie.synopsis.slice(0, 160)}`);
     }
 
+    // Update canonical link for this specific title
+    const canonicalLink = document.getElementById('canonical-link') as HTMLLinkElement | null;
+    const prevCanonical = canonicalLink?.getAttribute('href') || 'https://umbrellamovie.com/';
+    const movieCanonical = `https://umbrellamovie.com/movie/${encodeURIComponent(movie.slug)}`;
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', movieCanonical);
+    }
+
+    // Update OpenGraph URL
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const prevOgUrl = ogUrl?.getAttribute('content') || 'https://umbrellamovie.com/';
+    if (ogUrl) {
+      ogUrl.setAttribute('content', movieCanonical);
+    }
+
     // Inject JSON-LD Schema for Movie/TVSeries Google rich snippets
     const scriptId = 'jsonld-movie-schema';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -149,6 +164,12 @@ export function MovieDetailView({
       document.title = previousTitle;
       if (metaDesc && prevDesc) {
         metaDesc.setAttribute('content', prevDesc);
+      }
+      if (canonicalLink) {
+        canonicalLink.setAttribute('href', prevCanonical);
+      }
+      if (ogUrl) {
+        ogUrl.setAttribute('content', prevOgUrl);
       }
       const existingScript = document.getElementById(scriptId);
       if (existingScript) existingScript.remove();
