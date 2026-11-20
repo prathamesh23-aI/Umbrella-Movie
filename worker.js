@@ -1,3 +1,28 @@
+let cachedCatalogMap = null;
+
+async function getMovieBySlug(slug, env, requestUrl) {
+  if (!cachedCatalogMap) {
+    try {
+      const catalogRes = await env.ASSETS.fetch(new Request(new URL('/api/catalog.json', requestUrl)));
+      if (catalogRes.ok) {
+        const data = await catalogRes.json();
+        if (data && Array.isArray(data.allItems)) {
+          const map = new Map();
+          for (const item of data.allItems) {
+            if (item.slug) {
+              map.set(item.slug.toLowerCase(), item);
+            }
+          }
+          cachedCatalogMap = map;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to load catalog for Edge SEO:', e);
+    }
+  }
+  return cachedCatalogMap ? cachedCatalogMap.get(slug.toLowerCase()) : null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -39,6 +64,118 @@ export default {
           },
         }
       );
+    }
+
+    // Sitemap.xml with strict XML Content-Type for Google Search Console
+    if (url.pathname === '/sitemap.xml') {
+      if (env.ASSETS) {
+        const sitemapRes = await env.ASSETS.fetch(request);
+        if (sitemapRes.ok) {
+          return new Response(sitemapRes.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/xml; charset=utf-8',
+              'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+            },
+          });
+        }
+      }
+    }
+
+    // Edge SSR / Dynamic SEO Meta Tag Injection for Googlebot & Crawlers
+    if (url.pathname.startsWith('/movie/')) {
+      const slug = decodeURIComponent(url.pathname.slice('/movie/'.length)).replace(/\/$/, '');
+      if (slug && env.ASSETS) {
+        const movie = await getMovieBySlug(slug, env, request.url);
+        const indexRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url)));
+
+        if (movie && indexRes.ok) {
+          const isSeries = movie.type === 'series';
+          const typeLabel = isSeries ? 'Web Series' : 'Movie';
+          const title = `Watch ${movie.title} (${movie.releaseYear || ''}) ${typeLabel} Free Online in HD | Umbrella Movie`;
+          const desc = `Stream ${movie.title} (${movie.releaseYear || ''}) free in full HD on Umbrella Movie. ${(movie.synopsis || '').slice(0, 155)}`;
+          const canonical = `https://umbrellamovie.com/movie/${encodeURIComponent(movie.slug)}`;
+          const image = movie.posterUrl || movie.backdropUrl || 'https://umbrellamovie.com/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png';
+
+          const jsonLd = {
+            '@context': 'https://schema.org',
+            '@type': isSeries ? 'TVSeries' : 'Movie',
+            'name': movie.title,
+            'description': movie.synopsis,
+            'image': image,
+            'datePublished': String(movie.releaseYear || ''),
+            'genre': movie.genres || [],
+            'aggregateRating': movie.imdbRating ? {
+              '@type': 'AggregateRating',
+              'ratingValue': movie.imdbRating,
+              'bestRating': 10,
+              'ratingCount': Math.round((movie.popularityScore || 50) * 10),
+            } : undefined,
+            'potentialAction': {
+              '@type': 'WatchAction',
+              'target': canonical,
+            },
+          };
+
+          return new HTMLRewriter()
+            .on('title', {
+              element(el) {
+                el.setInnerContent(title);
+              },
+            })
+            .on('meta[name="description"]', {
+              element(el) {
+                el.setAttribute('content', desc);
+              },
+            })
+            .on('link#canonical-link', {
+              element(el) {
+                el.setAttribute('href', canonical);
+              },
+            })
+            .on('meta[property="og:title"]', {
+              element(el) {
+                el.setAttribute('content', title);
+              },
+            })
+            .on('meta[property="og:description"]', {
+              element(el) {
+                el.setAttribute('content', desc);
+              },
+            })
+            .on('meta[property="og:url"]', {
+              element(el) {
+                el.setAttribute('content', canonical);
+              },
+            })
+            .on('meta[property="og:image"]', {
+              element(el) {
+                el.setAttribute('content', image);
+              },
+            })
+            .on('meta[name="twitter:title"]', {
+              element(el) {
+                el.setAttribute('content', title);
+              },
+            })
+            .on('meta[name="twitter:description"]', {
+              element(el) {
+                el.setAttribute('content', desc);
+              },
+            })
+            .on('meta[name="twitter:image"]', {
+              element(el) {
+                el.setAttribute('content', image);
+              },
+            })
+            .on('head', {
+              element(el) {
+                el.append(`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`, { html: true });
+              },
+            })
+            .transform(indexRes);
+        }
+      }
     }
 
     // Serve static assets from the assets binding
