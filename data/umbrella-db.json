@@ -33013,7 +33013,7 @@
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/2QsmesFzm5WaP70pRmCbVBzvXDA.jpg",
       "trailerUrl": "",
       "isHeroFeatured": true,
-      "isTrending": false,
+      "isTrending": true,
       "isRecentlyAdded": true,
       "introStartSec": 0,
       "introEndSec": 0,
@@ -33694,7 +33694,7 @@
       "releaseStatus": "released",
       "tmdbId": "275204",
       "imdbId": "tt14650074",
-      "recentUpdateRank": 65,
+      "recentUpdateRank": 1,
       "heroRank": 5
     },
     {
