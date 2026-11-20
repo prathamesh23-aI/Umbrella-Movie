@@ -169,6 +169,11 @@ function UmbrellaAppShell() {
     }
     return null;
   });
+  const [detailPlayConfig, setDetailPlayConfig] = useState<{
+    autoPlay?: boolean;
+    episodeId?: string;
+    serverIndex?: number;
+  } | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitialGenre, setSearchInitialGenre] = useState('All');
   const [catalogQuery, setCatalogQuery] = useState('');
@@ -291,6 +296,7 @@ function UmbrellaAppShell() {
 
   const closeMovieDetail = useCallback(() => {
     setSelectedSlug(null);
+    setDetailPlayConfig(null);
     if (window.location.hash.startsWith('#movie/')) {
       if (activeSection === 'coming-soon') {
         window.location.hash = '#coming-soon';
@@ -418,32 +424,17 @@ function UmbrellaAppShell() {
     (
       movie: MovieItem,
       episode?: Episode,
-      initialPos?: number,
+      _initialPos?: number,
       initialServerIndex?: number
     ) => {
-      if (movie.slug === 'jailer-2' || movie.slug === 'ramayana-rise-of-a-legend') {
-        openMovieDetail(movie);
-        return;
-      }
-      if (typeof initialServerIndex === 'number') {
-        triggerDirectAd({ source: 'server_play' });
-      }
-      const savedProgress = (continueWatching || []).find(
-        (cw) =>
-          cw.movie.id === movie.id &&
-          (!episode || cw.episode?.id === episode.id)
-      );
-      setPlayerState({
-        movie,
-        episode: episode ?? movie.episodes?.[0],
-        initialPositionSec:
-          typeof initialPos === 'number'
-            ? initialPos
-            : savedProgress?.progress.positionSeconds ?? 0,
-        initialServerIndex: initialServerIndex ?? 0,
+      setDetailPlayConfig({
+        autoPlay: true,
+        episodeId: episode?.id,
+        serverIndex: initialServerIndex ?? 0,
       });
+      openMovieDetail(movie);
     },
-    [continueWatching, openMovieDetail]
+    [openMovieDetail]
   );
 
   const isPlayable = useCallback((movie: MovieItem) => {
@@ -797,6 +788,9 @@ function UmbrellaAppShell() {
               onSelectMovie={openMovieDetail}
               onPlay={(m, ep, sIdx) => handlePlayMovie(m, ep, undefined, sIdx)}
               onCatalogRefresh={() => void loadCatalog()}
+              initialAutoPlay={detailPlayConfig?.autoPlay}
+              initialEpisodeId={detailPlayConfig?.episodeId}
+              initialServerIndex={detailPlayConfig?.serverIndex}
             />
           )}
           </Suspense>
