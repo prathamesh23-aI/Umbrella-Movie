@@ -16,6 +16,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import time
 import random
+import subprocess
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 DB_PATH = os.path.join(DATA_DIR, "umbrella-db.json")
@@ -163,6 +164,21 @@ def batch_wikidata_lookup(imdb_ids):
         pass
     return res
 
+def search_imdb_by_title(title, year=None):
+    """Fast lookup for IMDb ID from title using IMDb suggestion API"""
+    try:
+        clean_q = re.sub(r"[^a-zA-Z0-9\s]", "", title).strip()
+        url = f"https://v3.sg.media-imdb.com/suggestion/x/{urllib.parse.quote(clean_q.lower())}.json"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            data = json.loads(r.read().decode("utf-8"))
+            for d in data.get("d", []):
+                if "id" in d and d["id"].startswith("tt"):
+                    return d["id"]
+    except Exception:
+        pass
+    return None
+
 def fetch_cinefreak_page(p):
     url = f"https://cinefreak.net/page/{p}/" if p > 1 else "https://cinefreak.net/"
     for attempt in range(3):
@@ -258,6 +274,8 @@ def fetch_post_detail(card):
     # IMDb ID
     imdb_matches = re.findall(r"tt\d{7,8}", content) if content else []
     imdb_id = imdb_matches[0] if imdb_matches else None
+    if not imdb_id and clean_title:
+        imdb_id = search_imdb_by_title(clean_title, year)
 
     # Images
     posters = re.findall(r'src=[\"\'](https://image\.tmdb\.org/t/p/(?:w600_and_h900_bestv2|w780|w500|original)/[^\"\']+)[\"\']', content) if content else []
@@ -310,9 +328,13 @@ def fetch_post_detail(card):
         elif "telugu" in c_lower:
             lang = "Telugu"
 
-    # Synopsis
-    if not synopsis or len(synopsis) < 20:
-        synopsis = f"Watch {clean_title} ({year}) in full HD with high-speed multi-server streaming on Umbrella Movie."
+    # Synopsis clean-up
+    if not synopsis or len(synopsis) < 20 or "CineFreak" in synopsis or "{language}" in synopsis or "Download &" in synopsis:
+        story_m = re.search(r"Storyline:?\s*([^\n\r<]+)", content, re.IGNORECASE) if content else None
+        if story_m:
+            synopsis = html.unescape(story_m.group(1)).strip()
+        else:
+            synopsis = f"Watch {clean_title} ({year}) in full HD with high-speed multi-server streaming on Umbrella Movie."
 
     # Parse Series dataset if series
     seasons_data = []
@@ -370,14 +392,14 @@ def main():
 
     print(f"Current catalog size: {len(db.get('movies', []))} items in db, {len(catalog)} in global-catalog.")
 
-    # 2. Index all pagination pages (pages 1 to 148)
-    print("\nPhase 1: Indexing all 148 Cinefreak pagination pages in parallel...")
+    # 2. Index pagination pages (pages 1 to 35: recent releases & web series)
+    print("\nPhase 1: Indexing Cinefreak recent pagination pages (pages 1 to 35) in parallel...")
     t0 = time.time()
     all_cards = []
     seen_urls = set()
 
     with ThreadPoolExecutor(max_workers=15) as executor:
-        futures = {executor.submit(fetch_cinefreak_page, p): p for p in range(1, 149)}
+        futures = {executor.submit(fetch_cinefreak_page, p): p for p in range(1, 36)}
         for future in as_completed(futures):
             try:
                 cards = future.result()
@@ -388,7 +410,7 @@ def main():
             except Exception:
                 pass
 
-    print(f"Indexed {len(all_cards)} unique titles across all pages in {time.time()-t0:.2f}s.")
+    print(f"Indexed {len(all_cards)} unique titles across pages in {time.time()-t0:.2f}s.")
 
     # 3. Filter missing titles
     missing_cards = []
@@ -553,6 +575,12 @@ def main():
     print(f"Total new titles added: {total_added}")
     print(f"Final umbrella-db count: {len(db['movies'])}")
     print("=" * 70)
+
+    if total_added > 0:
+        print("\nRegenerating static catalog and Google XML sitemap...")
+        subprocess.run(["node", "scripts/generate-static-catalog.js"], check=True)
+        subprocess.run(["node", "scripts/generate-sitemap.js"], check=True)
+        print("Catalog and sitemap updated successfully!")
 
 if __name__ == "__main__":
     main()
