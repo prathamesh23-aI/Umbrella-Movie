@@ -79,9 +79,6 @@ export function VideoPlayerModal({
     [episode, movie]
   );
 
-  const introStart = episode ? episode.introStartSec : movie.introStartSec;
-  const introEnd = episode ? episode.introEndSec : movie.introEndSec;
-
   const embedServers = useMemo(() => {
     if (episode && Array.isArray(episode.embedServers) && episode.embedServers.length > 0) {
       return episode.embedServers;
@@ -402,12 +399,6 @@ export function VideoPlayerModal({
     return () => window.clearTimeout(timer);
   }, [nextCountdown, nextEpisode, onSelectEpisode]);
 
-  const showSkipIntro =
-    !activeVideoAd &&
-    introEnd > introStart &&
-    currentTime >= introStart &&
-    currentTime <= introEnd;
-
   return (
     <div
       ref={containerRef}
@@ -675,22 +666,6 @@ export function VideoPlayerModal({
               </button>
             </div>
           </div>
-        )}
-
-        {/* Skip Intro Button */}
-        {showSkipIntro && (
-          <button
-            type="button"
-            onClick={() => {
-              if (videoRef.current) {
-                videoRef.current.currentTime = introEnd + 0.5;
-              }
-            }}
-            className="absolute right-6 bottom-28 z-20 h-11 px-5 rounded-xl border border-white/25 bg-black/80 hover:bg-[#FFC400] hover:text-[#080B18] text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-          >
-            <FastForward className="w-4 h-4" />
-            <span>Skip Intro</span>
-          </button>
         )}
 
         {/* Next Episode Prompt */}
