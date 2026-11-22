@@ -9,7 +9,15 @@ export const ADSTERRA_DIRECT_AD_URL = 'https://asiafilm.org/4/d29e24671806e81dbe
 export const HILLTOP_DIRECT_AD_URL = 'https://idolizedoffice.com/qNkYzg';
 export const DIRECT_AD_URL = ADSTERRA_DIRECT_AD_URL;
 export const ASIAFILM_AD_URL = ADSTERRA_DIRECT_AD_URL;
-export const AUCTIONR_AD_URL = ADSTERRA_DIRECT_AD_URL;
+export const AUCTIONR_AD_URL = HILLTOP_DIRECT_AD_URL;
+
+/**
+ * Returns dynamic ad link rotating between Adsterra and HilltopAds for maximum revenue & fill rate
+ */
+export function getNextDirectAdUrl(): string {
+  const count = getAdRedirectCount();
+  return count % 2 === 0 ? ADSTERRA_DIRECT_AD_URL : HILLTOP_DIRECT_AD_URL;
+}
 
 const STORAGE_KEY_ENABLED = 'umbrella_direct_ad_enabled';
 const STORAGE_KEY_REDIRECT_COUNT = 'umbrella_ad_redirect_count';
@@ -58,7 +66,7 @@ export function setDirectAdSettings(settings: { enabled?: boolean }) {
  * STRICT ENFORCEMENT: Only allowed on movie server play buttons, never on the first page,
  * and NEVER redirects or opens more than ONE time per session!
  */
-export function triggerDirectAd(options: { force?: boolean; source?: string } = {}): boolean {
+export function triggerDirectAd(options: { force?: boolean; source?: string; network?: 'adsterra' | 'hilltop' | 'rotate' } = {}): boolean {
   if (typeof window === 'undefined') return false;
 
   // Rule: Do not redirect more than one time to another page
@@ -69,11 +77,19 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
   const { enabled } = getDirectAdSettings();
   if (!enabled && !options.force) return false;
 
+  const targetUrl = options.network === 'hilltop'
+    ? HILLTOP_DIRECT_AD_URL
+    : options.network === 'adsterra'
+      ? ADSTERRA_DIRECT_AD_URL
+      : getNextDirectAdUrl();
+
   try {
     // Grant authorization for the movie server play redirect
     (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = true;
-    const pop = window.open(DIRECT_AD_URL, '_blank', 'noopener,noreferrer');
+    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = true;
+    const pop = window.open(targetUrl, '_blank', 'noopener,noreferrer');
     (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
 
     if (pop) {
       incrementAdRedirectCount();
@@ -88,6 +104,7 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
     console.warn('[AdNetwork] Popup was blocked or restricted:', err);
     if (typeof window !== 'undefined') {
       (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+      (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
     }
   }
 
@@ -95,31 +112,17 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
 }
 
 /**
- * Opens Adsterra direct link explicitly when user clicks on a player direct stream / sponsor link.
+ * Opens Adsterra direct link explicitly when user clicks on an Adsterra player direct stream / sponsor link.
  */
 export function openAdsterraDirectLink(source: string = 'player_direct_link'): void {
-  if (typeof window === 'undefined') return;
-  try {
-    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = true;
-    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = true;
-    const pop = window.open(ADSTERRA_DIRECT_AD_URL, '_blank', 'noopener,noreferrer');
-    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
-    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
+  triggerDirectAd({ force: true, source, network: 'adsterra' });
+}
 
-    if (pop) {
-      incrementAdRedirectCount();
-      void api.recordAdEvent({
-        requestId: `adsterra-${Date.now()}`,
-        eventType: 'click',
-      }).catch(() => {});
-    }
-  } catch (err) {
-    console.warn('[AdNetwork] Failed to open Adsterra direct link:', err);
-    if (typeof window !== 'undefined') {
-      (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
-      (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
-    }
-  }
+/**
+ * Opens HilltopAds direct link explicitly when user clicks on a Hilltop player direct stream / sponsor link.
+ */
+export function openHilltopDirectLink(source: string = 'player_direct_link'): void {
+  triggerDirectAd({ force: true, source, network: 'hilltop' });
 }
 
 /**

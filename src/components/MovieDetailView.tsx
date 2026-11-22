@@ -20,7 +20,13 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { api } from '../lib/api';
-import { triggerDirectAd, openAdsterraDirectLink, ADSTERRA_DIRECT_AD_URL } from '../lib/adNetwork';
+import {
+  triggerDirectAd,
+  openAdsterraDirectLink,
+  openHilltopDirectLink,
+  ADSTERRA_DIRECT_AD_URL,
+  HILLTOP_DIRECT_AD_URL,
+} from '../lib/adNetwork';
 import type { Episode, MovieItem } from '../types/umbrella';
 import { PopcornMascot } from './PopcornMascot';
 import { SmartImage } from './SmartImage';
@@ -714,6 +720,25 @@ export function MovieDetailView({
                     PRO
                   </span>
                   <ExternalLink className="h-3 w-3 text-amber-300 ml-0.5" />
+                </a>
+
+                {/* Hilltop Direct Link Fast Server Pill */}
+                <a
+                  href={HILLTOP_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={() => openHilltopDirectLink('player_server_pill')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-gradient-to-r from-emerald-500/20 to-teal-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:border-emerald-400 hover:bg-emerald-400/30 transition-all cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.15)] active:scale-95"
+                  title="High-Speed Direct Hilltop Stream"
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-mono text-emerald-300">⚡ FAST</span>
+                  <span>Hilltop HD Stream</span>
+                  <span className="rounded bg-emerald-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
+                    VIP
+                  </span>
+                  <ExternalLink className="h-3 w-3 text-emerald-300 ml-0.5" />
                 </a>
               </div>
             </section>

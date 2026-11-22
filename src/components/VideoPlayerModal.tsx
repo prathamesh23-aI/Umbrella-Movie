@@ -18,7 +18,13 @@ import {
 } from 'lucide-react';
 import { useAdvertising } from '../context/AdvertisingContext';
 import { useAuth } from '../context/AuthContext';
-import { triggerDirectAd, openAdsterraDirectLink, ADSTERRA_DIRECT_AD_URL } from '../lib/adNetwork';
+import {
+  triggerDirectAd,
+  openAdsterraDirectLink,
+  openHilltopDirectLink,
+  ADSTERRA_DIRECT_AD_URL,
+  HILLTOP_DIRECT_AD_URL,
+} from '../lib/adNetwork';
 import type {
   AdDecisionResponse,
   Episode,
@@ -481,6 +487,19 @@ export function VideoPlayerModal({
               >
                 <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
                 <span>⚡ VIP Adsterra HD</span>
+              </a>
+              {/* Hilltop Direct Link Fast Server Pill */}
+              <a
+                href={HILLTOP_DIRECT_AD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-direct-sponsor="true"
+                onClick={() => openHilltopDirectLink('modal_server_pill')}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all border border-emerald-400/50 bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-300 hover:border-emerald-400 hover:bg-emerald-400/30 inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(16,185,129,0.15)] active:scale-95"
+                title="High-Speed Direct Hilltop Stream"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>⚡ FAST Hilltop HD</span>
               </a>
             </div>
           </div>
