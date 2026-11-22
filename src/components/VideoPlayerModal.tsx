@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useAdvertising } from '../context/AdvertisingContext';
 import { useAuth } from '../context/AuthContext';
-import { triggerDirectAd } from '../lib/adNetwork';
+import { triggerDirectAd, openAdsterraDirectLink, ADSTERRA_DIRECT_AD_URL } from '../lib/adNetwork';
 import type {
   AdDecisionResponse,
   Episode,
@@ -469,6 +469,19 @@ export function VideoPlayerModal({
                   {server.name}
                 </button>
               ))}
+              {/* Adsterra Direct Link VIP Server Pill */}
+              <a
+                href={ADSTERRA_DIRECT_AD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-direct-sponsor="true"
+                onClick={() => openAdsterraDirectLink('modal_server_pill')}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-yellow-500/10 text-[#FFDA63] hover:border-amber-400 hover:bg-amber-400/30 inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,196,0,0.15)] active:scale-95"
+                title="High-Speed Direct Adsterra VIP Stream"
+              >
+                <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>⚡ VIP Adsterra HD</span>
+              </a>
             </div>
           </div>
         )}

@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BellRing,
   Check,
+  ExternalLink,
   Film,
   Flag,
   Maximize2,
@@ -14,11 +15,12 @@ import {
   Share2,
   Sparkles,
   X,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { api } from '../lib/api';
-import { triggerDirectAd } from '../lib/adNetwork';
+import { triggerDirectAd, openAdsterraDirectLink, ADSTERRA_DIRECT_AD_URL } from '../lib/adNetwork';
 import type { Episode, MovieItem } from '../types/umbrella';
 import { PopcornMascot } from './PopcornMascot';
 import { SmartImage } from './SmartImage';
@@ -517,6 +519,24 @@ export function MovieDetailView({
                 >
                   {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                 </button>
+
+                {/* Direct VIP Stream Badge on Player */}
+                <a
+                  href={ADSTERRA_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openAdsterraDirectLink('player_live_badge');
+                  }}
+                  className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-[#FFC400] backdrop-blur transition-all hover:bg-[#FFC400] hover:text-[#080B18] cursor-pointer shadow-lg active:scale-95"
+                  title="High-Speed Adsterra VIP Direct Stream"
+                >
+                  <Zap className="h-3.5 w-3.5 fill-current" />
+                  <span>VIP Stream</span>
+                  <ExternalLink className="h-3 w-3 opacity-80" />
+                </a>
               </>
             ) : (
               <>
@@ -527,6 +547,24 @@ export function MovieDetailView({
                   className="absolute inset-0 h-full w-full object-cover opacity-80"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30" />
+
+                {/* Top-Right Direct Stream Badge */}
+                <a
+                  href={ADSTERRA_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openAdsterraDirectLink('player_preview_badge');
+                  }}
+                  className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-black/65 px-3 py-1.5 text-xs font-bold text-[#FFDA63] backdrop-blur transition-all hover:bg-[#FFC400] hover:text-[#080B18] cursor-pointer shadow-md active:scale-95"
+                  title="Open Adsterra Direct Stream"
+                >
+                  <Zap className="h-3.5 w-3.5 fill-current text-amber-400" />
+                  <span>Direct Stream</span>
+                  <ExternalLink className="h-3 w-3 opacity-80" />
+                </a>
 
                 {/* Top Badge */}
                 <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
@@ -658,11 +696,30 @@ export function MovieDetailView({
                     </button>
                   );
                 })}
+
+                {/* Adsterra Direct Link VIP Server Pill */}
+                <a
+                  href={ADSTERRA_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={() => openAdsterraDirectLink('player_server_pill')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-yellow-500/10 px-3.5 py-2 text-xs font-bold text-[#FFDA63] hover:border-amber-400 hover:bg-amber-400/30 transition-all cursor-pointer shadow-[0_0_15px_rgba(255,196,0,0.15)] active:scale-95"
+                  title="High-Speed Direct Adsterra VIP Stream"
+                >
+                  <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="font-mono text-amber-300">⚡ VIP</span>
+                  <span>Adsterra Direct HD</span>
+                  <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                    PRO
+                  </span>
+                  <ExternalLink className="h-3 w-3 text-amber-300 ml-0.5" />
+                </a>
               </div>
             </section>
           )}
 
-          {/* Quick Action Toolbar (Play, Trailer, My List, Share, Report) */}
+          {/* Quick Action Toolbar (Play, Direct Stream, Trailer, My List, Share, Report) */}
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
             {!isUpcoming && hasPlayableSource && (
               <button
@@ -684,6 +741,18 @@ export function MovieDetailView({
                 </span>
               </button>
             )}
+
+            {/* Direct Stream Action Button */}
+            <button
+              type="button"
+              onClick={() => openAdsterraDirectLink('toolbar_direct_stream')}
+              className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-[#FFDA63] font-bold text-xs sm:text-sm cursor-pointer backdrop-blur transition-transform active:scale-95 shadow-sm"
+              title="Open High-Speed Direct Stream"
+            >
+              <Zap className="w-4 h-4 text-[#FFC400] fill-current" />
+              <span>Direct Stream</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </button>
 
             {isUpcoming && (
               <>

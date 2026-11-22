@@ -1,14 +1,15 @@
 /**
  * Umbrella Movie - High Performance Ad Network & Direct Monetization Relay
- * Integration for HilltopAds Direct SmartLink & OnClick Monetization
+ * Integration for Adsterra Direct SmartLink & OnClick Monetization
  */
 
 import { api } from './api';
 
+export const ADSTERRA_DIRECT_AD_URL = 'https://asiafilm.org/4/d29e24671806e81dbec5412ce7427201';
 export const HILLTOP_DIRECT_AD_URL = 'https://idolizedoffice.com/qNkYzg';
-export const DIRECT_AD_URL = HILLTOP_DIRECT_AD_URL;
-export const ASIAFILM_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
-export const AUCTIONR_AD_URL = HILLTOP_DIRECT_AD_URL; // legacy alias for backward compatibility
+export const DIRECT_AD_URL = ADSTERRA_DIRECT_AD_URL;
+export const ASIAFILM_AD_URL = ADSTERRA_DIRECT_AD_URL;
+export const AUCTIONR_AD_URL = ADSTERRA_DIRECT_AD_URL;
 
 const STORAGE_KEY_ENABLED = 'umbrella_direct_ad_enabled';
 const STORAGE_KEY_REDIRECT_COUNT = 'umbrella_ad_redirect_count';
@@ -91,6 +92,34 @@ export function triggerDirectAd(options: { force?: boolean; source?: string } = 
   }
 
   return false;
+}
+
+/**
+ * Opens Adsterra direct link explicitly when user clicks on a player direct stream / sponsor link.
+ */
+export function openAdsterraDirectLink(source: string = 'player_direct_link'): void {
+  if (typeof window === 'undefined') return;
+  try {
+    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = true;
+    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = true;
+    const pop = window.open(ADSTERRA_DIRECT_AD_URL, '_blank', 'noopener,noreferrer');
+    (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+    (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
+
+    if (pop) {
+      incrementAdRedirectCount();
+      void api.recordAdEvent({
+        requestId: `adsterra-${Date.now()}`,
+        eventType: 'click',
+      }).catch(() => {});
+    }
+  } catch (err) {
+    console.warn('[AdNetwork] Failed to open Adsterra direct link:', err);
+    if (typeof window !== 'undefined') {
+      (window as unknown as { __umbrellaAllowServerAdRedirect?: boolean }).__umbrellaAllowServerAdRedirect = false;
+      (window as unknown as { __umbrellaAllowExplicitClick?: boolean }).__umbrellaAllowExplicitClick = false;
+    }
+  }
 }
 
 /**

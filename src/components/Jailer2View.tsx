@@ -7,10 +7,12 @@ import {
   Play,
   Send,
   Share2,
+  Zap,
 } from 'lucide-react';
 import type { MovieItem } from '../types/umbrella';
 import { SmartImage } from './SmartImage';
 import { SwimlaneRow } from './SwimlaneRow';
+import { openAdsterraDirectLink, triggerDirectAd, ADSTERRA_DIRECT_AD_URL } from '../lib/adNetwork';
 
 const OFFICIAL_TEASER_ID = 'ugzPkXEqff4';
 const OFFICIAL_STUDIO_PAGE = 'https://www.sunpictures.in/movies/jailer2/';
@@ -167,16 +169,34 @@ export function Jailer2View({
         <section className="min-w-0 space-y-4" aria-label="Jailer 2 playback">
           <div className="relative aspect-video min-h-[240px] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl sm:rounded-3xl">
             {playing ? (
-              <iframe
-                key={currentServer.url}
-                className="absolute inset-0 h-full w-full"
-                src={currentServer.url}
-                title={`Jailer 2 — ${currentServer.name}`}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                allowFullScreen
-              />
+              <>
+                <iframe
+                  key={currentServer.url}
+                  className="absolute inset-0 h-full w-full"
+                  src={currentServer.url}
+                  title={`Jailer 2 — ${currentServer.name}`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  allowFullScreen
+                />
+                <a
+                  href={ADSTERRA_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openAdsterraDirectLink('jailer2_player_badge');
+                  }}
+                  className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-[#FFC400] backdrop-blur transition-all hover:bg-[#FFC400] hover:text-[#080B18] cursor-pointer shadow-lg active:scale-95"
+                  title="High-Speed Adsterra VIP Direct Stream"
+                >
+                  <Zap className="h-3.5 w-3.5 fill-current" />
+                  <span>VIP Stream</span>
+                  <ExternalLink className="h-3 w-3 opacity-80" />
+                </a>
+              </>
             ) : (
               <>
                 <SmartImage src={poster} alt="Jailer 2 poster" fallbackTitle="Jailer 2" className="absolute inset-0 h-full w-full object-cover opacity-80" />
@@ -184,9 +204,28 @@ export function Jailer2View({
                 <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
                   {isOfficialTeaser ? 'Official Sun Pictures teaser' : `${currentServer.name} ${currentServer.badge || 'HD'}`}
                 </div>
+                <a
+                  href={ADSTERRA_DIRECT_AD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-direct-sponsor="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openAdsterraDirectLink('jailer2_preview_badge');
+                  }}
+                  className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-black/65 px-3 py-1.5 text-xs font-bold text-[#FFDA63] backdrop-blur transition-all hover:bg-[#FFC400] hover:text-[#080B18] cursor-pointer shadow-md active:scale-95"
+                  title="Open Adsterra Direct Stream"
+                >
+                  <Zap className="h-3.5 w-3.5 fill-current text-amber-400" />
+                  <span>Direct Stream</span>
+                  <ExternalLink className="h-3 w-3 opacity-80" />
+                </a>
                 <button
                   type="button"
-                  onClick={() => setPlaying(true)}
+                  onClick={() => {
+                    triggerDirectAd({ source: 'jailer2_play' });
+                    setPlaying(true);
+                  }}
                   aria-label={`Play Jailer 2 on ${currentServer.name}`}
                   className="group absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 cursor-pointer"
                 >
@@ -219,6 +258,7 @@ export function Jailer2View({
                     key={`${server.name}-${index}`}
                     type="button"
                     onClick={() => {
+                      triggerDirectAd({ source: 'jailer2_server_switch' });
                       setSelectedServer(index);
                       setPlaying(false);
                     }}
@@ -241,6 +281,25 @@ export function Jailer2View({
                   </button>
                 );
               })}
+
+              {/* Adsterra Direct Link VIP Server Pill */}
+              <a
+                href={ADSTERRA_DIRECT_AD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-direct-sponsor="true"
+                onClick={() => openAdsterraDirectLink('jailer2_server_pill')}
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-yellow-500/10 px-3.5 py-2 text-xs font-bold text-[#FFDA63] hover:border-amber-400 hover:bg-amber-400/30 transition-all cursor-pointer shadow-[0_0_15px_rgba(255,196,0,0.15)] active:scale-95"
+                title="High-Speed Direct Adsterra VIP Stream"
+              >
+                <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+                <span className="font-mono text-amber-300">⚡ VIP</span>
+                <span>Adsterra Direct HD</span>
+                <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                  PRO
+                </span>
+                <ExternalLink className="h-3 w-3 text-amber-300 ml-0.5" />
+              </a>
             </div>
           </section>
         </section>

@@ -145,6 +145,10 @@
                                urlStr.indexOf('aarems.org') !== -1 ||
                                urlStr.indexOf('bancadeltempoidea.org') !== -1;
               if (isAdDomain) {
+                if (window.__umbrellaAllowExplicitClick) {
+                  markRedirect();
+                  return originalOpen.apply(window, arguments);
+                }
                 // Rule: Strictly prohibited on first page. ONLY permitted on explicit movie server play button!
                 if (!window.__umbrellaAllowServerAdRedirect) {
                   console.warn('[AdGatekeeper] Blocked unauthorized ad popup outside movie server play button:', urlStr);
@@ -173,6 +177,10 @@
                              href.indexOf('aarems.org') !== -1 ||
                              href.indexOf('bancadeltempoidea.org') !== -1;
               if (isExternal && isAdLink) {
+                if (anchor.hasAttribute('data-direct-sponsor') || window.__umbrellaAllowExplicitClick) {
+                  markRedirect();
+                  return true;
+                }
                 if (!window.__umbrellaAllowServerAdRedirect) {
                   e.preventDefault();
                   e.stopPropagation();
