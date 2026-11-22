@@ -83,6 +83,9 @@ export interface MovieItem {
   embedServers?: EmbedServer[];
   subtitles: SubtitleTrack[];
   episodes?: Episode[];
+  episodeCount?: number;
+  heroRank?: number;
+  recentUpdateRank?: number;
 }
 
 export interface FeaturedCollection {

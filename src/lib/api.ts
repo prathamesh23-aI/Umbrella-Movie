@@ -590,6 +590,9 @@ export const api = {
       // Fallback for edge / static hosting (Cloudflare Workers / Pages)
       return {
         requestId: `req-fallback-${Date.now()}`,
+        country: params.country,
+        device: params.device,
+        consentLevel: params.consent,
         providerStatus: params.simulateAdBlock ? 'blocked' : 'ok',
         effectiveCpmUsd: 24.5,
         campaign: {

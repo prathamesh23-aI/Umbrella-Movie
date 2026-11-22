@@ -32,6 +32,7 @@ import { PopcornMascot } from './PopcornMascot';
 import { SmartImage } from './SmartImage';
 import { SwimlaneRow } from './SwimlaneRow';
 import { AdSlot } from './AdSlot';
+import { sanitizeClientText } from '../lib/sanitize';
 
 interface PlayerServer {
   id: string;
@@ -382,14 +383,14 @@ export function MovieDetailView({
   const submitComment = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!movie) return;
-    const trimmedName = displayName.trim();
-    const trimmedMessage = comment.trim();
-    if (!trimmedName || !trimmedMessage) return;
+    const sanitizedName = sanitizeClientText(displayName, 48);
+    const sanitizedMessage = sanitizeClientText(comment, 1000);
+    if (!sanitizedName || !sanitizedMessage) return;
 
     const newPost: DiscussionPost = {
       id: crypto.randomUUID(),
-      name: trimmedName.slice(0, 48),
-      message: trimmedMessage.slice(0, 1000),
+      name: sanitizedName,
+      message: sanitizedMessage,
       createdAt: new Date().toISOString(),
     };
 

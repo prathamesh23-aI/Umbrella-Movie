@@ -202,19 +202,21 @@ export function AuthModal() {
           </button>
         </form>
 
-        <div className="border-t border-white/[0.08] pt-4 space-y-2">
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => void handleDemoLogin()}
-            className="w-full h-11 rounded-xl border border-white/15 bg-[#080B18] hover:border-[#FFC400]/60 text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            Continue with Demo Member (Alex)
-          </button>
-          <p className="text-[11px] text-center text-slate-400">
-            Includes pre-synced Watchlist, Continue Watching, and Kids Profile demo.
-          </p>
-        </div>
+        {import.meta.env.DEV && (
+          <div className="border-t border-white/[0.08] pt-4 space-y-2">
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => void handleDemoLogin()}
+              className="w-full h-11 rounded-xl border border-white/15 bg-[#080B18] hover:border-[#FFC400]/60 text-white text-sm font-medium transition-colors cursor-pointer"
+            >
+              Continue with Demo Member (Alex - Dev Mode)
+            </button>
+            <p className="text-[11px] text-center text-slate-400">
+              Development test account with sample watchlist and profiles.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

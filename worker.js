@@ -1,5 +1,21 @@
 let cachedCatalogMap = null;
 
+function withSecurityHeaders(response) {
+  const newHeaders = new Headers(response.headers);
+  newHeaders.set('X-Content-Type-Options', 'nosniff');
+  newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
+  newHeaders.set('X-XSS-Protection', '1; mode=block');
+  newHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  newHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+  newHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  newHeaders.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: newHeaders,
+  });
+}
+
 async function getMovieBySlug(slug, env, requestUrl) {
   if (!cachedCatalogMap) {
     try {
@@ -27,22 +43,69 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Dynamic Cloudinary status endpoint
+    // 1. Block directory traversal and sensitive configuration files
+    const lowerPath = url.pathname.toLowerCase();
+    if (
+      lowerPath.includes('/.env') ||
+      lowerPath.includes('/.git') ||
+      lowerPath.includes('/.aistudio') ||
+      lowerPath.includes('/wrangler') ||
+      lowerPath.includes('/package.json') ||
+      lowerPath.includes('/bun.lock') ||
+      lowerPath.includes('/server.') ||
+      lowerPath.includes('/server/') ||
+      lowerPath.includes('/data/') ||
+      lowerPath.includes('..') ||
+      lowerPath.includes('%2e%2e')
+    ) {
+      return withSecurityHeaders(new Response('Access denied.', { status: 403 }));
+    }
+
+    // 2. Handle CORS preflight options
+    const origin = request.headers.get('Origin');
+    const isAllowedOrigin = origin && (
+      origin === 'https://umbrellamovie.com' ||
+      origin === 'https://www.umbrellamovie.com' ||
+      origin.endsWith('.umbrellamovie.pages.dev') ||
+      origin.startsWith('http://localhost') ||
+      origin.startsWith('http://127.0.0.1')
+    );
+
+    if (request.method === 'OPTIONS') {
+      return withSecurityHeaders(new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': isAllowedOrigin ? origin : 'https://umbrellamovie.com',
+          'Access-Control-Allow-Credentials': 'true',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With, Accept, Origin',
+          'Access-Control-Max-Age': '86400',
+        },
+      }));
+    }
+
+    // Dynamic Cloudinary status endpoint (no sensitive credentials exposed)
     if (url.pathname === '/api/cloudinary/config') {
-      return Response.json({
+      const resp = Response.json({
         cloudName: env.CLOUDINARY_CLOUD_NAME || env.VITE_CLOUDINARY_CLOUD_NAME || 'ii0ylwbp',
         isConfigured: Boolean(env.CLOUDINARY_API_SECRET),
       });
+      if (isAllowedOrigin) {
+        resp.headers.set('Access-Control-Allow-Origin', origin);
+        resp.headers.set('Access-Control-Allow-Credentials', 'true');
+      }
+      return withSecurityHeaders(resp);
     }
 
     // Health check
     if (url.pathname === '/api/health') {
-      return Response.json({ status: 'ok', service: 'umbrella-movie-worker' });
+      const resp = Response.json({ status: 'ok', service: 'umbrella-movie-worker' });
+      return withSecurityHeaders(resp);
     }
 
     // Bing Webmaster Tools site verification
     if (url.pathname === '/BingSiteAuth.xml') {
-      return new Response(
+      return withSecurityHeaders(new Response(
         `<?xml version="1.0"?>\n<users>\n\t<user>A581D74E3D8C129D7B4478CB32BA0748</user>\n</users>\n`,
         {
           headers: {
@@ -50,12 +113,12 @@ export default {
             'Cache-Control': 'public, max-age=86400',
           },
         }
-      );
+      ));
     }
 
     // Robots.txt
     if (url.pathname === '/robots.txt') {
-      return new Response(
+      return withSecurityHeaders(new Response(
         `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /assets/private/\n\nSitemap: https://umbrellamovie.com/sitemap.xml\n`,
         {
           headers: {
@@ -63,7 +126,7 @@ export default {
             'Cache-Control': 'public, max-age=86400',
           },
         }
-      );
+      ));
     }
 
     // Sitemap.xml with strict XML Content-Type for Google Search Console
@@ -71,13 +134,13 @@ export default {
       if (env.ASSETS) {
         const sitemapRes = await env.ASSETS.fetch(request);
         if (sitemapRes.ok) {
-          return new Response(sitemapRes.body, {
+          return withSecurityHeaders(new Response(sitemapRes.body, {
             status: 200,
             headers: {
               'Content-Type': 'application/xml; charset=utf-8',
               'Cache-Control': 'public, max-age=3600, s-maxage=86400',
             },
-          });
+          }));
         }
       }
     }
@@ -117,7 +180,7 @@ export default {
             },
           };
 
-          return new HTMLRewriter()
+          const rewritten = new HTMLRewriter()
             .on('title', {
               element(el) {
                 el.setInnerContent(title);
@@ -174,6 +237,8 @@ export default {
               },
             })
             .transform(indexRes);
+
+          return withSecurityHeaders(rewritten);
         }
       }
     }
@@ -186,19 +251,20 @@ export default {
         // If content-type is text/html for a JS/CSS asset, the old chunk hash doesn't exist
         // Return clean 404 so browser/Vite detects deployment and reloads
         if (contentType.includes('text/html') && !url.pathname.endsWith('.html')) {
-          return new Response('Asset not found (stale hash)', {
+          return withSecurityHeaders(new Response('Asset not found (stale hash)', {
             status: 404,
             headers: {
               'Content-Type': 'text/plain',
               'Cache-Control': 'no-store, no-cache, must-revalidate',
             },
-          });
+          }));
         }
-        return assetRes;
+        return withSecurityHeaders(assetRes);
       }
-      return env.ASSETS.fetch(request);
+      const staticRes = await env.ASSETS.fetch(request);
+      return withSecurityHeaders(staticRes);
     }
 
-    return new Response('Assets binding not found', { status: 500 });
+    return withSecurityHeaders(new Response('Assets binding not found', { status: 500 }));
   },
 };

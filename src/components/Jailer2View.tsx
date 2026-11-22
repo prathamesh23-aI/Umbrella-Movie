@@ -19,6 +19,7 @@ import {
   ADSTERRA_DIRECT_AD_URL,
   HILLTOP_DIRECT_AD_URL,
 } from '../lib/adNetwork';
+import { sanitizeClientText } from '../lib/sanitize';
 
 const OFFICIAL_TEASER_ID = 'ugzPkXEqff4';
 const OFFICIAL_STUDIO_PAGE = 'https://www.sunpictures.in/movies/jailer2/';
@@ -151,13 +152,13 @@ export function Jailer2View({
 
   const submitComment = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmedName = displayName.trim();
-    const trimmedMessage = comment.trim();
-    if (!trimmedName || !trimmedMessage) return;
+    const sanitizedName = sanitizeClientText(displayName, 48);
+    const sanitizedMessage = sanitizeClientText(comment, 1000);
+    if (!sanitizedName || !sanitizedMessage) return;
     const next = [{
       id: crypto.randomUUID(),
-      name: trimmedName.slice(0, 48),
-      message: trimmedMessage.slice(0, 1000),
+      name: sanitizedName,
+      message: sanitizedMessage,
       createdAt: new Date().toISOString(),
     }, ...posts].slice(0, 50);
     setPosts(next);

@@ -26,6 +26,16 @@ import {
   isCloudinaryConfigured,
   cloudinaryCloudName,
 } from './server/cloudinary.ts';
+import {
+  blockSensitivePathsMiddleware,
+  corsMiddleware,
+  createRateLimiter,
+  escapeHtml,
+  globalErrorHandler,
+  isValidEmail,
+  sanitizeText,
+  securityHeadersMiddleware,
+} from './server/security.ts';
 import type {
   AdAnalyticsResponse,
   AdCampaign,
@@ -81,6 +91,36 @@ async function startServer() {
   }
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  // Core Security & Defense Middleware
+  app.use(securityHeadersMiddleware(isProduction));
+  app.use(blockSensitivePathsMiddleware);
+  app.use(corsMiddleware);
+
+  // Dedicated Rate Limiting Layers
+  const authLimiter = createRateLimiter({
+    windowMs: 5 * 60 * 1000,
+    max: 10,
+    message: 'Too many authentication attempts. Please wait 5 minutes before trying again.',
+    name: 'auth',
+  });
+
+  const sensitiveLimiter = createRateLimiter({
+    windowMs: 5 * 60 * 1000,
+    max: 30,
+    message: 'Too many requests. Please wait a few minutes before trying again.',
+    name: 'sensitive',
+  });
+
+  const generalApiLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 300,
+    message: 'Rate limit exceeded. Please slow down your requests.',
+    name: 'api',
+  });
+
+  app.use('/api', generalApiLimiter);
 
   // High-performance gzip network compression relay
   app.use((req, res, next) => {
@@ -487,28 +527,27 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
   });
 
   // Auth: Sign Up
-  app.post('/api/auth/signup', (req, res) => {
+  app.post('/api/auth/signup', authLimiter, (req, res) => {
     const email =
       typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const password =
       typeof req.body?.password === 'string' ? req.body.password : '';
-    const displayName =
-      typeof req.body?.displayName === 'string'
-        ? req.body.displayName.trim()
-        : '';
+    const rawDisplayName =
+      typeof req.body?.displayName === 'string' ? req.body.displayName : '';
+    const displayName = sanitizeText(rawDisplayName, 48);
 
-    if (!email || !email.includes('@')) {
+    if (!isValidEmail(email)) {
       res.status(400).json({ error: 'Please provide a valid email address.' });
       return;
     }
-    if (password.length < 8) {
+    if (password.length < 8 || password.length > 128) {
       res
         .status(400)
-        .json({ error: 'Password must be at least 8 characters long.' });
+        .json({ error: 'Password must be between 8 and 128 characters long.' });
       return;
     }
-    if (!displayName) {
-      res.status(400).json({ error: 'Please enter your display name.' });
+    if (!displayName || displayName.length < 2) {
+      res.status(400).json({ error: 'Please enter a valid display name (at least 2 characters).' });
       return;
     }
 
@@ -556,11 +595,16 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
   });
 
   // Auth: Login
-  app.post('/api/auth/login', (req, res) => {
+  app.post('/api/auth/login', authLimiter, (req, res) => {
     const email =
       typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const password =
       typeof req.body?.password === 'string' ? req.body.password : '';
+
+    if (!isValidEmail(email) || !password || password.length < 8 || password.length > 128) {
+      res.status(401).json({ error: 'Invalid email or password.' });
+      return;
+    }
 
     const db = getDb();
     const user = db.users.find((u) => u.email === email);
@@ -586,16 +630,22 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
   });
 
   // Auth: Change Password
-  app.post('/api/auth/change-password', requireAuth, (req: AuthenticatedRequest, res) => {
+  app.post('/api/auth/change-password', requireAuth, authLimiter, (req: AuthenticatedRequest, res) => {
     const currentPassword =
       typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
     const newPassword =
       typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
 
-    if (newPassword.length < 8) {
+    if (newPassword.length < 8 || newPassword.length > 128) {
       res
         .status(400)
-        .json({ error: 'New password must be at least 8 characters long.' });
+        .json({ error: 'New password must be between 8 and 128 characters long.' });
+      return;
+    }
+    if (currentPassword.length < 8 || currentPassword.length > 128) {
+      res
+        .status(400)
+        .json({ error: 'Current password is invalid.' });
       return;
     }
 
@@ -618,7 +668,8 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
 
   // Profiles: Create profile
   app.post('/api/profiles', requireAuth, (req: AuthenticatedRequest, res) => {
-    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    const rawName = typeof req.body?.name === 'string' ? req.body.name : '';
+    const name = sanitizeText(rawName, 24);
     const isKids = Boolean(req.body?.isKids);
     const maxMaturity: MaturityRating = isKids ? 'PG' : 'R';
     const preferredLanguage =
@@ -851,11 +902,12 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     res.json({ ok: true, completed });
   });
 
-  // Playback issue reporting
-  app.post('/api/reports', (req: AuthenticatedRequest, res) => {
-    const movieId = typeof req.body?.movieId === 'string' ? req.body.movieId : '';
+  // Playback issue reporting (rate-limited and sanitized against XSS)
+  app.post('/api/reports', sensitiveLimiter, (req: AuthenticatedRequest, res) => {
+    const movieId = typeof req.body?.movieId === 'string' ? req.body.movieId.trim() : '';
     const category = typeof req.body?.category === 'string' ? req.body.category : 'other';
-    const details = typeof req.body?.details === 'string' ? req.body.details.trim() : '';
+    const rawDetails = typeof req.body?.details === 'string' ? req.body.details : '';
+    const details = sanitizeText(rawDetails, 500);
 
     if (!movieId || !details) {
       res.status(400).json({ error: 'Please describe the playback issue.' });
@@ -863,6 +915,12 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     }
 
     const db = getDb();
+    const movieExists = db.movies.some((m) => m.id === movieId || m.slug === movieId);
+    if (!movieExists) {
+      res.status(404).json({ error: 'Referenced movie not found.' });
+      return;
+    }
+
     const report = {
       id: generateId('rep'),
       userId: req.authUserId,
@@ -874,13 +932,48 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
           ? category
           : 'other'
       ) as 'buffering' | 'audio_sync' | 'subtitles' | 'broken_stream' | 'other',
-      details: details.slice(0, 500),
+      details,
       createdAt: new Date().toISOString(),
     };
 
-    db.playbackReports.push(report);
+    db.playbackReports.unshift(report);
+    if (db.playbackReports.length > 500) {
+      db.playbackReports = db.playbackReports.slice(0, 500);
+    }
     saveDb();
     res.status(201).json({ ok: true, reportId: report.id });
+  });
+
+  // Admin: View playback issues and error reports
+  app.get('/api/admin/reports', requireAuth, requireRole('super_admin', 'admin'), (_req, res) => {
+    const db = getDb();
+    res.json({
+      total: db.playbackReports.length,
+      reports: db.playbackReports.slice(0, 100),
+    });
+  });
+
+  // Admin: View registered members list (safe public data only, no password hashes)
+  app.get('/api/admin/users', requireAuth, requireRole('super_admin'), (_req, res) => {
+    const db = getDb();
+    const publicUsers = db.users.map(toPublicUser);
+    res.json({
+      total: publicUsers.length,
+      users: publicUsers,
+    });
+  });
+
+  // Admin: High-level system statistics and security health overview
+  app.get('/api/admin/overview', requireAuth, requireRole('super_admin', 'admin'), (_req, res) => {
+    const db = getDb();
+    res.json({
+      moviesCount: db.movies.length,
+      usersCount: db.users.length,
+      reportsCount: db.playbackReports.length,
+      campaignsCount: db.adCampaigns.length,
+      nodeVersion: process.version,
+      uptimeSeconds: Math.floor(process.uptime()),
+    });
   });
 
   // Notifications: List user-relevant watchlist release alerts & new content arrivals
@@ -950,8 +1043,8 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     res.json({ ok: true });
   });
 
-  // Notifications: Check for new releases (watchlist release or new arrival)
-  app.post('/api/notifications/check-releases', (req: AuthenticatedRequest, res) => {
+  // Notifications: Check for new releases (watchlist release or new arrival, rate-limited)
+  app.post('/api/notifications/check-releases', sensitiveLimiter, (req: AuthenticatedRequest, res) => {
     const db = getDb();
     const user = req.authUserId
       ? db.users.find((u) => u.id === req.authUserId) ?? null
@@ -1017,6 +1110,9 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     };
 
     db.notifications.unshift(created);
+    if (db.notifications.length > 100) {
+      db.notifications = db.notifications.slice(0, 100);
+    }
     saveDb();
 
     res.status(201).json({
@@ -1043,27 +1139,34 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     });
   });
 
-  app.post('/api/upload/image', async (req, res) => {
-    const file = req.body?.image || req.body?.file;
-    if (!file || typeof file !== 'string') {
-      res.status(400).json({ error: 'Please provide a valid image base64 data URI or image URL.' });
-      return;
+  // Protected: Only authorized content managers and admins can upload media to Cloudinary
+  app.post(
+    '/api/upload/image',
+    requireAuth,
+    requireRole('super_admin', 'admin', 'content_manager'),
+    sensitiveLimiter,
+    async (req, res) => {
+      const file = req.body?.image || req.body?.file;
+      if (!file || typeof file !== 'string') {
+        res.status(400).json({ error: 'Please provide a valid image base64 data URI or image URL.' });
+        return;
+      }
+      if (!isCloudinaryConfigured) {
+        res.status(503).json({
+          error: 'Cloudinary API Secret is not set. Add CLOUDINARY_API_SECRET in your .env file to enable server-side uploads.',
+        });
+        return;
+      }
+      try {
+        const result = await uploadToCloudinary(file, {
+          folder: typeof req.body?.folder === 'string' ? req.body.folder : 'umbrella-movie/posters',
+        });
+        res.json(result);
+      } catch (error) {
+        res.status(500).json({ error: error instanceof Error ? error.message : 'Image upload failed.' });
+      }
     }
-    if (!isCloudinaryConfigured) {
-      res.status(503).json({
-        error: 'Cloudinary API Secret is not set. Add CLOUDINARY_API_SECRET in your .env file to enable server-side uploads.',
-      });
-      return;
-    }
-    try {
-      const result = await uploadToCloudinary(file, {
-        folder: typeof req.body?.folder === 'string' ? req.body.folder : 'umbrella-movie/posters',
-      });
-      res.json(result);
-    } catch (error) {
-      res.status(500).json({ error: error instanceof Error ? error.message : 'Image upload failed.' });
-    }
-  });
+  );
 
   // Add a new movie to the catalog and broadcast a new_arrival notification
   app.post('/api/movies/import', requireAuth, requireRole('super_admin', 'admin', 'content_manager'), (req, res) => {
@@ -1129,7 +1232,8 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
 
   // Add a single movie to the catalog and broadcast a new_arrival notification
   app.post('/api/movies', requireAuth, requireRole('super_admin', 'admin', 'content_manager'), (req, res) => {
-    const title = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
+    const rawTitle = typeof req.body?.title === 'string' ? req.body.title : '';
+    const title = sanitizeText(rawTitle, 120);
     if (!title) {
       res.status(400).json({ error: 'Movie title is required.' });
       return;
@@ -1150,7 +1254,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
     const runtimeMinutes = Number(req.body?.runtimeMinutes) || 16;
     const genres =
       Array.isArray(req.body?.genres) && req.body.genres.length > 0
-        ? req.body.genres.filter((g: unknown): g is string => typeof g === 'string')
+        ? req.body.genres.filter((g: unknown): g is string => typeof g === 'string').map((g: string) => sanitizeText(g, 30))
         : ['Sci-Fi', 'Drama'];
 
     const samplePoster =
@@ -1169,11 +1273,11 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       type: req.body?.type === 'series' ? 'series' : 'movie',
       tagline:
         typeof req.body?.tagline === 'string' && req.body.tagline.trim()
-          ? req.body.tagline.trim()
+          ? sanitizeText(req.body.tagline, 200)
           : 'Freshly added to Umbrella Movie.',
       synopsis:
         typeof req.body?.synopsis === 'string' && req.body.synopsis.trim()
-          ? req.body.synopsis.trim()
+          ? sanitizeText(req.body.synopsis, 2000)
           : `${title} is now featured in the Umbrella Movie catalog for authorized streaming.`,
       releaseYear,
       runtimeMinutes,
@@ -1181,11 +1285,11 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       popularityScore: 91,
       language:
         typeof req.body?.language === 'string' && req.body.language.trim()
-          ? req.body.language.trim()
+          ? sanitizeText(req.body.language, 40)
           : 'English',
       country:
         typeof req.body?.country === 'string' && req.body.country.trim()
-          ? req.body.country.trim()
+          ? sanitizeText(req.body.country, 40)
           : 'International',
       maturityRating: 'PG-13',
       genres,
@@ -1196,7 +1300,7 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       licenseLabel: 'Creative Commons CC-BY · Authorized Showcase',
       director:
         typeof req.body?.director === 'string' && req.body.director.trim()
-          ? req.body.director.trim()
+          ? sanitizeText(req.body.director, 100)
           : 'Umbrella Studios',
       releaseStatus,
       introStartSec: 0,
@@ -1824,6 +1928,9 @@ Usa Espacio para reproducir o pausar y F para pantalla completa.
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
+
+  // Global hardened error handling middleware (prevents stack trace / information disclosure)
+  app.use(globalErrorHandler(isProduction));
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Umbrella Movie server running on http://0.0.0.0:${PORT}`);

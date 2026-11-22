@@ -3,8 +3,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const cloudName = process.env.CLOUDINARY_CLOUD_NAME || 'ii0ylwbp';
-const apiKey = process.env.CLOUDINARY_API_KEY || '177638984551783';
+const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.VITE_CLOUDINARY_CLOUD_NAME || 'ii0ylwbp';
+const apiKey = process.env.CLOUDINARY_API_KEY || '';
 const apiSecret = process.env.CLOUDINARY_API_SECRET || '';
 
 const isConfigured = Boolean(cloudName && apiKey && apiSecret);

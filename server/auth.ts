@@ -5,16 +5,18 @@ import type { PublicUser } from '../src/types/umbrella.ts';
 const SESSION_COOKIE_NAME = 'umbrella_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
-const FALLBACK_DEV_SECRET = crypto
-  .createHash('sha256')
-  .update(`umbrella-movie-session-${process.env.RENDER_SERVICE_ID || process.cwd()}`)
-  .digest('hex');
+let runtimeRandomSecret: string | null = null;
 
 function getSessionSecret(): string {
   if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 32) {
     return process.env.SESSION_SECRET;
   }
-  return FALLBACK_DEV_SECRET;
+  if (!runtimeRandomSecret) {
+    // Generate a cryptographically secure random 256-bit secret at startup
+    // to prevent token forgery when SESSION_SECRET is not explicitly set
+    runtimeRandomSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return runtimeRandomSecret;
 }
 
 export function hashPassword(password: string): string {

@@ -15,8 +15,11 @@ import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 CLOUD_NAME = os.getenv('CLOUDINARY_CLOUD_NAME', 'ii0ylwbp')
-API_KEY = os.getenv('CLOUDINARY_API_KEY', '177638984551783')
-API_SECRET = os.getenv('CLOUDINARY_API_SECRET', 'S0QcBoUU3-tzOinZoGBkSWAYOpE')
+API_KEY = os.getenv('CLOUDINARY_API_KEY', '')
+API_SECRET = os.getenv('CLOUDINARY_API_SECRET', '')
+
+if not API_KEY or not API_SECRET:
+    print("Notice: CLOUDINARY_API_KEY or CLOUDINARY_API_SECRET not set in environment.", file=sys.stderr)
 
 DB_PATH = 'data/umbrella-db.json'
 CATALOG_PATH = 'data/global-catalog-2025-2027.json'
