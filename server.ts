@@ -158,6 +158,15 @@ async function startServer() {
     res.json({ ok: true, service: 'umbrella-movie' });
   });
 
+  // Sitemap with strict XML content-type and canonical Link header for Google Search Console
+  app.get('/sitemap.xml', (_req, res) => {
+    const sitemapPath = path.resolve(process.cwd(), 'dist/sitemap.xml');
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Link', '<https://umbrellamovie.com/sitemap.xml>; rel="canonical"');
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    res.sendFile(sitemapPath);
+  });
+
   // Dynamic WebVTT subtitle generator for each catalog title
   app.get('/api/subtitles/:slug/:lang.vtt', (req, res) => {
     const { slug, lang } = req.params;

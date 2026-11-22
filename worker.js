@@ -138,6 +138,7 @@ export default {
             status: 200,
             headers: {
               'Content-Type': 'application/xml; charset=utf-8',
+              'Link': '<https://umbrellamovie.com/sitemap.xml>; rel="canonical"',
               'Cache-Control': 'public, max-age=3600, s-maxage=86400',
             },
           }));
