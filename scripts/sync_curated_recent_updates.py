@@ -123,7 +123,7 @@ def parse_m1_page(path):
     if not synopsis or len(synopsis) < 20:
         synopsis = f"Stream {clean_title} in full high-definition with multi-server playback on Umbrella Movie."
 
-    is_series = "/series/" in path or "season" in content.lower()
+    is_series = "/series/" in path
     runtime_match = re.search(r"(\d+)\s*min", content)
     runtime = int(runtime_match.group(1)) if runtime_match else (45 if is_series else 115)
 
@@ -328,16 +328,22 @@ def main():
 
     # Specific top priority titles requested from M1 / Cinefreak:
     priority_movie_slugs = [
+        "ice-cream-man", "the-social-reckoning", "son-of", "clashing-through-the-snow",
+        "party-animals", "pratap", "kaali-kheti", "418",
         "our-girls", "steps", "jailer-2", "marrow", "perfect-liars", "drones",
         "haiku", "anbil-avan", "cult", "last-dinner", "dulhaniya-le-aaeegi",
         "kiku-chiranjeevi", "lucky-man", "sundaram-master", "operation-mole",
         "raghu-dakat", "the-odyssey", "baththa"
     ]
     priority_series_slugs = [
+        "love-in-disguise", "family-full-house-with-rohit-sharma",
+        "the-lord-of-the-rings-the-rings-of-power", "dhindora",
+        "safir", "sultan-salahuddin-ayyubi", "whats-new-scooby-doo",
+        "reply-1997", "reply-1994", "make-a-wish",
         "bigg-boss-99421", "the-great-indian-kapil-show-46462", "final-table",
         "mushoku-tensei-jobless-reincarnation-21444", "dexter-resurrection-93365",
-        "mtv-roadies-76862", "the-blue-road", "teen-tigada", "dhindora",
-        "dragon-ball-super-beerus", "the-lord-of-the-rings-the-rings-of-power",
+        "mtv-roadies-76862", "the-blue-road", "teen-tigada",
+        "dragon-ball-super-beerus",
         "bachelor-point", "rooster", "marianne"
     ]
 
