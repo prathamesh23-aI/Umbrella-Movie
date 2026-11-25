@@ -122,10 +122,13 @@ def format_caption(item):
         srv_count = len(item.get("embedServers") or [])
         stream_meta = f"⚡ <b>{srv_count} HD Servers</b>" if srv_count else "⚡ <b>HD Streaming</b>"
 
-    synopsis = str(item.get("synopsis") or "").strip()
+    synopsis = html.unescape(str(item.get("synopsis") or "").strip())
     if (
         len(synopsis) < 15
         or synopsis.startswith("Catalog listing.")
+        or "cinefreak" in synopsis.lower()
+        or "{language}" in synopsis.lower()
+        or "download & watch online" in synopsis.lower()
     ):
         synopsis = f"Stream {raw_title} ({year}) free in full HD with multi-server playback on Umbrella Movie."
     if len(synopsis) > 260:
