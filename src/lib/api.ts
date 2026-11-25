@@ -15,62 +15,90 @@ import type {
   PlaybackPreferences,
   UserProfile,
 } from '../types/umbrella';
+import {
+  fetchShardedCatalog,
+  fetchShardedEpisodesForSeries,
+} from './sharding';
 
 let cachedCatalog: CatalogResponse | null = null;
+let inflightCatalogPromise: Promise<CatalogResponse> | null = null;
 const movieDetailCache = new Map<string, { movie: MovieItem; similar: MovieItem[] }>();
-const episodeShardCache = new Map<number, Record<string, MovieItem['episodes']>>();
-
-function getEpisodeShard(id: string): number {
-  let hash = 0;
-  const str = String(id || '');
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
-  }
-  return hash % 8;
-}
 
 async function fetchAndCacheCatalog(qs: string): Promise<CatalogResponse> {
-  // 1. Try dynamic backend endpoint if available
-  try {
-    const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
-    if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
-      cachedCatalog = data;
-      if (!qs && typeof window !== 'undefined') {
-        try {
-          sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(data));
-        } catch {
-          // quota exceeded, keep in memory
-        }
-      }
-      return data;
-    }
-  } catch {
-    // Backend not running on this domain, fall back to static catalog
+  if (!qs && inflightCatalogPromise) {
+    return inflightCatalogPromise;
   }
 
-  // 2. Try static /api/catalog.json (for Cloudflare Pages / Workers static deployments)
-  try {
-    const staticRes = await fetch('/api/catalog.json');
-    if (staticRes.ok) {
-      const staticData = (await staticRes.json()) as CatalogResponse;
-      if (staticData && Array.isArray(staticData.allItems)) {
-        cachedCatalog = staticData;
+  const runner = (async (): Promise<CatalogResponse> => {
+    // 1. Try dynamic backend endpoint if available
+    try {
+      const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
+      if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
+        cachedCatalog = data;
         if (!qs && typeof window !== 'undefined') {
           try {
-            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(staticData));
+            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(data));
           } catch {
             // quota exceeded, keep in memory
           }
         }
-        return staticData;
+        return data;
       }
+    } catch {
+      // Backend not running on this domain, fall back to sharded static catalog
     }
-  } catch (e) {
-    console.warn('Failed to load static catalog:', e);
+
+    // 2. Primary static path: Sharded catalog (catalog-meta.json + 8 parallel catalog-shard-*.json files)
+    try {
+      const shardedData = await fetchShardedCatalog();
+      if (shardedData && Array.isArray(shardedData.allItems) && shardedData.allItems.length > 0) {
+        cachedCatalog = shardedData;
+        if (!qs && typeof window !== 'undefined') {
+          try {
+            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(shardedData));
+          } catch {
+            // quota exceeded, keep in memory
+          }
+        }
+        return shardedData;
+      }
+    } catch (e) {
+      console.warn('Sharded catalog load failed, falling back to /api/catalog.json:', e);
+    }
+
+    // 3. Fallback static /api/catalog.json
+    try {
+      const staticRes = await fetch('/api/catalog.json');
+      if (staticRes.ok) {
+        const staticData = (await staticRes.json()) as CatalogResponse;
+        if (staticData && Array.isArray(staticData.allItems)) {
+          cachedCatalog = staticData;
+          if (!qs && typeof window !== 'undefined') {
+            try {
+              sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(staticData));
+            } catch {
+              // quota exceeded, keep in memory
+            }
+          }
+          return staticData;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to load static catalog:', e);
+    }
+
+    if (cachedCatalog) return cachedCatalog;
+    throw new Error('Unable to load movie catalog.');
+  })();
+
+  if (!qs) {
+    inflightCatalogPromise = runner.finally(() => {
+      inflightCatalogPromise = null;
+    });
+    return inflightCatalogPromise;
   }
 
-  if (cachedCatalog) return cachedCatalog;
-  throw new Error('Unable to load movie catalog.');
+  return runner;
 }
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
@@ -539,17 +567,9 @@ export const api = {
     let hydratedMovie = movie;
     if (movie.type === 'series' && (!movie.episodes || movie.episodes.length === 0)) {
       try {
-        const shardIdx = getEpisodeShard(movie.id);
-        let shard = episodeShardCache.get(shardIdx);
-        if (!shard) {
-          const epRes = await fetch(`/api/episodes-${shardIdx}.json`);
-          if (epRes.ok) {
-            shard = (await epRes.json()) as Record<string, MovieItem['episodes']>;
-            episodeShardCache.set(shardIdx, shard);
-          }
-        }
-        if (shard && Array.isArray(shard[movie.id])) {
-          hydratedMovie = { ...movie, episodes: shard[movie.id] };
+        const episodes = await fetchShardedEpisodesForSeries(movie.id);
+        if (episodes.length > 0) {
+          hydratedMovie = { ...movie, episodes };
         }
       } catch {
         // Keep movie without hydrated episodes if shard fetch fails

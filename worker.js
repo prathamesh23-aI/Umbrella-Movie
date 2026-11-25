@@ -1,4 +1,15 @@
+const CATALOG_SHARD_COUNT = 8;
+const cachedShardMaps = new Map();
 let cachedCatalogMap = null;
+
+function getShardIndex(key, shardCount = CATALOG_SHARD_COUNT) {
+  let hash = 0;
+  const str = String(key || '');
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return hash % shardCount;
+}
 
 function withSecurityHeaders(response) {
   const newHeaders = new Headers(response.headers);
@@ -17,7 +28,38 @@ function withSecurityHeaders(response) {
 }
 
 async function getMovieBySlug(slug, env, requestUrl) {
-  if (!cachedCatalogMap) {
+  const lowerSlug = String(slug || '').toLowerCase();
+  if (!lowerSlug) return null;
+
+  // 1. Primary: Fetch only the single ~1 MB deterministic shard for this slug
+  const shardIdx = getShardIndex(lowerSlug, CATALOG_SHARD_COUNT);
+  if (!cachedShardMaps.has(shardIdx)) {
+    try {
+      const shardRes = await env.ASSETS.fetch(
+        new Request(new URL(`/api/catalog-shard-${shardIdx}.json`, requestUrl))
+      );
+      if (shardRes.ok) {
+        const items = await shardRes.json();
+        if (Array.isArray(items)) {
+          const map = new Map();
+          for (const item of items) {
+            if (item && item.slug) {
+              map.set(String(item.slug).toLowerCase(), item);
+            }
+          }
+          cachedShardMaps.set(shardIdx, map);
+        }
+      }
+    } catch (e) {
+      console.warn(`Failed to load catalog shard ${shardIdx} for Edge SEO:`, e);
+    }
+  }
+
+  const shardHit = cachedShardMaps.get(shardIdx)?.get(lowerSlug);
+  if (shardHit) return shardHit;
+
+  // 2. Fallback: Legacy monolithic /api/catalog.json (only if shard file is unavailable)
+  if (!cachedCatalogMap && !cachedShardMaps.has(shardIdx)) {
     try {
       const catalogRes = await env.ASSETS.fetch(new Request(new URL('/api/catalog.json', requestUrl)));
       if (catalogRes.ok) {
@@ -33,10 +75,10 @@ async function getMovieBySlug(slug, env, requestUrl) {
         }
       }
     } catch (e) {
-      console.warn('Failed to load catalog for Edge SEO:', e);
+      console.warn('Failed to load fallback catalog for Edge SEO:', e);
     }
   }
-  return cachedCatalogMap ? cachedCatalogMap.get(slug.toLowerCase()) : null;
+  return cachedCatalogMap ? cachedCatalogMap.get(lowerSlug) : null;
 }
 
 export default {

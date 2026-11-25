@@ -117,45 +117,78 @@ const topRated = [...movies]
   .slice(0, 30)
   .map(toCatalogCard);
 
-function getEpisodeShard(id) {
+const CATALOG_SHARD_COUNT = 8;
+const EPISODE_SHARD_COUNT = 8;
+
+function getShardIndex(key, shardCount) {
   let hash = 0;
-  const str = String(id || '');
+  const str = String(key || '');
   for (let i = 0; i < str.length; i++) {
     hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
   }
-  return hash % 8;
+  return hash % shardCount;
 }
 
 const allCatalogItems = movies.map(toCatalogCard);
 
-const episodeShards = Array.from({ length: 8 }, () => ({}));
+const catalogShards = Array.from({ length: CATALOG_SHARD_COUNT }, () => []);
+for (const item of allCatalogItems) {
+  const key = String(item.slug || item.id || '').toLowerCase();
+  const shardIdx = getShardIndex(key, CATALOG_SHARD_COUNT);
+  catalogShards[shardIdx].push(item);
+}
+
+const episodeShards = Array.from({ length: EPISODE_SHARD_COUNT }, () => ({}));
 for (const m of movies) {
   if (m.episodes && m.episodes.length > 0) {
-    const shard = getEpisodeShard(m.id);
+    const shard = getShardIndex(m.id, EPISODE_SHARD_COUNT);
     episodeShards[shard][m.id] = m.episodes;
   }
 }
 
-const catalog = {
+const catalogMeta = {
   heroItems,
   trending,
   popular,
   recentlyAdded,
   topRated,
   recommended: topRated,
-  allItems: allCatalogItems,
   genres,
   collections: db.collections || [],
   trendingSearches: db.trendingSearches || [],
+  sharding: {
+    version: 1,
+    catalogShardCount: CATALOG_SHARD_COUNT,
+    episodeShardCount: EPISODE_SHARD_COUNT,
+    totalTitles: movies.length,
+  },
 };
 
 fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(outputPath, JSON.stringify(catalog));
-for (let i = 0; i < 8; i++) {
+const metaPath = path.join(outputDir, 'catalog-meta.json');
+fs.writeFileSync(metaPath, JSON.stringify(catalogMeta));
+
+let totalCatalogShardBytes = 0;
+for (let i = 0; i < CATALOG_SHARD_COUNT; i++) {
+  const shardPath = path.join(outputDir, `catalog-shard-${i}.json`);
+  fs.writeFileSync(shardPath, JSON.stringify(catalogShards[i]));
+  totalCatalogShardBytes += fs.statSync(shardPath).size;
+}
+
+for (let i = 0; i < EPISODE_SHARD_COUNT; i++) {
   fs.writeFileSync(path.join(outputDir, `episodes-${i}.json`), JSON.stringify(episodeShards[i]));
 }
-const sizeMb = (fs.statSync(outputPath).size / (1024 * 1024)).toFixed(2);
-console.log(`✓ Pre-generated static catalog: ${outputPath} (${sizeMb} MB, ${movies.length} titles) + 8 episode shards`);
+
+// Remove legacy monolithic catalog.json so Cloudflare Workers never hits the 25 MiB asset limit
+if (fs.existsSync(outputPath)) {
+  try { fs.unlinkSync(outputPath); } catch {}
+}
+
+const metaKb = (fs.statSync(metaPath).size / 1024).toFixed(1);
+const shardsMb = (totalCatalogShardBytes / (1024 * 1024)).toFixed(2);
+console.log(
+  `✓ Pre-generated sharded catalog: catalog-meta.json (${metaKb} KB) + ${CATALOG_SHARD_COUNT} catalog shards (${shardsMb} MB total, ${movies.length} titles) + ${EPISODE_SHARD_COUNT} episode shards`
+);
 
 // Automatically synchronize Google Search Console sitemap.xml
 try {
