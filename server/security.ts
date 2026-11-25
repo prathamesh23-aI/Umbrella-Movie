@@ -69,29 +69,43 @@ interface RateLimitRecord {
   resetTime: number;
 }
 
+const DEFAULT_MAX_RATE_LIMIT_ENTRIES = 10000;
+
 export function createRateLimiter(options: {
   windowMs: number;
   max: number;
   message?: string;
   name?: string;
+  maxEntries?: number;
 }) {
-  const { windowMs, max, message = 'Too many requests, please try again later.', name = 'global' } = options;
+  const {
+    windowMs,
+    max,
+    message = 'Too many requests, please try again later.',
+    name = 'global',
+    maxEntries = DEFAULT_MAX_RATE_LIMIT_ENTRIES,
+  } = options;
   const hits = new Map<string, RateLimitRecord>();
+
+  const pruneExpired = (now: number) => {
+    for (const [k, rec] of hits.entries()) {
+      if (now > rec.resetTime) {
+        hits.delete(k);
+      }
+    }
+  };
 
   // Periodically prune expired entries every 2 minutes
   const cleanupTimer = setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of hits.entries()) {
-      if (now > record.resetTime) {
-        hits.delete(key);
-      }
-    }
+    pruneExpired(Date.now());
   }, 120000);
 
   // Allow Node process to exit without waiting on the timer
   if (cleanupTimer.unref) {
     cleanupTimer.unref();
   }
+
+  const policyHeader = `${max};w=${Math.ceil(windowMs / 1000)};scope=${name}`;
 
   return (req: Request, res: Response, next: NextFunction): void => {
     // Derive client IP: handle Cloudflare (cf-connecting-ip), standard X-Forwarded-For, or socket remoteAddress
@@ -108,10 +122,18 @@ export function createRateLimiter(options: {
     const record = hits.get(key);
 
     if (!record || now > record.resetTime) {
+      if (hits.size >= maxEntries) {
+        pruneExpired(now);
+        if (hits.size >= maxEntries) {
+          const oldestKey = hits.keys().next().value;
+          if (oldestKey !== undefined) hits.delete(oldestKey);
+        }
+      }
       hits.set(key, { count: 1, resetTime: now + windowMs });
       res.setHeader('X-RateLimit-Limit', max);
       res.setHeader('X-RateLimit-Remaining', max - 1);
       res.setHeader('X-RateLimit-Reset', Math.ceil((now + windowMs) / 1000));
+      res.setHeader('X-RateLimit-Policy', policyHeader);
       return next();
     }
 
@@ -120,12 +142,14 @@ export function createRateLimiter(options: {
     res.setHeader('X-RateLimit-Limit', max);
     res.setHeader('X-RateLimit-Remaining', remaining);
     res.setHeader('X-RateLimit-Reset', Math.ceil(record.resetTime / 1000));
+    res.setHeader('X-RateLimit-Policy', policyHeader);
 
     if (record.count > max) {
-      const retryAfterSeconds = Math.ceil((record.resetTime - now) / 1000);
+      const retryAfterSeconds = Math.max(1, Math.ceil((record.resetTime - now) / 1000));
       res.setHeader('Retry-After', retryAfterSeconds);
       res.status(429).json({
         error: message,
+        scope: name,
         retryAfter: retryAfterSeconds,
       });
       return;

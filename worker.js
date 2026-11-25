@@ -2,6 +2,174 @@ const CATALOG_SHARD_COUNT = 8;
 const cachedShardMaps = new Map();
 let cachedCatalogMap = null;
 
+const MAX_EDGE_RATE_LIMIT_ENTRIES = 5000;
+const edgeRateLimitStore = new Map();
+
+const EDGE_RATE_RULES = {
+  auth: {
+    windowMs: 5 * 60 * 1000,
+    max: 15,
+    message: 'Too many authentication or write attempts. Please wait 5 minutes.',
+  },
+  api: {
+    windowMs: 60 * 1000,
+    max: 120,
+    message: 'API rate limit exceeded. Please slow down your requests.',
+  },
+  ssr: {
+    windowMs: 60 * 1000,
+    max: 90,
+    message: 'Too many requests. Please wait a moment before continuing.',
+  },
+  global: {
+    windowMs: 60 * 1000,
+    max: 300,
+    message: 'Rate limit exceeded. Please try again shortly.',
+  },
+};
+
+function getClientIp(request) {
+  const cfIp = request.headers.get('cf-connecting-ip');
+  if (cfIp) return cfIp.trim();
+  const xff = request.headers.get('x-forwarded-for');
+  if (xff) return xff.split(',')[0].trim();
+  return 'unknown-ip';
+}
+
+function resolveRateLimitRule(pathname, method) {
+  const lower = pathname.toLowerCase();
+  const upperMethod = (method || 'GET').toUpperCase();
+  if (
+    lower.startsWith('/api/auth/') ||
+    lower.startsWith('/api/admin/') ||
+    lower.startsWith('/api/upload/') ||
+    upperMethod === 'POST' ||
+    upperMethod === 'PUT' ||
+    upperMethod === 'PATCH' ||
+    upperMethod === 'DELETE'
+  ) {
+    return { scope: 'auth', ...EDGE_RATE_RULES.auth };
+  }
+  if (lower.startsWith('/api/')) {
+    return { scope: 'api', ...EDGE_RATE_RULES.api };
+  }
+  if (lower.startsWith('/movie/')) {
+    return { scope: 'ssr', ...EDGE_RATE_RULES.ssr };
+  }
+  return { scope: 'global', ...EDGE_RATE_RULES.global };
+}
+
+function pruneExpiredEdgeLimits(now) {
+  for (const [k, rec] of edgeRateLimitStore.entries()) {
+    if (now > rec.resetTime) {
+      edgeRateLimitStore.delete(k);
+    }
+  }
+}
+
+async function evaluateEdgeRateLimit(request, pathname, env) {
+  const lower = pathname.toLowerCase();
+  if (
+    request.method === 'OPTIONS' ||
+    lower === '/robots.txt' ||
+    lower === '/sitemap.xml' ||
+    lower === '/bingsiteauth.xml'
+  ) {
+    return { allowed: true, headers: null };
+  }
+
+  const ip = getClientIp(request);
+  const rule = resolveRateLimitRule(pathname, request.method);
+  const policyHeader = `${rule.max};w=${Math.ceil(rule.windowMs / 1000)};scope=${rule.scope}`;
+
+  // Optional native Cloudflare Rate Limiting Binding if configured in Wrangler
+  if (env?.RATE_LIMITER && typeof env.RATE_LIMITER.limit === 'function') {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: `${rule.scope}:${ip}` });
+      if (!success) {
+        const headers = {
+          'X-RateLimit-Limit': String(rule.max),
+          'X-RateLimit-Remaining': '0',
+          'X-RateLimit-Policy': policyHeader,
+          'Retry-After': '60',
+        };
+        const body = lower.startsWith('/api/')
+          ? JSON.stringify({ error: rule.message, scope: rule.scope, retryAfter: 60 })
+          : rule.message;
+        return {
+          allowed: false,
+          headers,
+          response: withSecurityHeaders(
+            new Response(body, {
+              status: 429,
+              headers: {
+                'Content-Type': lower.startsWith('/api/')
+                  ? 'application/json; charset=utf-8'
+                  : 'text/plain; charset=utf-8',
+              },
+            }),
+            headers
+          ),
+        };
+      }
+    } catch {
+      // Fall through to in-isolate limiter if native binding throws
+    }
+  }
+
+  const now = Date.now();
+  const key = `${rule.scope}:${ip}`;
+  let record = edgeRateLimitStore.get(key);
+
+  if (!record || now > record.resetTime) {
+    if (edgeRateLimitStore.size >= MAX_EDGE_RATE_LIMIT_ENTRIES) {
+      pruneExpiredEdgeLimits(now);
+      if (edgeRateLimitStore.size >= MAX_EDGE_RATE_LIMIT_ENTRIES) {
+        const oldestKey = edgeRateLimitStore.keys().next().value;
+        if (oldestKey !== undefined) edgeRateLimitStore.delete(oldestKey);
+      }
+    }
+    record = { count: 1, resetTime: now + rule.windowMs };
+    edgeRateLimitStore.set(key, record);
+  } else {
+    record.count += 1;
+  }
+
+  const remaining = Math.max(0, rule.max - record.count);
+  const resetEpoch = Math.ceil(record.resetTime / 1000);
+  const headers = {
+    'X-RateLimit-Limit': String(rule.max),
+    'X-RateLimit-Remaining': String(remaining),
+    'X-RateLimit-Reset': String(resetEpoch),
+    'X-RateLimit-Policy': policyHeader,
+  };
+
+  if (record.count > rule.max) {
+    const retryAfter = Math.max(1, Math.ceil((record.resetTime - now) / 1000));
+    headers['Retry-After'] = String(retryAfter);
+    const body = lower.startsWith('/api/')
+      ? JSON.stringify({ error: rule.message, scope: rule.scope, retryAfter })
+      : rule.message;
+    return {
+      allowed: false,
+      headers,
+      response: withSecurityHeaders(
+        new Response(body, {
+          status: 429,
+          headers: {
+            'Content-Type': lower.startsWith('/api/')
+              ? 'application/json; charset=utf-8'
+              : 'text/plain; charset=utf-8',
+          },
+        }),
+        headers
+      ),
+    };
+  }
+
+  return { allowed: true, headers };
+}
+
 function getShardIndex(key, shardCount = CATALOG_SHARD_COUNT) {
   let hash = 0;
   const str = String(key || '');
@@ -11,7 +179,7 @@ function getShardIndex(key, shardCount = CATALOG_SHARD_COUNT) {
   return hash % shardCount;
 }
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, extraHeaders = null) {
   const newHeaders = new Headers(response.headers);
   newHeaders.set('X-Content-Type-Options', 'nosniff');
   newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
@@ -20,6 +188,13 @@ function withSecurityHeaders(response) {
   newHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   newHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   newHeaders.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  if (extraHeaders) {
+    for (const [k, v] of Object.entries(extraHeaders)) {
+      if (v !== undefined && v !== null) {
+        newHeaders.set(k, String(v));
+      }
+    }
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -126,6 +301,12 @@ export default {
       }));
     }
 
+    // 3. Edge Sliding-Window Rate Limiter (protects APIs, SSR SEO routes, and auth endpoints)
+    const rateLimit = await evaluateEdgeRateLimit(request, url.pathname, env);
+    if (!rateLimit.allowed && rateLimit.response) {
+      return rateLimit.response;
+    }
+
     // Dynamic Cloudinary status endpoint (no sensitive credentials exposed)
     if (url.pathname === '/api/cloudinary/config') {
       const resp = Response.json({
@@ -136,13 +317,13 @@ export default {
         resp.headers.set('Access-Control-Allow-Origin', origin);
         resp.headers.set('Access-Control-Allow-Credentials', 'true');
       }
-      return withSecurityHeaders(resp);
+      return withSecurityHeaders(resp, rateLimit.headers);
     }
 
     // Health check
     if (url.pathname === '/api/health') {
       const resp = Response.json({ status: 'ok', service: 'umbrella-movie-worker' });
-      return withSecurityHeaders(resp);
+      return withSecurityHeaders(resp, rateLimit.headers);
     }
 
     // Bing Webmaster Tools site verification
@@ -281,7 +462,7 @@ export default {
             })
             .transform(indexRes);
 
-          return withSecurityHeaders(rewritten);
+          return withSecurityHeaders(rewritten, rateLimit.headers);
         }
       }
     }
@@ -300,12 +481,12 @@ export default {
               'Content-Type': 'text/plain',
               'Cache-Control': 'no-store, no-cache, must-revalidate',
             },
-          }));
+          }), rateLimit.headers);
         }
-        return withSecurityHeaders(assetRes);
+        return withSecurityHeaders(assetRes, rateLimit.headers);
       }
       const staticRes = await env.ASSETS.fetch(request);
-      return withSecurityHeaders(staticRes);
+      return withSecurityHeaders(staticRes, rateLimit.headers);
     }
 
     return withSecurityHeaders(new Response('Assets binding not found', { status: 500 }));
