@@ -7,4 +7,5 @@ coverage/
 *.tmp
 .env*
 !.env.example
+.telegram-published.json
 
