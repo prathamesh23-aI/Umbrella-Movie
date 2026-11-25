@@ -138,11 +138,14 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass-btn text-slate-300 hover:text-white transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(255,196,0,0.15)]"
-            aria-label="Search catalog"
+            className="inline-flex items-center gap-2 h-10 px-3.5 sm:px-4 rounded-full glass-btn text-slate-300 hover:text-white transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(255,196,0,0.15)]"
+            aria-label="Search catalog (Ctrl+K or /)"
           >
             <Search className="w-4 h-4 text-[#FFC400]" />
             <span className="hidden sm:inline text-sm font-medium">Search</span>
+            <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/10 text-[10px] font-mono text-slate-400">
+              ⌘K
+            </kbd>
           </button>
 
           <NotificationBell onSelectMovieSlug={onSelectMovieSlug} />

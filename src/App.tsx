@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
 import { NativeAdBanner } from './components/NativeAdBanner';
@@ -19,7 +19,7 @@ import {
   NotificationProvider,
   useNotifications,
 } from './context/NotificationContext';
-import { api, compareTitles, computeWordRelevance, matchesAlphabetLetter } from './lib/api';
+import { api, comparePopularityPriority, compareTitles, computeWordRelevance, matchesAlphabetLetter } from './lib/api';
 import { start5MinuteAdRefreshLoop, triggerDirectAd } from './lib/adNetwork';
 import type { CatalogResponse, Episode, MovieItem } from './types/umbrella';
 
@@ -199,6 +199,27 @@ function UmbrellaAppShell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitialGenre, setSearchInitialGenre] = useState('All');
   const [catalogQuery, setCatalogQuery] = useState('');
+  const deferredCatalogQuery = useDeferredValue(catalogQuery);
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchInitialGenre('All');
+        setSearchOpen((prev) => !prev);
+      } else if (
+        e.key === '/' &&
+        !searchOpen &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName || '')
+      ) {
+        e.preventDefault();
+        setSearchInitialGenre('All');
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [searchOpen]);
   const [selectedLetter, setSelectedLetter] = useState('All');
   const [selectedGenreTab, setSelectedGenreTab] = useState('All');
   const [selectedLanguage, setSelectedLanguage] = useState('All');
@@ -634,18 +655,20 @@ function UmbrellaAppShell() {
     }
 
     // Word-level token relevance search (e.g. "Avengers" or "Doomsday")
-    const hasQuery = Boolean(catalogQuery && catalogQuery.trim());
-    let scoredList: { movie: MovieItem; score: number }[] = [];
+    const hasQuery = Boolean(deferredCatalogQuery && deferredCatalogQuery.trim());
+    const scoreMap = new Map<string, number>();
 
     if (hasQuery) {
-      const q = catalogQuery.trim();
+      const q = deferredCatalogQuery.trim();
+      const matched: MovieItem[] = [];
       for (const m of list) {
         const score = computeWordRelevance(m, q);
         if (score > 0) {
-          scoredList.push({ movie: m, score });
+          scoreMap.set(m.id, score);
+          matched.push(m);
         }
       }
-      list = scoredList.map((entry) => entry.movie);
+      list = matched;
     }
 
     const sorted = [...list];
@@ -689,12 +712,11 @@ function UmbrellaAppShell() {
         );
       });
     } else if (hasQuery) {
-      // Relevance sorting when query is present (name match relevance tier, then alphabetical by title)
-      const scoreMap = new Map(scoredList.map((e) => [e.movie.id, e.score]));
+      // Relevance sorting when query is present (name match relevance tier, then popularity/recent rank)
       sorted.sort((a, b) => {
         const scoreDiff = (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0);
         if (scoreDiff !== 0) return scoreDiff;
-        return compareTitles(a, b);
+        return comparePopularityPriority(a, b);
       });
     } else if (selectedLetter !== 'All') {
       // When browsing A-Z index and sort is default, sort alphabetically
@@ -712,7 +734,7 @@ function UmbrellaAppShell() {
     selectedRegion,
     selectedCollectionId,
     catalogSort,
-    catalogQuery,
+    deferredCatalogQuery,
     selectedLetter,
     facetBrowse,
     watchlistIds,
@@ -1470,6 +1492,7 @@ function UmbrellaAppShell() {
         <Suspense fallback={null}>
         {searchOpen && <SearchOverlay
           open={searchOpen}
+          initialCatalog={catalog}
           initialGenre={searchInitialGenre}
           trendingSearches={catalog.trendingSearches}
           onClose={() => setSearchOpen(false)}

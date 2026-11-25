@@ -63,6 +63,7 @@ export function SmartImage({
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
+      decoding="async"
       onError={handleError}
       className={className}
     />

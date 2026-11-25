@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Check, Info, Play, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
@@ -12,7 +13,7 @@ interface MovieCardProps {
   subtitleNote?: string;
 }
 
-export function MovieCard({
+export const MovieCard = memo(function MovieCard({
   movie,
   onSelect,
   onPlay,
@@ -24,16 +25,17 @@ export function MovieCard({
   const isSaved = watchlistIds.includes(movie.id);
   const isUpcoming = movie.releaseStatus === 'upcoming';
   const hasNewReleaseAlert = !isUpcoming && releasedWatchlistMovieIds.has(movie.id);
+  const episodeCount = movie.episodes?.length || movie.episodeCount || 0;
   const canPlay = !isUpcoming && (
     movie.slug === 'jailer-2' ||
     movie.slug === 'ramayana-rise-of-a-legend' ||
     movie.mediaAssets.length > 0 ||
     Boolean(movie.embedServers?.length) ||
+    episodeCount > 0 ||
     Boolean(movie.episodes?.some((episode) => episode.mediaAssets.length > 0 || episode.embedServers?.length))
   );
 
   const matchPercent = Math.min(99, Math.max(82, Math.round((movie.imdbRating || 7.5) * 10 + 12)));
-  const episodeCount = movie.episodes?.length || 0;
   const durationText = movie.type === 'series'
     ? `${episodeCount > 0 ? `${episodeCount} Ep` : 'Series'}`
     : movie.runtimeMinutes > 0
@@ -167,4 +169,4 @@ export function MovieCard({
       </button>
     </article>
   );
-}
+});
