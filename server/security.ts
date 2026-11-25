@@ -234,20 +234,33 @@ export function blockSensitivePathsMiddleware(req: Request, res: Response, next:
   const rawPath = req.path.toLowerCase();
   const rawUrl = req.url.toLowerCase();
 
-  // Check for path traversal or access to hidden/sensitive files
+  // Check for path traversal, hidden/sensitive files, and WordPress/CMS vulnerability scanner probes
   const forbiddenPatterns = [
     /\/\.env/i,
     /\/\.git/i,
     /\/\.aistudio/i,
+    /\/\.aws/i,
+    /\/\.ssh/i,
     /\/\.npmrc/i,
+    /\/\.vscode/i,
+    /\/\.idea/i,
+    /\/\.ds_store/i,
     /\/wrangler\./i,
-    /\/package\.json/i,
+    /\/package(?:-lock)?\.json/i,
     /\/bun\.lock/i,
     /\/data\/umbrella-db/i,
     /\/server\.(ts|js)/i,
     /\/server\//i,
     /\.\./,          // Directory traversal
     /%2e%2e/i,      // URL-encoded ..
+    /\/wp-(?:admin|login|content|includes|json|config)/i,
+    /\/wordpress/i,
+    /\/xmlrpc\.php/i,
+    /\/(?:phpmyadmin|pma|adminer|mysql|myadmin)(?:\/|$)/i,
+    /\/cgi-bin(?:\/|$)/i,
+    /\/vendor\/phpunit/i,
+    /\/actuator(?:\/|$)/i,
+    /\.(?:php\d*|phtml|asp|aspx|jsp|cgi|sh|sql|bak|old|swp|ini|ya?ml|toml)(?:$|\?)/i,
   ];
 
   for (const pattern of forbiddenPatterns) {

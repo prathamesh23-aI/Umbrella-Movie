@@ -40,6 +40,10 @@ async function runTests() {
       '/server.ts',
       '/server/auth.ts',
       '/..%2f..%2fetc/passwd',
+      '/wp-admin/install.php',
+      '/wp-login.php',
+      '/xmlrpc.php',
+      '/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php',
     ];
     console.log('3. Sensitive Path Protection:');
     for (const p of blockedPaths) {

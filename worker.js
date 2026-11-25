@@ -256,26 +256,61 @@ async function getMovieBySlug(slug, env, requestUrl) {
   return cachedCatalogMap ? cachedCatalogMap.get(lowerSlug) : null;
 }
 
+const BLOCKED_PROBE_PATTERNS = [
+  /\/\.env/i,
+  /\/\.git/i,
+  /\/\.aistudio/i,
+  /\/\.aws/i,
+  /\/\.ssh/i,
+  /\/\.npmrc/i,
+  /\/\.vscode/i,
+  /\/\.idea/i,
+  /\/\.ds_store/i,
+  /\/wrangler/i,
+  /\/package(?:-lock)?\.json/i,
+  /\/bun\.lock/i,
+  /\/server\./i,
+  /\/server\//i,
+  /\/data\//i,
+  /\.\./,
+  /%2e%2e/i,
+  // WordPress, PHP, CMS, and server vulnerability scanner probes
+  /\/wp-(?:admin|login|content|includes|json|config)/i,
+  /\/wordpress/i,
+  /\/xmlrpc\.php/i,
+  /\/(?:phpmyadmin|pma|adminer|mysql|myadmin)(?:\/|$)/i,
+  /\/cgi-bin(?:\/|$)/i,
+  /\/vendor\/phpunit/i,
+  /\/actuator(?:\/|$)/i,
+  /\/telescope(?:\/|$)/i,
+  /\/elmah\.axd/i,
+  /\/sftp-config/i,
+  /\/docker-compose/i,
+  /\/dockerfile/i,
+  /\.(?:php\d*|phtml|asp|aspx|jsp|cgi|sh|sql|bak|old|swp|ini|ya?ml|toml)(?:$|\?)/i,
+];
+
+function isBlockedProbePath(pathname, fullSearch = '') {
+  const target = `${pathname || ''}${fullSearch || ''}`;
+  return BLOCKED_PROBE_PATTERNS.some((pat) => pat.test(target));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Block directory traversal and sensitive configuration files
-    const lowerPath = url.pathname.toLowerCase();
-    if (
-      lowerPath.includes('/.env') ||
-      lowerPath.includes('/.git') ||
-      lowerPath.includes('/.aistudio') ||
-      lowerPath.includes('/wrangler') ||
-      lowerPath.includes('/package.json') ||
-      lowerPath.includes('/bun.lock') ||
-      lowerPath.includes('/server.') ||
-      lowerPath.includes('/server/') ||
-      lowerPath.includes('/data/') ||
-      lowerPath.includes('..') ||
-      lowerPath.includes('%2e%2e')
-    ) {
-      return withSecurityHeaders(new Response('Access denied.', { status: 403 }));
+    // 1. Immediately reject directory traversal, sensitive files, and WordPress/CMS scanner probes
+    //    before any env.ASSETS.fetch() call so Cloudflare Workers never relays probe fetches.
+    if (isBlockedProbePath(url.pathname, url.search)) {
+      return withSecurityHeaders(
+        new Response('Access denied.', {
+          status: 403,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600',
+          },
+        })
+      );
     }
 
     // 2. Handle CORS preflight options
