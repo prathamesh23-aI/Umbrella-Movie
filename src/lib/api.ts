@@ -18,6 +18,16 @@ import type {
 
 let cachedCatalog: CatalogResponse | null = null;
 const movieDetailCache = new Map<string, { movie: MovieItem; similar: MovieItem[] }>();
+const episodeShardCache = new Map<number, Record<string, MovieItem['episodes']>>();
+
+function getEpisodeShard(id: string): number {
+  let hash = 0;
+  const str = String(id || '');
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return hash % 8;
+}
 
 async function fetchAndCacheCatalog(qs: string): Promise<CatalogResponse> {
   // 1. Try dynamic backend endpoint if available
@@ -377,17 +387,37 @@ export const api = {
       throw new Error(`Title "${slug}" not found in catalog.`);
     }
 
+    let hydratedMovie = movie;
+    if (movie.type === 'series' && (!movie.episodes || movie.episodes.length === 0)) {
+      try {
+        const shardIdx = getEpisodeShard(movie.id);
+        let shard = episodeShardCache.get(shardIdx);
+        if (!shard) {
+          const epRes = await fetch(`/api/episodes-${shardIdx}.json`);
+          if (epRes.ok) {
+            shard = (await epRes.json()) as Record<string, MovieItem['episodes']>;
+            episodeShardCache.set(shardIdx, shard);
+          }
+        }
+        if (shard && Array.isArray(shard[movie.id])) {
+          hydratedMovie = { ...movie, episodes: shard[movie.id] };
+        }
+      } catch {
+        // Keep movie without hydrated episodes if shard fetch fails
+      }
+    }
+
     const similar = catalog.allItems
-      .filter((m) => m.id !== movie.id)
+      .filter((m) => m.id !== hydratedMovie.id)
       .map((candidate) => {
-        const shared = candidate.genres.filter((g) => movie.genres.includes(g)).length;
+        const shared = candidate.genres.filter((g) => hydratedMovie.genres.includes(g)).length;
         return { candidate, score: shared * 10 + candidate.imdbRating };
       })
       .sort((a, b) => b.score - a.score)
       .slice(0, 6)
       .map((entry) => entry.candidate);
 
-    const result = { movie, similar };
+    const result = { movie: hydratedMovie, similar };
     movieDetailCache.set(slug, result);
     return result;
   },

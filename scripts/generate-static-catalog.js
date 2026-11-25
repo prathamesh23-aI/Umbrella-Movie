@@ -117,10 +117,24 @@ const topRated = [...movies]
   .slice(0, 30)
   .map(toCatalogCard);
 
-const allCatalogItems = movies.map((m) => ({
-  ...m,
-  episodeCount: m.episodes ? m.episodes.length : 0,
-}));
+function getEpisodeShard(id) {
+  let hash = 0;
+  const str = String(id || '');
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return hash % 8;
+}
+
+const allCatalogItems = movies.map(toCatalogCard);
+
+const episodeShards = Array.from({ length: 8 }, () => ({}));
+for (const m of movies) {
+  if (m.episodes && m.episodes.length > 0) {
+    const shard = getEpisodeShard(m.id);
+    episodeShards[shard][m.id] = m.episodes;
+  }
+}
 
 const catalog = {
   heroItems,
@@ -137,8 +151,11 @@ const catalog = {
 
 fs.mkdirSync(outputDir, { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(catalog));
+for (let i = 0; i < 8; i++) {
+  fs.writeFileSync(path.join(outputDir, `episodes-${i}.json`), JSON.stringify(episodeShards[i]));
+}
 const sizeMb = (fs.statSync(outputPath).size / (1024 * 1024)).toFixed(2);
-console.log(`✓ Pre-generated static catalog: ${outputPath} (${sizeMb} MB, ${movies.length} titles)`);
+console.log(`✓ Pre-generated static catalog: ${outputPath} (${sizeMb} MB, ${movies.length} titles) + 8 episode shards`);
 
 // Automatically synchronize Google Search Console sitemap.xml
 try {
