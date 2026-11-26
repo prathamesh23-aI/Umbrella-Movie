@@ -17,7 +17,7 @@ interface PopcornMascotProps {
   badgeText?: string;
 }
 
-const MASCOT_SRC = '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png';
+const MASCOT_SRC = '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_card.jpg';
 
 export function PopcornMascot({
   size = 'md',
@@ -75,6 +75,8 @@ export function PopcornMascot({
           <img
             src={MASCOT_SRC}
             alt="Popcorn — Umbrella Movie 3D mascot wearing sunglasses under yellow umbrella"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setErrored(true)}
             className="w-full h-full object-contain"

@@ -24,42 +24,33 @@ let cachedCatalog: CatalogResponse | null = null;
 let inflightCatalogPromise: Promise<CatalogResponse> | null = null;
 const movieDetailCache = new Map<string, { movie: MovieItem; similar: MovieItem[] }>();
 
-async function fetchAndCacheCatalog(qs: string): Promise<CatalogResponse> {
+async function fetchAndCacheCatalog(
+  qs: string,
+  onPartial?: (partial: CatalogResponse) => void
+): Promise<CatalogResponse> {
   if (!qs && inflightCatalogPromise) {
     return inflightCatalogPromise;
   }
 
   const runner = (async (): Promise<CatalogResponse> => {
-    // 1. Try dynamic backend endpoint if available
-    try {
-      const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
-      if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
-        cachedCatalog = data;
-        if (!qs && typeof window !== 'undefined') {
-          try {
-            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(data));
-          } catch {
-            // quota exceeded, keep in memory
-          }
+    // 1. In local dev, try dynamic backend endpoint first
+    if (import.meta.env.DEV || qs) {
+      try {
+        const data = await requestJson<CatalogResponse>(`/api/catalog${qs ? `?${qs}` : ''}`);
+        if (data && Array.isArray(data.allItems) && data.allItems.length > 0) {
+          cachedCatalog = data;
+          return data;
         }
-        return data;
+      } catch {
+        // Backend not running on this domain, fall back to sharded static catalog
       }
-    } catch {
-      // Backend not running on this domain, fall back to sharded static catalog
     }
 
-    // 2. Primary static path: Sharded catalog (catalog-meta.json + 8 parallel catalog-shard-*.json files)
+    // 2. Primary static path: Sharded catalog (meta renders immediately, shards hydrate in background)
     try {
-      const shardedData = await fetchShardedCatalog();
+      const shardedData = await fetchShardedCatalog(onPartial);
       if (shardedData && Array.isArray(shardedData.allItems) && shardedData.allItems.length > 0) {
         cachedCatalog = shardedData;
-        if (!qs && typeof window !== 'undefined') {
-          try {
-            sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(shardedData));
-          } catch {
-            // quota exceeded, keep in memory
-          }
-        }
         return shardedData;
       }
     } catch (e) {
@@ -73,13 +64,6 @@ async function fetchAndCacheCatalog(qs: string): Promise<CatalogResponse> {
         const staticData = (await staticRes.json()) as CatalogResponse;
         if (staticData && Array.isArray(staticData.allItems)) {
           cachedCatalog = staticData;
-          if (!qs && typeof window !== 'undefined') {
-            try {
-              sessionStorage.setItem('umbrella_catalog_v2', JSON.stringify(staticData));
-            } catch {
-              // quota exceeded, keep in memory
-            }
-          }
           return staticData;
         }
       }
@@ -499,7 +483,10 @@ export const api = {
     });
   },
 
-  async getCatalog(params: CatalogQueryParams = {}): Promise<CatalogResponse> {
+  async getCatalog(
+    params: CatalogQueryParams = {},
+    onPartial?: (partial: CatalogResponse) => void
+  ): Promise<CatalogResponse> {
     const hasParams = Boolean(
       (params.q && params.q.trim()) ||
       params.type ||
@@ -516,26 +503,7 @@ export const api = {
       return hasParams ? filterAndSortCatalog(cachedCatalog, params) : cachedCatalog;
     }
 
-    // Fast sessionStorage cache hit (0ms)
-    if (typeof window !== 'undefined') {
-      try {
-        const stored = sessionStorage.getItem('umbrella_catalog_v2');
-        if (stored) {
-          const parsed = JSON.parse(stored) as CatalogResponse;
-          if (parsed && Array.isArray(parsed.allItems) && parsed.allItems.length > 0) {
-            cachedCatalog = parsed;
-            setTimeout(() => {
-              void fetchAndCacheCatalog('');
-            }, 50);
-            return hasParams ? filterAndSortCatalog(parsed, params) : parsed;
-          }
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    const baseCatalog = await fetchAndCacheCatalog('');
+    const baseCatalog = await fetchAndCacheCatalog('', onPartial);
     return hasParams ? filterAndSortCatalog(baseCatalog, params) : baseCatalog;
   },
 

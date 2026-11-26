@@ -10,6 +10,7 @@ interface SmartImageProps {
   width?: number;
   height?: number;
   optimize?: boolean;
+  priority?: boolean;
 }
 
 export function SmartImage({
@@ -20,16 +21,19 @@ export function SmartImage({
   width,
   height,
   optimize = true,
+  priority = false,
 }: SmartImageProps) {
-  const initialSrc = optimize && src ? getOptimizedImageUrl(src, { width, height }) : src;
+  // Default to a card-sized width so callers without an explicit width don't fetch full-res originals
+  const effectiveWidth = width ?? 360;
+  const initialSrc = optimize && src ? getOptimizedImageUrl(src, { width: effectiveWidth, height }) : src;
   const [currentSrc, setCurrentSrc] = useState(initialSrc);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const nextSrc = optimize && src ? getOptimizedImageUrl(src, { width, height }) : src;
+    const nextSrc = optimize && src ? getOptimizedImageUrl(src, { width: effectiveWidth, height }) : src;
     setCurrentSrc(nextSrc);
     setFailed(false);
-  }, [src, optimize, width, height]);
+  }, [src, optimize, effectiveWidth, height]);
 
   const handleError = () => {
     // If the Cloudinary optimized fetch URL fails, gracefully fall back to the original source URL
@@ -62,7 +66,8 @@ export function SmartImage({
       src={currentSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       onError={handleError}
       className={className}

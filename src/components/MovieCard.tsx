@@ -56,6 +56,7 @@ export const MovieCard = memo(function MovieCard({
             src={movie.posterUrl}
             alt={`${movie.title} poster`}
             fallbackTitle={movie.title}
+            width={320}
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
           {/* Multi-stage dark vignette */}

@@ -259,7 +259,10 @@ function UmbrellaAppShell() {
     setLoading(true);
     setLoadError('');
     try {
-      const data = await api.getCatalog();
+      const data = await api.getCatalog({}, (partial) => {
+        setCatalog(partial);
+        setLoading(false);
+      });
       setCatalog(data);
     } catch (err) {
       setLoadError(

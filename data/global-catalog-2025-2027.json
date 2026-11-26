@@ -1654833,5 +1654833,754 @@
     ],
     "subtitles": [],
     "tmdbId": "62650"
+  },
+  {
+    "path": "/movie/agent-59214",
+    "id": "upd-agent",
+    "slug": "agent",
+    "title": "Agent",
+    "type": "movie",
+    "tagline": "Stream Agent in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "Ramakrishna aka Ricky’s only one goal in life is to be a RAW recruitee and undertake some Planet-saving mission. Mahadev, RAW head, ropes him in for the most important mission ever known and unknown to even the Prime Minister of India. Ricky must tame The God, the megalomaniacal lynchpin of a giant-",
+    "releaseYear": 2023,
+    "runtimeMinutes": 154,
+    "imdbRating": 4.0,
+    "popularityScore": 96,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "director": "Mammootty",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Mammootty",
+        "role": "RAW Chief Colonel Mahadev Menon 'The Devil'",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Akhil Akkineni",
+        "role": "P. Ramakrishna 'Ricky'",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Dino Morea",
+        "role": "Dharma 'The God'",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Sakshi Vaidya",
+        "role": "Vidya",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Sampath Raj",
+        "role": "Jitendra Reddy",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Murali Sharma",
+        "role": "P. Vittal Rao",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/eeIZPzcDXQOainfNSp0MNbcv34g.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/dUg2WN7CPE5noL3mbFXWcC6IAIU.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 20,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=886436"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt14411774?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/886436?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/886436"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt14411774"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/886436"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/886436"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "886436"
+  },
+  {
+    "path": "/movie/ravanasura-838",
+    "id": "upd-ravanasura",
+    "slug": "ravanasura",
+    "title": "Ravanasura",
+    "type": "movie",
+    "tagline": "Stream Ravanasura in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "An investigating officer is assigned to investigate few brutal murders, where he zeroes in on Ravindra, a criminal lawyer who has penchant for secretly committing murders as the mastermind behind the crime.",
+    "releaseYear": 2023,
+    "runtimeMinutes": 142,
+    "imdbRating": 7.7,
+    "popularityScore": 90,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Thriller",
+      "Crime"
+    ],
+    "director": "Ravi Teja",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Ravi Teja",
+        "role": "Advocate Ravindra",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Anu Emmanuel",
+        "role": "Keerthana",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Megha Akash",
+        "role": "Harika Talwar",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Sushanth",
+        "role": "Ram Saketh",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Faria Abdullah",
+        "role": "Kanaka Mahalakshmi",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Daksha Nagarkar",
+        "role": "Jaanu",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/lI8qMT1QtkHy2yiSpj2FCEMV0Tw.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/s19e4PZdDN5BZ3VPmnb4lurpCEi.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 21,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=892269"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt15816190?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/892269?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/892269"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt15816190"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/892269"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/892269"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "892269"
+  },
+  {
+    "path": "/movie/gandeevadhari-arjuna-30417",
+    "id": "upd-gandeevadhari-arjuna",
+    "slug": "gandeevadhari-arjuna",
+    "title": "Gandeevadhari Arjuna",
+    "type": "movie",
+    "tagline": "Stream Gandeevadhari Arjuna in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "Ex-special forces officer turned Private security bodyguard Arjun Varma, agrees to protect Central Environment Minister Adtiya Raj Bahadur while he’s in London for a Climate Change Conference at the UN. But a series of events force him to protect much more than his client.",
+    "releaseYear": 2023,
+    "runtimeMinutes": 150,
+    "imdbRating": 7.2,
+    "popularityScore": 90,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "director": "Varun Tej",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Varun Tej",
+        "role": "Arjun Varma",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Sakshi Vaidya",
+        "role": "Ira",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Nassar",
+        "role": "Adityaraj Bahadur",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Vimala Raman",
+        "role": "Priya",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Vinay Rai",
+        "role": "Ranveer",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Narain",
+        "role": "Ajit Chandra",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/ysgb4NqiSoNrqIVCR4Z0LUhu5Qu.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/hzKHl72umowYwg7Px2kjYztcGlr.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 22,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1034155"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/1034155?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/1034155?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/1034155"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/1034155"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/1034155"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/1034155"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "1034155"
+  },
+  {
+    "path": "/movie/custody-19327",
+    "id": "upd-custody",
+    "slug": "custody",
+    "title": "Custody",
+    "type": "movie",
+    "tagline": "Stream Custody in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "Siva, a police officer, has to escort a witness to the court. He learns that all the police service wants to kill the witness. An escape begins.",
+    "releaseYear": 2023,
+    "runtimeMinutes": 150,
+    "imdbRating": 8.4,
+    "popularityScore": 90,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "director": "Naga Chaitanya Akkineni",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Naga Chaitanya Akkineni",
+        "role": "A. Shiva",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Arvind Swamy",
+        "role": "Rajasekhar \"Raju\" aka \"Razoo\"",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Krithi Shetty",
+        "role": "Revathi",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Priyamani",
+        "role": "Dakshayani",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "R. Sarathkumar",
+        "role": "Nataraj",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Sampath Raj",
+        "role": "George",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/5E9TjPijGlsd1nkdzEhJkxDoPHR.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/sVfCAHQDbrii8ssoRE2oTVKbtdG.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 23,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=965203"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt23782248?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/965203?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/965203"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt23782248"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/965203"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/965203"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "965203"
+  },
+  {
+    "path": "/movie/bhola-shankar-30030",
+    "id": "upd-bhola-shankar",
+    "slug": "bhola-shankar",
+    "title": "Bhola Shankar",
+    "type": "movie",
+    "tagline": "Stream Bhola Shankar in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "A reformed gangster now taxi driver unwittingly draws the vengeance of a crime syndicate after aiding the police in busting a smuggling operation. Fueled by a burning desire for justice and to protect his adopted sister, he embarks on a relentless quest to hunt down the mobsters responsible.",
+    "releaseYear": 2023,
+    "runtimeMinutes": 158,
+    "imdbRating": 3.2,
+    "popularityScore": 90,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Chiranjeevi",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Chiranjeevi",
+        "role": "Shankar",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Keerthy Suresh",
+        "role": "Maha",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Tamannaah Bhatia",
+        "role": "Lasya",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Sushanth",
+        "role": "Srikhar",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Murali Sharma",
+        "role": "Actor",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Rao Ramesh",
+        "role": "Actor",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/hgip2gbwu19ITJw1KvzLjKHIInt.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/aIZDssvWpzniJNSWOZfgkikM7Pj.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 24,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=864221"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt13131610?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/864221?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/864221"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt13131610"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/864221"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/864221"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "864221"
+  },
+  {
+    "path": "/movie/hello-10077",
+    "id": "upd-hello",
+    "slug": "hello",
+    "title": "Taqdeer – Hello",
+    "type": "movie",
+    "tagline": "Stream Taqdeer – Hello in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "Avinash/Seenu is a street urchin brought up by his loving adoptive parents Saru and Prakash. The love of his life is the girl he meets during childhood Junnu/Priya, whom fate had snatched away from him. Fourteen long years and they still wait for the day they will meet again. Will destiny help them?",
+    "releaseYear": 2017,
+    "runtimeMinutes": 131,
+    "imdbRating": 7.3,
+    "popularityScore": 90,
+    "language": "Telugu / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Family",
+      "Music",
+      "Thriller"
+    ],
+    "director": "Akhil Akkineni",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Akhil Akkineni",
+        "role": "Avinash / Seenu",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Kalyani Priyadarshan",
+        "role": "Priya",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Ramya Krishnan",
+        "role": "Sarojini/Saru",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Jagapati Babu",
+        "role": "Prakash",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Ajay",
+        "role": "Rishi",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Satya Krishnan",
+        "role": "Priyas' Mother",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/bAb8vzm76WbX8ptWKLBbIDd0YWc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/L7hqV1bbk8UFjgnu17BQ3Jkokr.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 25,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=494061"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt6816070?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/494061?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/494061"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt6816070"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/494061"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/494061"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "494061"
+  },
+  {
+    "path": "/movie/christopher-28574",
+    "id": "upd-christopher",
+    "slug": "christopher",
+    "title": "Christopher",
+    "type": "movie",
+    "tagline": "Stream Christopher in full HD with multi-server playback on Umbrella Movie.",
+    "synopsis": "A maverick, vigilante cop who is forced to misbehave the limits of law when the system fails. It weaves across past and present whilesolving the motives and moral bruises that shape his actions.",
+    "releaseYear": 2023,
+    "runtimeMinutes": 150,
+    "imdbRating": 6.0,
+    "popularityScore": 90,
+    "language": "Malayalam / Hindi",
+    "country": "India",
+    "maturityRating": "PG-13",
+    "licenseLabel": "Premium Digital Broadcast",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "director": "Mammootty",
+    "cast": [
+      {
+        "id": "c-0",
+        "name": "Mammootty",
+        "role": "Christopher",
+        "department": "Cast"
+      },
+      {
+        "id": "c-1",
+        "name": "Sneha",
+        "role": "Beena Mariam Chacko",
+        "department": "Cast"
+      },
+      {
+        "id": "c-2",
+        "name": "Amala Paul",
+        "role": "Sulekha",
+        "department": "Cast"
+      },
+      {
+        "id": "c-3",
+        "name": "Aishwarya Lekshmi",
+        "role": "Adv. Amina Ismail",
+        "department": "Cast"
+      },
+      {
+        "id": "c-4",
+        "name": "Dileesh Pothan",
+        "role": "Abhilash Johnson IPS",
+        "department": "Cast"
+      },
+      {
+        "id": "c-5",
+        "name": "Shine Tom Chacko",
+        "role": "George Kottrakkan",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/gN2bHdWTaLRS7rpcmlv8bZ6PQ5N.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8PlfGLWlEwF7M82pgTSFsN9KDaS.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": false,
+    "heroRank": null,
+    "recentUpdateRank": 26,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=992589"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt21819994?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/992589?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/992589"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt21819994"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/992589"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/992589"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "992589"
   }
 ]

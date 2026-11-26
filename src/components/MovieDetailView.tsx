@@ -551,6 +551,8 @@ export function MovieDetailView({
                   src={backdropImage}
                   alt={`${movie.title} backdrop`}
                   fallbackTitle={movie.title}
+                  width={1280}
+                  priority
                   className="absolute inset-0 h-full w-full object-cover opacity-80"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30" />
@@ -859,6 +861,7 @@ export function MovieDetailView({
                 src={posterImage}
                 alt={`${movie.title} poster`}
                 fallbackTitle={movie.title}
+                width={320}
                 className="h-full w-full object-cover object-center"
               />
             </div>

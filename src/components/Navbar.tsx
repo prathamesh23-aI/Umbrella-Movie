@@ -10,6 +10,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { BrandLogo } from './BrandLogo';
 import { NotificationBell } from './NotificationBell';
+import { JoinTelegramLink } from './TelegramButton';
 import type { FeaturedCollection, GenreSummary } from '../types/umbrella';
 import type { FooterTopic } from './Footer';
 
@@ -149,6 +150,12 @@ export function Navbar({
           </button>
 
           <NotificationBell onSelectMovieSlug={onSelectMovieSlug} />
+
+          <JoinTelegramLink
+            label="Join Telegram"
+            compact
+            className="inline-flex items-center gap-2 h-10 px-3 md:px-3.5 rounded-full border border-[#29B6F6]/35 bg-[#29B6F6]/10 hover:bg-[#29B6F6]/20 hover:border-[#29B6F6]/60 text-xs sm:text-sm font-semibold text-[#7DD3FC] hover:text-white transition-all whitespace-nowrap shrink-0 shadow-sm"
+          />
 
           {user && activeProfile && (
             <div className="relative">
@@ -290,6 +297,11 @@ export function Navbar({
           <button type="button" onClick={() => { onSelectCategory('recent'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">✨ Recently Updated</button>
           <button type="button" onClick={() => { onSelectCategory('top_rated'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">★ Top Rated Masterpieces</button>
           <button type="button" onClick={() => { onOpenSOS('help'); setMobileNavOpen(false); }} className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">SOS · Help & Support</button>
+          <JoinTelegramLink
+            label="Join Us on Telegram"
+            onClick={() => setMobileNavOpen(false)}
+            className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#7DD3FC] bg-[#29B6F6]/10 border border-[#29B6F6]/30 hover:bg-[#29B6F6]/20 transition-colors"
+          />
           {user && (
             <button
               type="button"

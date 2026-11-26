@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { PopcornMascot } from './PopcornMascot';
+import { JoinTelegramLink } from './TelegramButton';
 
 export type FooterTopic =
   | 'brand'
@@ -139,6 +140,10 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+            <JoinTelegramLink
+              label="Join Us on Telegram"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#29B6F6]/40 bg-[#29B6F6]/10 hover:bg-[#29B6F6]/20 text-[#7DD3FC] hover:text-white font-semibold transition-colors"
+            />
             <button
               type="button"
               onClick={() => setTopic('brand')}

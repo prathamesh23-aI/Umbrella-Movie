@@ -77,16 +77,63 @@ def is_playable_released(item):
     return len(item.get("embedServers") or []) > 0 or len(item.get("mediaAssets") or []) > 0
 
 
-def select_recent_updates(items, content_type="all", limit=10, slug_filter=None, published_set=None, force=False, id_prefix=None):
+INDIAN_LANGUAGES = (
+    "hindi",
+    "tamil",
+    "telugu",
+    "malayalam",
+    "kannada",
+    "marathi",
+    "punjabi",
+    "bengali",
+    "gujarati",
+    "bhojpuri",
+)
+
+
+def is_indian_title(item):
+    country = str(item.get("country") or "").lower()
+    if "india" in country:
+        return True
+    lang = str(item.get("language") or "").lower()
+    return any(l in lang for l in INDIAN_LANGUAGES)
+
+
+def select_recent_updates(
+    items,
+    content_type="all",
+    limit=10,
+    slug_filter=None,
+    published_set=None,
+    force=False,
+    id_prefix=None,
+    country_filter=None,
+    indian_only=False,
+):
     published_set = published_set or set()
 
     if slug_filter:
-        matches = [m for m in items if m.get("slug") == slug_filter or m.get("id") == slug_filter]
-        return matches[:1]
+        targets = [s.strip() for s in str(slug_filter).split(",") if s.strip()]
+        target_set = set(targets)
+        by_key = {}
+        for m in items:
+            if m.get("slug") in target_set:
+                by_key[m.get("slug")] = m
+            if m.get("id") in target_set:
+                by_key[m.get("id")] = m
+        selected = [by_key[t] for t in targets if t in by_key]
+        if not force:
+            selected = [m for m in selected if m.get("slug") not in published_set]
+        return selected
 
     candidates = [m for m in items if is_playable_released(m)]
     if id_prefix:
         candidates = [m for m in candidates if str(m.get("id") or "").startswith(id_prefix)]
+    if country_filter:
+        cf = country_filter.strip().lower()
+        candidates = [m for m in candidates if cf in str(m.get("country") or "").lower()]
+    if indian_only:
+        candidates = [m for m in candidates if is_indian_title(m)]
     if content_type in ("movie", "series"):
         candidates = [m for m in candidates if m.get("type") == content_type]
 
@@ -242,8 +289,10 @@ def main():
     parser = argparse.ArgumentParser(description="Publish Umbrella Movie updates to Telegram")
     parser.add_argument("--limit", type=int, default=10, help="Max titles to publish")
     parser.add_argument("--type", choices=["all", "movie", "series"], default="all")
-    parser.add_argument("--slug", type=str, default=None, help="Specific movie/series slug")
+    parser.add_argument("--slug", type=str, default=None, help="Specific movie/series slug (comma-separated allowed)")
     parser.add_argument("--prefix", type=str, default=None, help="Filter by item id prefix (e.g. nabby-)")
+    parser.add_argument("--country", type=str, default=None, help="Filter by country substring (e.g. India)")
+    parser.add_argument("--indian", action="store_true", help="Filter to Indian/regional language titles")
     parser.add_argument("--force", action="store_true", help="Include already published titles")
     parser.add_argument("--dry-run", action="store_true", help="Preview posts without sending")
     args = parser.parse_args()
@@ -258,6 +307,8 @@ def main():
         published_set=published,
         force=args.force,
         id_prefix=args.prefix,
+        country_filter=args.country,
+        indian_only=args.indian,
     )
 
     if not selected:

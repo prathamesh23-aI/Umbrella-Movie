@@ -50,6 +50,8 @@ export function HeroSection({
           src={current.backdropUrl || current.posterUrl}
           alt={`${current.title} widescreen backdrop`}
           fallbackTitle={current.title}
+          width={1280}
+          priority
           className="w-full h-full object-cover object-center sm:object-[center_20%] transition-opacity duration-700 ease-out"
         />
         {/* Netflix Multi-Stage Cinematic Vignettes */}

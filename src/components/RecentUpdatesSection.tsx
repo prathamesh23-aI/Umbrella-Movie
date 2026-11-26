@@ -1,6 +1,7 @@
 import { ArrowRight, Clapperboard, Tv2 } from 'lucide-react';
 import type { MovieItem } from '../types/umbrella';
 import { SwimlaneRow } from './SwimlaneRow';
+import { JoinTelegramLink } from './TelegramButton';
 
 export function RecentUpdatesSection({
   movies,
@@ -19,12 +20,16 @@ export function RecentUpdatesSection({
 }) {
   return (
     <section aria-labelledby="recent-updates-heading" className="space-y-8">
-      <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">New to Umbrella</p>
           <h2 id="recent-updates-heading" className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Latest Updates</h2>
           <p className="mt-1 text-sm text-slate-400">Recently added movies and series, in one place.</p>
         </div>
+        <JoinTelegramLink
+          label="Join Us on Telegram"
+          className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[#29B6F6]/40 bg-[#29B6F6]/12 hover:bg-[#29B6F6]/22 text-xs sm:text-sm font-semibold text-[#7DD3FC] hover:text-white transition-all shadow-sm shrink-0"
+        />
       </div>
 
       {movies.length > 0 ? (

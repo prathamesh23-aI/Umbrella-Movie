@@ -15,6 +15,14 @@ if (typeof window !== 'undefined') {
       window.location.reload();
     }
   });
+
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        // Ignore registration failures in restricted browser modes
+      });
+    });
+  }
 }
 
 interface ErrorBoundaryProps {

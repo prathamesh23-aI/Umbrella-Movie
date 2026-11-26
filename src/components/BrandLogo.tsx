@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const LOGO_MASCOT_SRC = '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png';
+const LOGO_MASCOT_SRC = '/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_icon.png';
 
 interface BrandLogoProps {
   onClick?: () => void;
@@ -22,6 +22,9 @@ export function BrandLogo({ onClick, variant = 'dark' }: BrandLogoProps) {
           <img
             src={LOGO_MASCOT_SRC}
             alt="Umbrella Movie Popcorn Mascot Logo"
+            width={48}
+            height={32}
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="w-full h-full object-cover object-[50%_28%] scale-125"
