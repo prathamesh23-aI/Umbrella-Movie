@@ -290,6 +290,49 @@ const BLOCKED_PROBE_PATTERNS = [
   /\.(?:php\d*|phtml|asp|aspx|jsp|cgi|sh|sql|bak|old|swp|ini|ya?ml|toml)(?:$|\?)/i,
 ];
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildMovieSsrMainHtml(movie, canonical) {
+  const isSeries = movie.type === 'series';
+  const typeLabel = isSeries ? 'Web Series' : 'Movie';
+  const genres = Array.isArray(movie.genres) && movie.genres.length > 0
+    ? movie.genres.map((g) => escapeHtml(g)).join(' · ')
+    : 'Cinema';
+  const castNames = Array.isArray(movie.cast)
+    ? movie.cast.slice(0, 6).map((c) => escapeHtml(c?.name)).filter(Boolean).join(', ')
+    : '';
+  const ratingBadge = movie.imdbRating
+    ? `<span>IMDb ${escapeHtml(Number(movie.imdbRating).toFixed(1))}/10</span> · `
+    : '';
+
+  return `
+    <article style="max-width: 960px; margin: 0 auto;">
+      <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #FFC400; margin: 0 0 12px;">
+        ${escapeHtml(typeLabel)} · ${escapeHtml(movie.releaseYear || '')} · ${escapeHtml(movie.language || 'Multi-Audio')}
+      </p>
+      <h1 style="font-size: 36px; font-weight: 800; color: #ffffff; margin: 0 0 14px; line-height: 1.2;">
+        ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')})
+      </h1>
+      <p style="font-size: 14px; color: #cbd5e1; margin: 0 0 20px;">
+        ${ratingBadge}${genres}${movie.runtimeMinutes ? ` · ${escapeHtml(movie.runtimeMinutes)} min` : ''}
+      </p>
+      <p style="font-size: 16px; line-height: 1.7; color: #e2e8f0; margin: 0 0 20px;">
+        ${escapeHtml(movie.synopsis || `Watch ${movie.title} online on Umbrella Movie.`)}
+      </p>
+      ${movie.director ? `<p style="font-size: 13px; color: #94a3b8; margin: 0 0 8px;"><strong>Director:</strong> ${escapeHtml(movie.director)}</p>` : ''}
+      ${castNames ? `<p style="font-size: 13px; color: #94a3b8; margin: 0 0 24px;"><strong>Cast:</strong> ${castNames}</p>` : ''}
+      <p style="margin: 0;"><a href="${escapeHtml(canonical)}" style="color: #FFC400; text-decoration: none; font-weight: 700;">Stream ${escapeHtml(movie.title)} on Umbrella Movie</a></p>
+    </article>
+  `;
+}
+
 function isBlockedProbePath(pathname, fullSearch = '') {
   const target = `${pathname || ''}${fullSearch || ''}`;
   return BLOCKED_PROBE_PATTERNS.some((pat) => pat.test(target));
@@ -492,7 +535,13 @@ export default {
             })
             .on('head', {
               element(el) {
-                el.append(`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`, { html: true });
+                const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+                el.append(`<script type="application/ld+json">${safeJsonLd}</script>`, { html: true });
+              },
+            })
+            .on('main', {
+              element(el) {
+                el.setInnerContent(buildMovieSsrMainHtml(movie, canonical), { html: true });
               },
             })
             .transform(indexRes);

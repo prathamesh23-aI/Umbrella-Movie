@@ -190,37 +190,37 @@ export function Footer({
             </button>
           </div>
         </div>
-        {/* Semantic Keyword & Discoverability Section */}
+        {/* Semantic Discoverability Section */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-6 border-t border-white/[0.06] text-slate-400 text-xs leading-relaxed space-y-4">
           <h2 className="text-sm font-bold text-slate-200">
-            Watch Movies Online Free on Umbrella Movie — The Best Free Movie Streaming Site
+            Umbrella Movie — Discover &amp; Stream Movies and Web Series in HD
           </h2>
           <p>
-            Welcome to <strong className="text-slate-300">Umbrella Movie</strong>, your premier destination to <strong className="text-[#FFC400]">watch movies online free</strong> and stream complete web series in full HD. As one of the <strong className="text-slate-300">best free movie websites</strong> and a fast, unblocked <strong className="text-slate-300">moviebox online</strong> alternative, Umbrella Movie indexes over 4,000+ titles with 7 high-speed backup streaming servers, adaptive 1080p playback, and zero buffer lag.
+            Welcome to <strong className="text-slate-300">Umbrella Movie</strong>, your destination to <strong className="text-[#FFC400]">discover and watch movies online</strong> and stream complete web series in HD. Umbrella Movie indexes over 4,800+ titles with multi-server playback, adaptive quality, and daily catalog updates.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             <div className="space-y-1">
-              <h3 className="font-semibold text-slate-300">Free Movies & Series Streaming</h3>
+              <h3 className="font-semibold text-slate-300">Multi-Server HD Playback</h3>
               <p className="text-[11px] text-slate-500">
-                Stream movies free online with 7 high-speed backup servers. Enjoy zero buffering, adaptive 1080p playback, and multi-language audio.
+                Stream movies and episodes with fast backup servers, adaptive 1080p playback, and multi-language audio options.
               </p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-semibold text-slate-300">Free Movie Sites Reddit Pick</h3>
+              <h3 className="font-semibold text-slate-300">Daily Catalog &amp; Telegram Alerts</h3>
               <p className="text-[11px] text-slate-500">
-                Recommended across streaming communities as a clean, reliable movie website alternative to MovieBox, FMovies, SolarMovie, and LookMovie.
+                Follow @Umbrellamovie_Official on Telegram for instant notifications whenever new movies and web series are added.
               </p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-semibold text-slate-300">Watch Free Movies Anywhere</h3>
+              <h3 className="font-semibold text-slate-300">Watch Anywhere, Any Connection</h3>
               <p className="text-[11px] text-slate-500">
-                Stream on mobile phones, tablets, smart TVs, or desktop without subscription or hidden fees. Unblocked cinema accessible 24/7.
+                Built for mobile phones, tablets, smart TVs, and desktop with progressive loading and low-bandwidth image optimization.
               </p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-semibold text-slate-300">Massive Cinema Library</h3>
+              <h3 className="font-semibold text-slate-300">Global &amp; Indian Cinema Library</h3>
               <p className="text-[11px] text-slate-500">
-                From Hollywood blockbusters to trending Indian cinema, Korean dramas, and anime, discover full movies and complete series updated daily.
+                Explore Hollywood blockbusters, Hindi/Tamil/Telugu/Malayalam releases, Korean dramas, and anime series in one place.
               </p>
             </div>
           </div>
