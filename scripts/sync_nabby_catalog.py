@@ -236,53 +236,85 @@ def parse_nabby_item(kind, tmdb_id, trending_set):
     }
 
 
-def main():
-    print("=" * 72)
-    print("UMBRELLA MOVIE — NABBY.PRO CATALOG & SERVER SYNC")
-    print("=" * 72)
-
+def discover_catalog_ids():
     movie_pages = [
+        "/",
         "/movies",
+        "/browse/movies/now-playing",
         "/browse/movies/trending",
+        "/browse/movies/trending-week",
         "/browse/movies/popular",
         "/browse/movies/top-rated",
+        "/browse/movies/upcoming",
     ]
     series_pages = [
+        "/",
         "/series",
         "/browse/series/trending",
+        "/browse/series/trending-week",
         "/browse/series/airing-today",
         "/browse/series/popular",
         "/browse/series/on-the-air",
         "/browse/series/top-rated",
     ]
 
+    crawl_urls = set()
+    for p in movie_pages + series_pages:
+        crawl_urls.add(BASE_URL + p)
+        if "/browse/" in p:
+            crawl_urls.add(f"{BASE_URL}{p}?page=2")
+
+    # Include sitemaps (movies, series, AI) and all genre pages
+    crawl_urls.update([
+        f"{BASE_URL}/sitemap-movies.xml",
+        f"{BASE_URL}/sitemap-series.xml",
+        f"{BASE_URL}/sitemap-ai.xml",
+    ])
+    sm_genres = fetch_html(f"{BASE_URL}/sitemap-genres.xml")
+    genre_urls = sorted(set(re.findall(r"<loc>(https://nabby\.pro/[^<]+)</loc>", sm_genres)))
+    crawl_urls.update(genre_urls)
+
     movie_ids = ["1322273", "1645554"]  # Aakasamlo Oka Tara & Dalimb
     series_ids = []
+    movie_seen = set(movie_ids)
+    series_seen = set()
     trending_set = {"movie:1322273", "movie:1645554"}
 
-    for p in movie_pages:
-        txt = fetch_html(BASE_URL + p)
-        found = re.findall(r"/movie/(\d+)", txt)
-        for mid in found:
-            if mid not in movie_ids:
-                movie_ids.append(mid)
-            if "trending" in p:
-                trending_set.add(f"movie:{mid}")
+    def fetch_pair(u):
+        return u, fetch_html(u)
 
-    for p in series_pages:
-        txt = fetch_html(BASE_URL + p)
-        found = re.findall(r"/series/(\d+)", txt)
-        for sid in found:
-            if sid not in series_ids:
-                series_ids.append(sid)
-            if "trending" in p or "airing-today" in p:
-                trending_set.add(f"series:{sid}")
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for u, txt in pool.map(fetch_pair, sorted(crawl_urls)):
+            if not txt:
+                continue
+            is_trending_url = ("trending" in u) or ("airing-today" in u)
+            for mid in re.findall(r"/movie/(\d+)", txt):
+                if mid not in movie_seen:
+                    movie_seen.add(mid)
+                    movie_ids.append(mid)
+                if is_trending_url:
+                    trending_set.add(f"movie:{mid}")
+            for sid in re.findall(r"/series/(\d+)", txt):
+                if sid not in series_seen:
+                    series_seen.add(sid)
+                    series_ids.append(sid)
+                if is_trending_url:
+                    trending_set.add(f"series:{sid}")
 
+    return movie_ids, series_ids, trending_set
+
+
+def main():
+    print("=" * 72)
+    print("UMBRELLA MOVIE — NABBY.PRO FULL CATALOG & SERVER SYNC")
+    print("=" * 72)
+
+    movie_ids, series_ids, trending_set = discover_catalog_ids()
     print(f"Discovered {len(movie_ids)} unique movies and {len(series_ids)} unique series from nabby.pro.")
 
     targets = [("movie", mid) for mid in movie_ids] + [("series", sid) for sid in series_ids]
     parsed_items = []
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         futures = {pool.submit(parse_nabby_item, kind, tid, trending_set): (kind, tid) for kind, tid in targets}
         for fut in as_completed(futures):
             res = fut.result()
@@ -295,18 +327,29 @@ def main():
         db = json.load(f)
 
     movies_list = db.get("movies", [])
+    by_tmdb_type = {
+        (str(m.get("tmdbId")), m.get("type")): m
+        for m in movies_list
+        if m.get("tmdbId")
+    }
     by_slug_type = {(m.get("slug"), m.get("type")): m for m in movies_list}
     by_norm_type = {(re.sub(r"[^a-z0-9]", "", m.get("title", "").lower()), m.get("type")): m for m in movies_list}
+    used_slugs = {m.get("slug") for m in movies_list if m.get("slug")}
 
     added = 0
     updated = 0
 
-    # Ensure Aakasamlo Oka Tara is processed and placed prominently
     for item in parsed_items:
         norm = re.sub(r"[^a-z0-9]", "", item["title"].lower())
-        existing = by_slug_type.get((item["slug"], item["type"])) or by_norm_type.get((norm, item["type"]))
+        existing = (
+            by_tmdb_type.get((str(item["tmdbId"]), item["type"]))
+            or by_slug_type.get((item["slug"], item["type"]))
+            or by_norm_type.get((norm, item["type"]))
+        )
 
         if existing:
+            if not existing.get("tmdbId"):
+                existing["tmdbId"] = item["tmdbId"]
             # Merge Nabby servers upfront while retaining any unique existing mirrors
             if item["type"] == "movie":
                 existing_urls = {s["url"] for s in item["embedServers"]}
@@ -354,10 +397,19 @@ def main():
                 existing["isRecentlyAdded"] = True
             updated += 1
         else:
+            candidate_slug = item["slug"]
+            if candidate_slug in used_slugs:
+                candidate_slug = f"{item['slug']}-{item['releaseYear']}"
+            if candidate_slug in used_slugs:
+                candidate_slug = f"{item['slug']}-{item['tmdbId']}"
+            item["slug"] = candidate_slug
+            used_slugs.add(candidate_slug)
+
             if item["tmdbId"] == "1322273":
                 movies_list.insert(0, item)
             else:
                 movies_list.append(item)
+            by_tmdb_type[(str(item["tmdbId"]), item["type"])] = item
             by_slug_type[(item["slug"], item["type"])] = item
             by_norm_type[(norm, item["type"])] = item
             added += 1
@@ -381,8 +433,9 @@ def main():
     print(f"Total catalog size: {len(movies_list)} titles.")
 
     print("\nRegenerating public/api/catalog.json and public/sitemap.xml...")
-    subprocess.run(["node", "scripts/generate-static-catalog.js"], check=True)
-    subprocess.run(["node", "scripts/generate-sitemap.js"], check=True)
+    root_dir = os.path.dirname(DATA_DIR)
+    subprocess.run(["node", "scripts/generate-static-catalog.js"], cwd=root_dir, check=True)
+    subprocess.run(["node", "scripts/generate-sitemap.js"], cwd=root_dir, check=True)
     print("Done!")
 
 
