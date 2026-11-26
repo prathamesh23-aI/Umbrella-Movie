@@ -10,7 +10,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar, type NavSection } from './components/Navbar';
 import { PopcornMascot } from './components/PopcornMascot';
 import { RecentUpdatesSection } from './components/RecentUpdatesSection';
-import { ComingSoonSection } from './components/ComingSoonSection';
+import { JoinTelegramLink } from './components/TelegramButton';
 import { SwimlaneRow } from './components/SwimlaneRow';
 import type { DashboardTab } from './components/UserDashboardView';
 import { AdvertisingProvider } from './context/AdvertisingContext';
@@ -531,49 +531,6 @@ function UmbrellaAppShell() {
     return list;
   }, [catalog]);
 
-  const popularSeriesRow = useMemo(() => {
-    if (!catalog?.allItems) return [];
-    return [...catalog.allItems]
-      .filter((item) => item.type === 'series' && item.releaseStatus !== 'upcoming')
-      .sort(
-        (a, b) =>
-          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      )
-      .slice(0, 24);
-  }, [catalog?.allItems]);
-
-  const blockbusterMoviesRow = useMemo(() => {
-    if (!catalog?.allItems) return [];
-    return [...catalog.allItems]
-      .filter((item) => item.type === 'movie' && item.releaseStatus !== 'upcoming')
-      .sort(
-        (a, b) =>
-          (Number(b.popularityScore) || 0) - (Number(a.popularityScore) || 0) ||
-          (Number(b.imdbRating) || 0) - (Number(a.imdbRating) || 0)
-      )
-      .slice(0, 24);
-  }, [catalog?.allItems]);
-
-  const topRatedRow = useMemo(() => {
-    if (!catalog?.topRated) return [];
-    return catalog.topRated.slice(0, 24);
-  }, [catalog?.topRated]);
-
-  const actionSciFiRow = useMemo(() => {
-    if (!catalog?.allItems) return [];
-    return catalog.allItems
-      .filter(
-        (item) =>
-          item.releaseStatus !== 'upcoming' &&
-          (item.genres?.includes('Action') ||
-            item.genres?.includes('Sci-Fi') ||
-            item.genres?.includes('Thriller') ||
-            item.genres?.includes('Adventure'))
-      )
-      .slice(0, 24);
-  }, [catalog?.allItems]);
-
   const availableLanguages = useMemo(() => {
     if (!catalog?.allItems) return ['All'];
     const set = new Set<string>();
@@ -858,7 +815,7 @@ function UmbrellaAppShell() {
               onSelectMovie={openMovieDetail}
             />
 
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6 relative z-10 pb-20 space-y-12">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6 relative z-10 pb-8 space-y-10">
               {/* Row 1: Netflix Iconic Top 10 Row */}
               {top10Row.length > 0 && (
                 <SwimlaneRow
@@ -893,67 +850,7 @@ function UmbrellaAppShell() {
                 />
               )}
 
-              {/* Row 3: Popular TV Shows & Web Series */}
-              {popularSeriesRow.length > 0 && (
-                <SwimlaneRow
-                  title="Popular TV Shows & Web Series"
-                  subtitle="Stream all seasons with 7 high-speed HD servers"
-                  items={popularSeriesRow.map((movie) => ({
-                    movie,
-                    subtitleNote: `${movie.episodes?.length || 0} Episodes`,
-                  }))}
-                  onSelectMovie={openMovieDetail}
-                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => openCuratedCatalog('popular_series')}
-                />
-              )}
-
-              {/* Row 4: Blockbuster Movies */}
-              {blockbusterMoviesRow.length > 0 && (
-                <SwimlaneRow
-                  title="Blockbuster Movies"
-                  subtitle="Highest rated hits and theatrical releases"
-                  items={blockbusterMoviesRow.map((movie) => ({
-                    movie,
-                    subtitleNote: `${movie.releaseYear} · ${movie.genres[0] || 'Film'}`,
-                  }))}
-                  onSelectMovie={openMovieDetail}
-                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => openCuratedCatalog('blockbuster_movies')}
-                />
-              )}
-
-              {/* Row 5: Critically Acclaimed & Top Rated */}
-              {topRatedRow.length > 0 && (
-                <SwimlaneRow
-                  title="Critically Acclaimed & Top Rated"
-                  subtitle="Certified fresh and fan-favorite masterpieces"
-                  items={topRatedRow.map((movie) => ({
-                    movie,
-                    subtitleNote: `★ ${movie.imdbRating.toFixed(1)} IMDb`,
-                  }))}
-                  onSelectMovie={openMovieDetail}
-                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => openCuratedCatalog('top_rated')}
-                />
-              )}
-
-              {/* Row 6: Action & Sci-Fi Thrillers */}
-              {actionSciFiRow.length > 0 && (
-                <SwimlaneRow
-                  title="Action, Sci-Fi & Adrenaline"
-                  subtitle="High-octane blockbusters ready to stream"
-                  items={actionSciFiRow.map((movie) => ({
-                    movie,
-                    subtitleNote: `${movie.releaseYear} · ${movie.language}`,
-                  }))}
-                  onSelectMovie={openMovieDetail}
-                  onPlayMovie={(movie: MovieItem) => handlePlayMovie(movie)}
-                  onViewAll={() => openCuratedCatalog('action_scifi')}
-                />
-              )}
-
-              {/* Row 7: Recently Added & Fresh Releases */}
+              {/* Row 3: Compact Latest Updates (10 movies + 10 series) */}
               <RecentUpdatesSection
                 movies={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'movie')
@@ -963,7 +860,7 @@ function UmbrellaAppShell() {
                     if (aRank !== bRank) return aRank - bRank;
                     return (b.releaseYear || 0) - (a.releaseYear || 0);
                   })
-                  .slice(0, 36)}
+                  .slice(0, 10)}
                 series={catalog.allItems
                   .filter((item) => item.isRecentlyAdded && item.type === 'series')
                   .sort((a, b) => {
@@ -972,7 +869,7 @@ function UmbrellaAppShell() {
                     if (aRank !== bRank) return aRank - bRank;
                     return (b.releaseYear || 0) - (a.releaseYear || 0);
                   })
-                  .slice(0, 36)}
+                  .slice(0, 10)}
                 onSelectMovie={openMovieDetail}
                 onPlayMovie={(movie) => handlePlayMovie(movie)}
                 onBrowseMovies={() => openCuratedCatalog('recently_added_movies')}
@@ -989,41 +886,50 @@ function UmbrellaAppShell() {
                 }}
               />
 
-              {/* Dedicated Coming Soon Showcase Section on Homepage */}
-              <ComingSoonSection
-                upcomingTitles={upcomingMovies}
-                onSelectMovie={openMovieDetail}
-                onExploreAllComingSoon={() => handleNavigate('coming-soon')}
-              />
+              {/* Compact Full Catalog & Telegram Quick-Access Strip */}
+              <div className="rounded-2xl border border-white/10 bg-[#111827]/70 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">
+                    Full HD Library
+                  </p>
+                  <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-white">
+                    {playableMovies.length} Streamable Movies & Series Available
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Browse the complete paginated catalog by category, genre, or join Telegram for instant release alerts.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('movies')}
+                    className="h-10 px-4 rounded-xl bg-[#FFC400] hover:bg-[#ffe082] text-[#080B18] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                  >
+                    Browse All Movies
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('series')}
+                    className="h-10 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Browse Web Series
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('coming-soon')}
+                    className="h-10 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Coming Soon ({upcomingMovies.length})
+                  </button>
+                  <JoinTelegramLink
+                    label="Join Telegram"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[#29B6F6]/40 bg-[#29B6F6]/15 hover:bg-[#29B6F6]/25 text-[#7DD3FC] hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                  />
+                </div>
+              </div>
 
               {/* Native Banner Ad Container with 5-Minute Auto-Refresh */}
               <NativeAdBanner />
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#FFC400]">
-                      Ready to stream now
-                    </p>
-                    <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-white">
-                      Explore All Streamable Titles
-                    </h2>
-                  </div>
-                  <span className="text-xs text-slate-400">
-                    {playableMovies.length} streamable titles with HD player
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
-                  {playableMovies.map((movie) => (
-                    <MovieCard
-                      key={movie.id}
-                      movie={movie}
-                      onSelect={openMovieDetail}
-                      onPlay={(m) => handlePlayMovie(m)}
-                    />
-                  ))}
-                </div>
-              </div>
             </div>
           </>
         ) : activeSection === 'coming-soon' && catalog ? (

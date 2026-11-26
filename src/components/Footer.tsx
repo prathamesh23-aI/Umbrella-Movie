@@ -127,7 +127,7 @@ export function Footer({
 
   return (
     <>
-      <footer className="mt-20 border-t border-white/[0.08] bg-[#080B18]">
+      <footer className="mt-8 border-t border-white/[0.08] bg-[#080B18]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="flex items-center gap-4">
             <PopcornMascot size="sm" />
