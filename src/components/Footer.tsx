@@ -193,10 +193,10 @@ export function Footer({
         {/* Semantic Discoverability Section */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-6 border-t border-white/[0.06] text-slate-400 text-xs leading-relaxed space-y-4">
           <h2 className="text-sm font-bold text-slate-200">
-            Umbrella Movie — Discover &amp; Stream Movies and Web Series in HD
+            Umbrella Movie (Umbrella FreeMovie) — Watch Free Movies &amp; Web Series in HD
           </h2>
           <p>
-            Welcome to <strong className="text-slate-300">Umbrella Movie</strong>, your destination to <strong className="text-[#FFC400]">discover and watch movies online</strong> and stream complete web series in HD. Umbrella Movie indexes over 4,800+ titles with multi-server playback, adaptive quality, and daily catalog updates.
+            Welcome to <strong className="text-slate-300">Umbrella Movie</strong> (also searched as <strong className="text-slate-300">Umbrella FreeMovie</strong>), your destination to <strong className="text-[#FFC400]">watch free movies online</strong> and stream complete web series in HD. Umbrella Movie indexes over 4,800+ titles with multi-server playback, adaptive quality, and daily catalog updates.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             <div className="space-y-1">
