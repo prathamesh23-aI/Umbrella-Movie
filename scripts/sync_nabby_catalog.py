@@ -256,9 +256,9 @@ def main():
         "/browse/series/top-rated",
     ]
 
-    movie_ids = ["1322273"]  # Aakasamlo Oka Tara first
+    movie_ids = ["1322273", "1645554"]  # Aakasamlo Oka Tara & Dalimb
     series_ids = []
-    trending_set = {"movie:1322273"}
+    trending_set = {"movie:1322273", "movie:1645554"}
 
     for p in movie_pages:
         txt = fetch_html(BASE_URL + p)

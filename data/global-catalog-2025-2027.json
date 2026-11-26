@@ -1,5 +1,141 @@
 [
   {
+    "id": "nabby-movie-1645554",
+    "slug": "dalimb",
+    "title": "Dalimb",
+    "type": "movie",
+    "tagline": "Two unsettling mysteries blur reality and illusion in suburban Mumbai.",
+    "synopsis": "Set against the backdrop of suburban Mumbai, a folk artist and a police officer become entangled in two disturbing mysteries—a missing child and an escaped patient from a psychiatric facility—blurring the lines between reality, illusion, and hidden folklore.",
+    "releaseYear": 2026,
+    "runtimeMinutes": 125,
+    "imdbRating": 8.2,
+    "popularityScore": 98,
+    "language": "Hindi",
+    "country": "India",
+    "maturityRating": "UA",
+    "licenseLabel": "Nabby TMDB Showcase",
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Drama"
+    ],
+    "director": "Priya Aven",
+    "cast": [
+      {
+        "id": "c-nabby-1645554-0",
+        "name": "Jitendra Kumar",
+        "role": "Suraaj",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-1",
+        "name": "Priya Bapat",
+        "role": "Nimisha",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-2",
+        "name": "Kshitish Date",
+        "role": "Cast",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-3",
+        "name": "Kavin Dave",
+        "role": "Cast",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-4",
+        "name": "Sai Prasad",
+        "role": "Cast",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-5",
+        "name": "Harish Kulkarni",
+        "role": "Cast",
+        "department": "Cast"
+      },
+      {
+        "id": "c-nabby-1645554-6",
+        "name": "Sagar Yadav",
+        "role": "Cast",
+        "department": "Cast"
+      }
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/original/yp7wjG5fyACdPWJwrtBlH5urwCV.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/original/yp7wjG5fyACdPWJwrtBlH5urwCV.jpg",
+    "trailerUrl": "",
+    "isHeroFeatured": true,
+    "heroRank": 2,
+    "recentUpdateRank": 2,
+    "isTrending": true,
+    "isRecentlyAdded": true,
+    "releaseStatus": "released",
+    "introStartSec": 0,
+    "introEndSec": 15,
+    "mediaAssets": [],
+    "embedServers": [
+      {
+        "name": "FrameX HD",
+        "url": "https://framextv.tech/embed/1645554?autoplay=1"
+      },
+      {
+        "name": "VidNest HD",
+        "url": "https://vidnest.fun/movie/1645554"
+      },
+      {
+        "name": "VidLink HD",
+        "url": "https://vidlink.pro/movie/1645554"
+      },
+      {
+        "name": "Videasy HD",
+        "url": "https://player.videasy.to/movie/1645554?color=86efac&overlay=true"
+      },
+      {
+        "name": "VidAPI HD",
+        "url": "https://stream.vidapi.xyz/vkng?tmdb=1645554"
+      },
+      {
+        "name": "VSEmbed HD",
+        "url": "https://vsembed.ru/embed/movie/1645554/"
+      },
+      {
+        "name": "Cineverse HD",
+        "url": "https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1645554"
+      },
+      {
+        "name": "GD mirror HD",
+        "url": "https://streams.iqsmartgames.com/embed/movie/tt40415766?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4"
+      },
+      {
+        "name": "Nexus HD",
+        "url": "https://www.moviesnexus.fun/movie/1645554?sv=multi-audio"
+      },
+      {
+        "name": "Vidrift HD",
+        "url": "https://embed.vidrift.net/embed/movie/1645554"
+      },
+      {
+        "name": "VIDOUT HD",
+        "url": "https://vidout.pages.dev/movie/tt40415766"
+      },
+      {
+        "name": "Filmu HD",
+        "url": "https://embed.filmu.in/movie/1645554"
+      },
+      {
+        "name": "Vidbolt HD",
+        "url": "https://vidbolt.xyz/movie/1645554"
+      }
+    ],
+    "episodes": [],
+    "subtitles": [],
+    "tmdbId": "1645554",
+    "imdbId": "tt40415766"
+  },
+  {
     "id": "ser-dancing-for-the-devil-the-7m-tiktok-cult",
     "slug": "dancing-for-the-devil-the-7m-tiktok-cult",
     "title": "Dancing for the Devil: The 7M TikTok Cult",
