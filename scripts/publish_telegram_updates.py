@@ -77,7 +77,7 @@ def is_playable_released(item):
     return len(item.get("embedServers") or []) > 0 or len(item.get("mediaAssets") or []) > 0
 
 
-def select_recent_updates(items, content_type="all", limit=10, slug_filter=None, published_set=None, force=False):
+def select_recent_updates(items, content_type="all", limit=10, slug_filter=None, published_set=None, force=False, id_prefix=None):
     published_set = published_set or set()
 
     if slug_filter:
@@ -85,6 +85,8 @@ def select_recent_updates(items, content_type="all", limit=10, slug_filter=None,
         return matches[:1]
 
     candidates = [m for m in items if is_playable_released(m)]
+    if id_prefix:
+        candidates = [m for m in candidates if str(m.get("id") or "").startswith(id_prefix)]
     if content_type in ("movie", "series"):
         candidates = [m for m in candidates if m.get("type") == content_type]
 
@@ -241,6 +243,7 @@ def main():
     parser.add_argument("--limit", type=int, default=10, help="Max titles to publish")
     parser.add_argument("--type", choices=["all", "movie", "series"], default="all")
     parser.add_argument("--slug", type=str, default=None, help="Specific movie/series slug")
+    parser.add_argument("--prefix", type=str, default=None, help="Filter by item id prefix (e.g. nabby-)")
     parser.add_argument("--force", action="store_true", help="Include already published titles")
     parser.add_argument("--dry-run", action="store_true", help="Preview posts without sending")
     args = parser.parse_args()
@@ -254,6 +257,7 @@ def main():
         slug_filter=args.slug,
         published_set=published,
         force=args.force,
+        id_prefix=args.prefix,
     )
 
     if not selected:
