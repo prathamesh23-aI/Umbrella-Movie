@@ -231,6 +231,8 @@ def fetch_post_detail(card):
     clean_title = re.sub(r"\s*\(\d{4}\).*$", "", raw_title).strip()
     clean_title = re.sub(r"^(?:Watch\s+|Download\s+)", "", clean_title, flags=re.IGNORECASE).strip()
     clean_title = re.sub(r"\s*\[.*?\]", "", clean_title).strip()
+    clean_title = re.sub(r"\s*(?:WEB-DL|HDRip|BluRay|DVDRip|480p|720p|1080p|Full Movie Download|CineFreak).*$", "", clean_title, flags=re.IGNORECASE).strip()
+    clean_title = re.sub(r"\s+\d{4}$", "", clean_title).strip()
     clean_title = re.sub(r"\s*Dual Audio.*$", "", clean_title, flags=re.IGNORECASE).strip()
     clean_title = re.sub(r"\s*English.*$", "", clean_title, flags=re.IGNORECASE).strip()
     clean_title = re.sub(r"\s*Hindi.*$", "", clean_title, flags=re.IGNORECASE).strip()
@@ -238,11 +240,11 @@ def fetch_post_detail(card):
 
     if not clean_title or len(clean_title) < 2:
         slug_part = post_url.split("/")[-2]
-        clean_title = re.sub(r"-(?:full-movie-download|full-series-download)$", "", slug_part)
+        clean_title = re.sub(r"-(?:full-movie-download|full-series-download).*$", "", slug_part)
         clean_title = re.sub(r"-\d{4}$", "", clean_title).replace("-", " ").title()
 
     slug_raw = post_url.split("/")[-2]
-    clean_slug = re.sub(r"-(?:full-movie-download|full-series-download)$", "", slug_raw)
+    clean_slug = re.sub(r"-(?:web-dl.*|full-movie-download.*|full-series-download.*|cinefreak)$", "", slug_raw)
     slug = re.sub(r"[^a-z0-9\-]", "", clean_slug.lower())
 
     imdb_matches = re.findall(r"tt\d{7,8}", content) if content else []
@@ -357,17 +359,23 @@ def main():
 
     print(f"Current library: {len(db['movies'])} titles")
 
-    # Target pages: Homepage (1..5), Web Series (1..6), Hindi (1..3), Bangla (1..3), Dual Audio (1..3)
+    # Target pages: Homepage (1..15), Web Series (1..12), Hindi (1..6), Hindi Dubbed (1..4), Tamil (1..6), Telugu (1..6), Bangla (1..6), Dual Audio (1..6)
     urls_to_crawl = []
-    for p in range(1, 6):
+    for p in range(1, 16):
         urls_to_crawl.append(f"https://cinefreak.net/page/{p}/" if p > 1 else "https://cinefreak.net/")
-    for p in range(1, 7):
+    for p in range(1, 13):
         urls_to_crawl.append(f"https://cinefreak.net/web-series/page/{p}/" if p > 1 else "https://cinefreak.net/web-series/")
-    for p in range(1, 4):
+    for p in range(1, 7):
         urls_to_crawl.append(f"https://cinefreak.net/bangla-movies/page/{p}/" if p > 1 else "https://cinefreak.net/bangla-movies/")
-    for p in range(1, 4):
+    for p in range(1, 7):
         urls_to_crawl.append(f"https://cinefreak.net/hindi-movies/page/{p}/" if p > 1 else "https://cinefreak.net/hindi-movies/")
-    for p in range(1, 4):
+    for p in range(1, 5):
+        urls_to_crawl.append(f"https://cinefreak.net/hindi-dubbed-movies/page/{p}/" if p > 1 else "https://cinefreak.net/hindi-dubbed-movies/")
+    for p in range(1, 7):
+        urls_to_crawl.append(f"https://cinefreak.net/tamil/page/{p}/" if p > 1 else "https://cinefreak.net/tamil/")
+    for p in range(1, 7):
+        urls_to_crawl.append(f"https://cinefreak.net/telugu/page/{p}/" if p > 1 else "https://cinefreak.net/telugu/")
+    for p in range(1, 7):
         urls_to_crawl.append(f"https://cinefreak.net/dual-audio/page/{p}/" if p > 1 else "https://cinefreak.net/dual-audio/")
 
     print(f"\nPhase 1: Indexing {len(urls_to_crawl)} key Cinefreak sections...")

@@ -285,17 +285,21 @@ def parse_title_page(path, rank=999, is_billboard=False):
     }
 
 def main():
-    print("Fetching multimovies homepage, /movies, /series and /episodes pages...")
+    print("Fetching multimovies homepage, /movies (1..12), /series (1..12), /episodes, and genre pages...")
     home_html = fetch_html_curl(BASE_URL)
-    movies_p1 = fetch_html_curl(f"{BASE_URL}/movies")
-    movies_p2 = fetch_html_curl(f"{BASE_URL}/movies?page=2")
-    movies_p3 = fetch_html_curl(f"{BASE_URL}/movies?page=3")
-    movies_p4 = fetch_html_curl(f"{BASE_URL}/movies?page=4")
-    series_p1 = fetch_html_curl(f"{BASE_URL}/series")
-    series_p2 = fetch_html_curl(f"{BASE_URL}/series?page=2")
-    series_p3 = fetch_html_curl(f"{BASE_URL}/series?page=3")
-    series_p4 = fetch_html_curl(f"{BASE_URL}/series?page=4")
+    movies_pages_html = "".join(
+        fetch_html_curl(f"{BASE_URL}/movies?page={p_num}" if p_num > 1 else f"{BASE_URL}/movies")
+        for p_num in range(1, 13)
+    )
+    series_pages_html = "".join(
+        fetch_html_curl(f"{BASE_URL}/series?page={p_num}" if p_num > 1 else f"{BASE_URL}/series")
+        for p_num in range(1, 13)
+    )
     episodes_html = fetch_html_curl(f"{BASE_URL}/episodes")
+    genre_html = ""
+    for g, max_p in (("bollywood-movies", 4), ("south-indian", 4), ("punjabi", 3), ("hollywood", 4)):
+        for p_num in range(1, max_p + 1):
+            genre_html += fetch_html_curl(f"{BASE_URL}/genre/{g}?page={p_num}")
 
     # 1. Billboard items from homepage
     billboard_matches = re.findall(r'<article class="cinema-slide[^>]*>.*?href=[\"\'](/(?:movie|series)/[^/\"\'\?#]+)[\"\']', home_html, re.DOTALL)
@@ -343,13 +347,18 @@ def main():
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 5: Movies page 1, 2, 3, 4
-    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_p1 + movies_p2 + movies_p3 + movies_p4):
+    # Priority 5: Movies pages 1..12
+    for p in re.findall(r'href=[\"\'](/movie/[^/\"\'\?#]+)[\"\']', movies_pages_html):
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
-    # Priority 6: Series page 1, 2, 3, 4
-    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_p1 + series_p2 + series_p3 + series_p4):
+    # Priority 6: Series pages 1..12
+    for p in re.findall(r'href=[\"\'](/series/[^/\"\'\?#]+)[\"\']', series_pages_html):
+        if not any(x[0] == p for x in ordered_paths):
+            ordered_paths.append((p, False))
+
+    # Priority 7: Genre pages (Bollywood, South Indian, Punjabi, Hollywood)
+    for p in re.findall(r'href=[\"\'](/(?:movie|series)/[^/\"\'\?#]+)[\"\']', genre_html):
         if not any(x[0] == p for x in ordered_paths):
             ordered_paths.append((p, False))
 
@@ -408,9 +417,12 @@ def main():
             target = slug_to_item.get(base_s)
 
         if target:
-            # UPDATE existing record with fresh servers & episode list
+            # UPDATE existing record with fresh servers & episode list while keeping unique extra mirrors
             if item["type"] == "movie" and item.get("embedServers"):
-                target["embedServers"] = item["embedServers"]
+                new_urls = {s["url"] for s in item["embedServers"]}
+                target["embedServers"] = list(item["embedServers"]) + [
+                    s for s in target.get("embedServers", []) if s.get("url") not in new_urls
+                ]
                 if target.get("releaseStatus") == "upcoming":
                     target["releaseStatus"] = "released"
             elif item["type"] == "series" and item.get("episodes"):
@@ -472,8 +484,11 @@ def main():
             cat_item["isRecentlyAdded"] = True
             cat_item["recentUpdateRank"] = item["recentUpdateRank"]
             if item.get("embedServers"):
-                cat_item["embedServers"] = item["embedServers"]
-            if item.get("episodes"):
+                cat_urls = {s["url"] for s in item["embedServers"]}
+                cat_item["embedServers"] = list(item["embedServers"]) + [
+                    s for s in cat_item.get("embedServers", []) if s.get("url") not in cat_urls
+                ]
+            if item.get("episodes") and len(item["episodes"]) >= len(cat_item.get("episodes", [])):
                 cat_item["episodes"] = item["episodes"]
             if item.get("isHeroFeatured"):
                 cat_item["isHeroFeatured"] = True

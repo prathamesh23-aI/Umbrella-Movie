@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 
 BASE_URL = "https://nabby.pro"
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
@@ -120,9 +121,14 @@ def parse_nabby_item(kind, tmdb_id, trending_set):
     if not title:
         return None
 
-    date_str = str(ld.get("datePublished") or ld.get("startDate") or "")
+    date_str = str(ld.get("datePublished") or ld.get("startDate") or "").strip()
     year_m = re.search(r"(\d{4})", date_str)
     year = int(year_m.group(1)) if year_m else 2026
+    full_date_m = re.search(r"(\d{4}-\d{2}-\d{2})", date_str)
+    release_date = full_date_m.group(1) if full_date_m else ""
+    today_iso = date.today().isoformat()
+    is_future_release = bool(release_date and release_date > today_iso) or year > 2026
+    release_status = "upcoming" if is_future_release else "released"
 
     synopsis = html.unescape(str(ld.get("description", "")).strip())
     if not synopsis:
@@ -207,6 +213,7 @@ def parse_nabby_item(kind, tmdb_id, trending_set):
         "tagline": f"Stream {title} in full HD with multi-server playback on Umbrella Movie.",
         "synopsis": synopsis,
         "releaseYear": year,
+        "releaseDate": release_date or None,
         "runtimeMinutes": runtime,
         "imdbRating": rating_val,
         "popularityScore": 99 if is_special else (95 if is_trending else 86),
@@ -224,8 +231,8 @@ def parse_nabby_item(kind, tmdb_id, trending_set):
         "heroRank": 1 if is_special else None,
         "recentUpdateRank": 1 if is_special else None,
         "isTrending": is_trending,
-        "isRecentlyAdded": is_special or year >= 2025,
-        "releaseStatus": "released",
+        "isRecentlyAdded": is_special or (not is_future_release and (year >= 2025 or (release_date >= "2026-11-01"))),
+        "releaseStatus": release_status,
         "introStartSec": 0,
         "introEndSec": 15,
         "mediaAssets": [],
@@ -262,7 +269,8 @@ def discover_catalog_ids():
     for p in movie_pages + series_pages:
         crawl_urls.add(BASE_URL + p)
         if "/browse/" in p:
-            crawl_urls.add(f"{BASE_URL}{p}?page=2")
+            for page_num in range(2, 11):
+                crawl_urls.add(f"{BASE_URL}{p}?page={page_num}")
 
     # Include sitemaps (movies, series, AI) and all genre pages
     crawl_urls.update([
@@ -381,6 +389,12 @@ def main():
                 existing["posterUrl"] = item["posterUrl"]
             if item.get("backdropUrl") and (not existing.get("backdropUrl") or item["tmdbId"] == "1322273"):
                 existing["backdropUrl"] = item["backdropUrl"]
+            if item.get("releaseDate"):
+                existing["releaseDate"] = item["releaseDate"]
+            if existing.get("releaseStatus") == "upcoming" and item.get("releaseStatus") == "released":
+                if existing.get("embedServers") or existing.get("episodes"):
+                    existing["releaseStatus"] = "released"
+                    existing["isRecentlyAdded"] = True
             if item["tmdbId"] == "1322273":
                 existing["isHeroFeatured"] = True
                 existing["heroRank"] = 1
