@@ -1,5 +1,6 @@
 const CATALOG_SHARD_COUNT = 8;
 const cachedShardMaps = new Map();
+const cachedShardItems = new Map();
 let cachedCatalogMap = null;
 
 const MAX_EDGE_RATE_LIMIT_ENTRIES = 5000;
@@ -67,13 +68,27 @@ function pruneExpiredEdgeLimits(now) {
   }
 }
 
+function isSearchEngineCrawler(request) {
+  const ua = (request.headers.get('user-agent') || '').toLowerCase();
+  return (
+    ua.includes('googlebot') ||
+    ua.includes('google-inspectiontool') ||
+    ua.includes('adsbot-google') ||
+    ua.includes('bingbot') ||
+    ua.includes('applebot') ||
+    ua.includes('duckduckbot') ||
+    ua.includes('yandexbot')
+  );
+}
+
 async function evaluateEdgeRateLimit(request, pathname, env) {
   const lower = pathname.toLowerCase();
   if (
     request.method === 'OPTIONS' ||
     lower === '/robots.txt' ||
     lower === '/sitemap.xml' ||
-    lower === '/bingsiteauth.xml'
+    lower === '/bingsiteauth.xml' ||
+    ((request.method === 'GET' || request.method === 'HEAD') && isSearchEngineCrawler(request))
   ) {
     return { allowed: true, headers: null };
   }
@@ -204,9 +219,9 @@ function withSecurityHeaders(response, extraHeaders = null) {
 
 async function getMovieBySlug(slug, env, requestUrl) {
   const lowerSlug = String(slug || '').toLowerCase();
-  if (!lowerSlug) return null;
+  if (!lowerSlug) return { movie: null, shardIdx: 0 };
 
-  // 1. Primary: Fetch only the single ~1 MB deterministic shard for this slug
+  // 1. Primary: Fetch only the single ~1.4 MB deterministic shard for this slug
   const shardIdx = getShardIndex(lowerSlug, CATALOG_SHARD_COUNT);
   if (!cachedShardMaps.has(shardIdx)) {
     try {
@@ -223,6 +238,7 @@ async function getMovieBySlug(slug, env, requestUrl) {
             }
           }
           cachedShardMaps.set(shardIdx, map);
+          cachedShardItems.set(shardIdx, items);
         }
       }
     } catch (e) {
@@ -231,7 +247,7 @@ async function getMovieBySlug(slug, env, requestUrl) {
   }
 
   const shardHit = cachedShardMaps.get(shardIdx)?.get(lowerSlug);
-  if (shardHit) return shardHit;
+  if (shardHit) return { movie: shardHit, shardIdx };
 
   // 2. Fallback: Legacy monolithic /api/catalog.json (only if shard file is unavailable)
   if (!cachedCatalogMap && !cachedShardMaps.has(shardIdx)) {
@@ -253,7 +269,7 @@ async function getMovieBySlug(slug, env, requestUrl) {
       console.warn('Failed to load fallback catalog for Edge SEO:', e);
     }
   }
-  return cachedCatalogMap ? cachedCatalogMap.get(lowerSlug) : null;
+  return { movie: cachedCatalogMap ? cachedCatalogMap.get(lowerSlug) : null, shardIdx };
 }
 
 const BLOCKED_PROBE_PATTERNS = [
@@ -299,36 +315,155 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function buildMovieSsrMainHtml(movie, canonical) {
+function hasPlayableMedia(movie) {
+  if (!movie) return false;
+  return Boolean(
+    (Array.isArray(movie.embedServers) && movie.embedServers.length > 0) ||
+    (Array.isArray(movie.mediaAssets) && movie.mediaAssets.length > 0) ||
+    (movie.episodeCount && movie.episodeCount > 0) ||
+    (Array.isArray(movie.episodes) && movie.episodes.length > 0)
+  );
+}
+
+function getRelatedMoviesFromShard(movie, shardIdx, limit = 12) {
+  const pool = cachedShardItems.get(shardIdx) || [];
+  if (!pool.length) return [];
+  const targetGenres = new Set(Array.isArray(movie.genres) ? movie.genres : []);
+  const targetSlug = String(movie.slug || '').toLowerCase();
+  const scored = [];
+  for (const item of pool) {
+    if (!item || !item.slug) continue;
+    const itemSlug = String(item.slug).toLowerCase();
+    if (itemSlug === targetSlug || item.releaseStatus === 'upcoming' || !hasPlayableMedia(item)) continue;
+    let score = Number(item.popularityScore || 0);
+    if (item.type === movie.type) score += 25;
+    if (item.language && item.language === movie.language) score += 20;
+    if (Array.isArray(item.genres)) {
+      for (const g of item.genres) {
+        if (targetGenres.has(g)) score += 15;
+      }
+    }
+    scored.push({ item, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((entry) => entry.item);
+}
+
+function isTemplateSynopsis(synopsis) {
+  const s = String(synopsis || '').trim();
+  return (
+    s.length < 80 ||
+    s.startsWith('Stream ') ||
+    s.startsWith('Watch ') ||
+    s.startsWith('Catalog listing')
+  );
+}
+
+function buildMovieRichSynopsis(movie, typeLabel, genreText, castNames) {
+  const raw = String(movie.synopsis || '').trim();
+  const year = movie.releaseYear ? ` (${movie.releaseYear})` : '';
+  const lang = movie.language || 'Multi-Audio';
+  const country = movie.country || 'International';
+  const directorText = movie.director ? ` directed by ${movie.director}` : '';
+  const castText = castNames ? ` featuring ${castNames}` : '';
+  const runtimeText = movie.type === 'series'
+    ? (movie.episodeCount ? ` spanning ${movie.episodeCount} episodes` : '')
+    : (movie.runtimeMinutes ? ` with a runtime of ${movie.runtimeMinutes} minutes` : '');
+
+  const enrichedContext = `${movie.title}${year} is a ${lang} ${genreText} ${typeLabel.toLowerCase()} from ${country}${directorText}${castText}${runtimeText}. Available on Umbrella Movie with multi-server HD playback, adaptive resolution for mobile and desktop connections, and instant switching across backup streaming mirrors.`;
+  if (!raw || isTemplateSynopsis(raw)) {
+    return enrichedContext;
+  }
+  return `${raw} ${enrichedContext}`;
+}
+
+function buildMovieSsrMainHtml(movie, canonical, image, relatedItems = []) {
   const isSeries = movie.type === 'series';
   const typeLabel = isSeries ? 'Web Series' : 'Movie';
-  const genres = Array.isArray(movie.genres) && movie.genres.length > 0
-    ? movie.genres.map((g) => escapeHtml(g)).join(' · ')
-    : 'Cinema';
+  const genresList = Array.isArray(movie.genres) && movie.genres.length > 0 ? movie.genres : ['Cinema'];
+  const genres = genresList.map((g) => escapeHtml(g)).join(' · ');
+  const genreText = genresList.slice(0, 3).join(', ');
   const castNames = Array.isArray(movie.cast)
     ? movie.cast.slice(0, 6).map((c) => escapeHtml(c?.name)).filter(Boolean).join(', ')
     : '';
   const ratingBadge = movie.imdbRating
     ? `<span>IMDb ${escapeHtml(Number(movie.imdbRating).toFixed(1))}/10</span> · `
     : '';
+  const serverCount = Array.isArray(movie.embedServers) ? movie.embedServers.length : 0;
+  const epCount = movie.episodeCount || (Array.isArray(movie.episodes) ? movie.episodes.length : 0);
+  const availabilityLabel = isSeries
+    ? `${epCount > 0 ? `${epCount} Episodes` : 'Full Season'} · Multi-Server HD`
+    : `${serverCount > 0 ? `${serverCount} HD Streaming Servers` : 'HD Streaming'}`;
+  const fullSynopsis = buildMovieRichSynopsis(movie, typeLabel, genreText, castNames);
+
+  const relatedHtml = relatedItems.length > 0
+    ? `
+      <section style="margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <h2 style="font-size: 20px; font-weight: 700; color: #ffffff; margin: 0 0 16px;">
+          Related ${escapeHtml(typeLabel)}s &amp; Recommendations
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px;">
+          ${relatedItems.map((rel) => {
+            const relUrl = `/movie/${encodeURIComponent(rel.slug)}`;
+            const relGenres = Array.isArray(rel.genres) ? rel.genres.slice(0, 2).join(' · ') : 'Cinema';
+            return `
+              <article style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px;">
+                <h3 style="font-size: 14px; margin: 0 0 6px;"><a href="${escapeHtml(relUrl)}" style="color: #FFC400; text-decoration: none;">${escapeHtml(rel.title)} (${escapeHtml(rel.releaseYear || '')})</a></h3>
+                <p style="font-size: 12px; color: #94a3b8; margin: 0;">${escapeHtml(rel.language || 'Multi-Audio')} · ${escapeHtml(relGenres)}</p>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `
+    : '';
 
   return `
-    <article style="max-width: 960px; margin: 0 auto;">
-      <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #FFC400; margin: 0 0 12px;">
-        ${escapeHtml(typeLabel)} · ${escapeHtml(movie.releaseYear || '')} · ${escapeHtml(movie.language || 'Multi-Audio')}
-      </p>
-      <h1 style="font-size: 36px; font-weight: 800; color: #ffffff; margin: 0 0 14px; line-height: 1.2;">
-        ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')})
-      </h1>
-      <p style="font-size: 14px; color: #cbd5e1; margin: 0 0 20px;">
-        ${ratingBadge}${genres}${movie.runtimeMinutes ? ` · ${escapeHtml(movie.runtimeMinutes)} min` : ''}
-      </p>
-      <p style="font-size: 16px; line-height: 1.7; color: #e2e8f0; margin: 0 0 20px;">
-        ${escapeHtml(movie.synopsis || `Watch ${movie.title} online on Umbrella Movie.`)}
-      </p>
-      ${movie.director ? `<p style="font-size: 13px; color: #94a3b8; margin: 0 0 8px;"><strong>Director:</strong> ${escapeHtml(movie.director)}</p>` : ''}
-      ${castNames ? `<p style="font-size: 13px; color: #94a3b8; margin: 0 0 24px;"><strong>Cast:</strong> ${castNames}</p>` : ''}
-      <p style="margin: 0;"><a href="${escapeHtml(canonical)}" style="color: #FFC400; text-decoration: none; font-weight: 700;">Stream ${escapeHtml(movie.title)} on Umbrella Movie</a></p>
+    <article style="max-width: 980px; margin: 0 auto;">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: #94a3b8; margin: 0 0 16px;">
+        <a href="/" style="color: #FFC400; text-decoration: none;">Home</a> /
+        <span>${escapeHtml(typeLabel)}</span> /
+        <span style="color: #e2e8f0;">${escapeHtml(movie.title)}</span>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-bottom: 24px;">
+        <img src="${escapeHtml(image)}" alt="${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')}) Poster" width="220" height="330" style="border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,0.12);" />
+        <div style="flex: 1; min-width: 260px;">
+          <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #FFC400; margin: 0 0 10px;">
+            ${escapeHtml(typeLabel)} · ${escapeHtml(movie.releaseYear || '')} · ${escapeHtml(movie.language || 'Multi-Audio')}
+          </p>
+          <h1 style="font-size: 34px; font-weight: 800; color: #ffffff; margin: 0 0 12px; line-height: 1.2;">
+            ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')})
+          </h1>
+          <p style="font-size: 14px; color: #cbd5e1; margin: 0 0 16px;">
+            ${ratingBadge}${genres}${movie.runtimeMinutes ? ` · ${escapeHtml(movie.runtimeMinutes)} min` : ''}
+          </p>
+          <p style="font-size: 15px; line-height: 1.7; color: #e2e8f0; margin: 0 0 18px;">
+            ${escapeHtml(fullSynopsis)}
+          </p>
+          <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 13px; color: #94a3b8; margin: 0 0 20px;">
+            <div><dt style="font-weight: 700; color: #cbd5e1;">Country</dt><dd style="margin: 2px 0 0;">${escapeHtml(movie.country || 'International')}</dd></div>
+            <div><dt style="font-weight: 700; color: #cbd5e1;">Language</dt><dd style="margin: 2px 0 0;">${escapeHtml(movie.language || 'Multi-Audio')}</dd></div>
+            <div><dt style="font-weight: 700; color: #cbd5e1;">Availability</dt><dd style="margin: 2px 0 0;">${escapeHtml(availabilityLabel)}</dd></div>
+            ${movie.releaseDate ? `<div><dt style="font-weight: 700; color: #cbd5e1;">Release Date</dt><dd style="margin: 2px 0 0;">${escapeHtml(movie.releaseDate)}</dd></div>` : ''}
+            ${movie.director ? `<div><dt style="font-weight: 700; color: #cbd5e1;">Director</dt><dd style="margin: 2px 0 0;">${escapeHtml(movie.director)}</dd></div>` : ''}
+            ${castNames ? `<div><dt style="font-weight: 700; color: #cbd5e1;">Cast</dt><dd style="margin: 2px 0 0;">${castNames}</dd></div>` : ''}
+          </dl>
+          <p style="margin: 0;"><a href="${escapeHtml(canonical)}" style="color: #FFC400; text-decoration: none; font-weight: 700;">Watch ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')}) on Umbrella Movie</a></p>
+        </div>
+      </div>
+
+      <section style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px;">
+        <h2 style="font-size: 18px; font-weight: 700; color: #ffffff; margin: 0 0 12px;">
+          About ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')})
+        </h2>
+        <p style="font-size: 13px; line-height: 1.7; color: #94a3b8; margin: 0 0 10px;">
+          <strong>Where can I stream ${escapeHtml(movie.title)}?</strong> You can stream ${escapeHtml(movie.title)} (${escapeHtml(movie.releaseYear || '')}) in HD directly on Umbrella Movie with ${escapeHtml(availabilityLabel)} and subtitle-ready multi-device playback.
+        </p>
+        <p style="font-size: 13px; line-height: 1.7; color: #94a3b8; margin: 0;">
+          <strong>What genre and language is ${escapeHtml(movie.title)}?</strong> ${escapeHtml(movie.title)} falls under ${escapeHtml(genreText)} in ${escapeHtml(movie.language || 'Multi-Audio')}${castNames ? `, starring ${castNames}` : ''}.
+        </p>
+      </section>
+      ${relatedHtml}
     </article>
   `;
 }
@@ -420,7 +555,7 @@ export default {
     // Robots.txt
     if (url.pathname === '/robots.txt') {
       return withSecurityHeaders(new Response(
-        `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /assets/private/\n\nSitemap: https://umbrellamovie.com/sitemap.xml\n`,
+        `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /assets/private/\nDisallow: /*?q=\nDisallow: /*?view=\n\nSitemap: https://umbrellamovie.com/sitemap.xml\n`,
         {
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',
@@ -449,43 +584,76 @@ export default {
 
     // Edge SSR / Dynamic SEO Meta Tag Injection for Googlebot & Crawlers
     if (url.pathname.startsWith('/movie/')) {
+      // Canonicalize trailing slashes on /movie/<slug>/ -> /movie/<slug>
+      if (url.pathname.length > '/movie/'.length && url.pathname.endsWith('/')) {
+        return withSecurityHeaders(
+          Response.redirect(`${url.origin}${url.pathname.slice(0, -1)}${url.search}`, 301),
+          rateLimit.headers
+        );
+      }
+
       const slug = decodeURIComponent(url.pathname.slice('/movie/'.length)).replace(/\/$/, '');
       if (slug && env.ASSETS) {
-        const movie = await getMovieBySlug(slug, env, request.url);
+        const { movie, shardIdx } = await getMovieBySlug(slug, env, request.url);
         const indexRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url)));
 
         if (movie && indexRes.ok) {
           const isSeries = movie.type === 'series';
           const typeLabel = isSeries ? 'Web Series' : 'Movie';
+          const playable = hasPlayableMedia(movie);
+          const shouldIndex = movie.releaseStatus !== 'upcoming' || playable;
           const title = `Watch ${movie.title} (${movie.releaseYear || ''}) ${typeLabel} Free Online in HD | Umbrella Movie`;
-          const desc = `Stream ${movie.title} (${movie.releaseYear || ''}) free in full HD on Umbrella Movie. ${(movie.synopsis || '').slice(0, 155)}`;
+          const desc = `Stream ${movie.title} (${movie.releaseYear || ''}) ${typeLabel.toLowerCase()} in HD on Umbrella Movie. ${buildMovieRichSynopsis(movie, typeLabel, (movie.genres || ['Cinema']).slice(0, 3).join(', '), '').slice(0, 155)}`;
           const canonical = `https://umbrellamovie.com/movie/${encodeURIComponent(movie.slug)}`;
-          const image = movie.posterUrl || movie.backdropUrl || 'https://umbrellamovie.com/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_a8a791a3.png';
+          const image = movie.posterUrl || movie.backdropUrl || 'https://umbrellamovie.com/assets/aistudio/Umbrella_Movie_Popcorn_Mascot_card.jpg';
+          const relatedItems = getRelatedMoviesFromShard(movie, shardIdx, 12);
 
           const jsonLd = {
             '@context': 'https://schema.org',
-            '@type': isSeries ? 'TVSeries' : 'Movie',
-            'name': movie.title,
-            'description': movie.synopsis,
-            'image': image,
-            'datePublished': String(movie.releaseYear || ''),
-            'genre': movie.genres || [],
-            'aggregateRating': movie.imdbRating ? {
-              '@type': 'AggregateRating',
-              'ratingValue': movie.imdbRating,
-              'bestRating': 10,
-              'ratingCount': Math.round((movie.popularityScore || 50) * 10),
-            } : undefined,
-            'potentialAction': {
-              '@type': 'WatchAction',
-              'target': canonical,
-            },
+            '@graph': [
+              {
+                '@type': isSeries ? 'TVSeries' : 'Movie',
+                'name': movie.title,
+                'description': movie.synopsis || desc,
+                'image': image,
+                'datePublished': String(movie.releaseDate || movie.releaseYear || ''),
+                'genre': movie.genres || [],
+                'aggregateRating': movie.imdbRating ? {
+                  '@type': 'AggregateRating',
+                  'ratingValue': movie.imdbRating,
+                  'bestRating': 10,
+                  'ratingCount': Math.round((movie.popularityScore || 50) * 10),
+                } : undefined,
+                'potentialAction': {
+                  '@type': 'WatchAction',
+                  'target': canonical,
+                },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                  { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://umbrellamovie.com/' },
+                  { '@type': 'ListItem', 'position': 2, 'name': `${typeLabel}s`, 'item': 'https://umbrellamovie.com/' },
+                  { '@type': 'ListItem', 'position': 3, 'name': movie.title, 'item': canonical },
+                ],
+              },
+            ],
           };
 
           const rewritten = new HTMLRewriter()
             .on('title', {
               element(el) {
                 el.setInnerContent(title);
+              },
+            })
+            .on('meta[name="robots"]', {
+              element(el) {
+                el.setAttribute(
+                  'content',
+                  shouldIndex
+                    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+                    : 'noindex, follow'
+                );
               },
             })
             .on('meta[name="description"]', {
@@ -541,13 +709,28 @@ export default {
             })
             .on('main', {
               element(el) {
-                el.setInnerContent(buildMovieSsrMainHtml(movie, canonical), { html: true });
+                el.setInnerContent(buildMovieSsrMainHtml(movie, canonical, image, relatedItems), { html: true });
               },
             })
             .transform(indexRes);
 
           return withSecurityHeaders(rewritten, rateLimit.headers);
         }
+
+        // Return real 404 + noindex for nonexistent /movie/* slugs instead of Soft 404 homepage
+        return withSecurityHeaders(
+          new Response(
+            `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Title Not Found | Umbrella Movie</title><meta name="robots" content="noindex, nofollow"></head><body style="background:#080B18;color:#fff;font-family:sans-serif;padding:48px;text-align:center;"><h1>Title Not Found</h1><p>The requested movie or web series could not be found in our catalog.</p><p><a href="/" style="color:#FFC400;">Browse Umbrella Movie Catalog</a></p></body></html>`,
+            {
+              status: 404,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 'public, max-age=300',
+              },
+            }
+          ),
+          rateLimit.headers
+        );
       }
     }
 

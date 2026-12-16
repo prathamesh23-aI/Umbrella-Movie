@@ -30,7 +30,16 @@ export function generateSitemap() {
 
   const rawDb = fs.readFileSync(dbPath, 'utf8');
   const db = JSON.parse(rawDb);
-  const movies = db.movies || [];
+  const allMovies = db.movies || [];
+  // Only include released, playable titles in sitemap.xml so Google doesn't waste crawl budget on unreleased stubs
+  const movies = allMovies.filter((m) => {
+    if (!m || !m.slug || m.releaseStatus === 'upcoming') return false;
+    const hasStreams =
+      (Array.isArray(m.embedServers) && m.embedServers.length > 0) ||
+      (Array.isArray(m.mediaAssets) && m.mediaAssets.length > 0) ||
+      (Array.isArray(m.episodes) && m.episodes.length > 0);
+    return hasStreams;
+  });
 
   const today = new Date().toISOString().split('T')[0];
 

@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /assets/private/
+Disallow: /*?q=
+Disallow: /*?view=
 
 # Sitemap location
 Sitemap: https://umbrellamovie.com/sitemap.xml
